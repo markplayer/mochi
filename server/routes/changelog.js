@@ -12,7 +12,7 @@ import { createLogger } from '../logger.js';
 
 const log = createLogger('Changelog');
 
-const RELEASES_URL = 'https://api.github.com/repos/ulsklyc/yuvomi/releases?per_page=30';
+const RELEASES_URL = 'https://api.github.com/repos/markplayer/mochi/releases?per_page=30';
 const CHANGELOG_PATH = new URL('../../CHANGELOG.md', import.meta.url);
 // Dieselbe Zahl wie `per_page` oben: online und offline soll die Liste gleich
 // lang sein, damit der Rueckfall nicht als "kuerzer" auffaellt.
@@ -25,7 +25,7 @@ const CACHE_TTL_MS = 30 * 60 * 1000;
 const FAILURE_BACKOFF_MS = 5 * 60 * 1000;
 const REQUEST_HEADERS = {
   Accept: 'application/vnd.github+json',
-  'User-Agent': 'Yuvomi/1.0 (+https://github.com/ulsklyc/yuvomi)',
+  'User-Agent': 'Mochi/1.0 (+https://github.com/markplayer/mochi)',
   'X-GitHub-Api-Version': '2022-11-28',
 };
 

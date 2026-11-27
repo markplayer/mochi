@@ -5,7 +5,7 @@
  * Gemessen vor der Mitnahme, mit echtem tsdav gegen `test/caldav-fake-server.js`:
  * der Umzug loeschte das Objekt in der alten Liste und legte in der neuen ein
  * frisch gebautes an - neue UID, und Etiketten (CATEGORIES), Alarm (VALARM),
- * Beschreibung und jede Eigenschaft, die Yuvomi nicht kennt, waren fort. Lokal
+ * Beschreibung und jede Eigenschaft, die Mochi nicht kennt, waren fort. Lokal
  * verlor die Zeile ihre Etiketten im selben Zug.
  *
  * Die Regel: das ORIGINAL zieht um. Gelesen am alten Platz, unveraendert am
@@ -68,7 +68,7 @@ test.after(async () => { http.close(); await dav.close(); await dav2.close(); })
 const UID  = 'milk-1@other-app';
 const FILE = 'milk-1.ics';
 
-/** Ein VTODO, wie ihn eine andere App schreibt: mit allem, was Yuvomi nicht fuehrt. */
+/** Ein VTODO, wie ihn eine andere App schreibt: mit allem, was Mochi nicht fuehrt. */
 function original({ summary = 'Milch', uid = UID } = {}) {
   return [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Other App//EN',
@@ -842,7 +842,7 @@ test('Zielkonto zuerst, Bearbeitung im Umzug, und eine andere App aendert das al
   dav.allowAll();
   dav2.allowAll();
   // Zwischen Lesen und Entfernen aendert eine andere App etwas am alten
-  // Objekt, das Yuvomi nicht fuehrt - der Name dort ist noch der alte.
+  // Objekt, das Mochi nicht fuehrt - der Name dort ist noch der alte.
   let once = true;
   dav2.refuse({
     method: 'DELETE',

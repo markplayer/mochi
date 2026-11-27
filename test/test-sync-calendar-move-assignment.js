@@ -673,7 +673,7 @@ describe('#1358 - der Umzug oeffnet kein Anhang-Dokument', () => {
 // RECURRENCE-ID-Ausnahme unter derselben UID ab. Der Inbound fuehrt sie als eigene
 // Zeile `<uid>::<Tag>` (normalizeRecurrenceOverrides), Google als eigenes Event
 // mit `recurringEventId`. Diese Zeile bekam bisher nur die Standard-Person des
-// Kalenders - die Zuweisung, die jemand in Yuvomi an der Serie gesetzt hatte,
+// Kalenders - die Zuweisung, die jemand in Mochi an der Serie gesetzt hatte,
 // fehlte an genau dem Vorkommen, das gerade bearbeitet wurde.
 //
 // Regel: beim ERSTEN Import erbt die Ausnahme die Zuweisung des Masters; hat der

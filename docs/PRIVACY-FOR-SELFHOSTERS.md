@@ -1,12 +1,12 @@
-# Datenschutz-Hinweise für Selfhoster (Yuvomi)
+# Datenschutz-Hinweise für Selfhoster (Mochi)
 
 > **Stand: 06.08.2026** - Diese Hinweise sind eine technisch orientierte
 > Hilfestellung für Betreiber. Prüfe die Aktualität von Angemessenheitsbeschlüssen
 > und DPF-Listungen selbst (siehe Abschnitt „Quellen").
 
-> Dieses Dokument richtet sich an **Betreiber, die Yuvomi in einer Umgebung
+> Dieses Dokument richtet sich an **Betreiber, die Mochi in einer Umgebung
 > einsetzen, die unter die DSGVO fällt** — also typischerweise an einen
-> Wohnsitz, ein Unternehmen oder eine Organisation in der EU/EWR. Wenn du Yuvomi
+> Wohnsitz, ein Unternehmen oder eine Organisation in der EU/EWR. Wenn du Mochi
 > ausschließlich für dich selbst und deine Familie betreibst, ohne Daten Dritter
 > zu verarbeiten, prüfe vorrangig den Abschnitt
 > [„Haushaltsausnahme"](#4-haushaltsausnahme-art-2-abs-2-lit-c-dsgvo).
@@ -20,7 +20,7 @@
 ## Inhalt
 
 1. [Wer ist Verantwortlicher?](#1-wer-ist-verantwortlicher)
-2. [Externe Dienste, die Yuvomi kontaktiert](#2-externe-dienste-die-yuvomi-kontaktiert)
+2. [Externe Dienste, die Mochi kontaktiert](#2-externe-dienste-die-yuvomi-kontaktiert)
    - 2.1 [Open-Meteo (Wetter-Standard)](#21-open-meteo-wetter-standard)
    - 2.2 [OpenWeatherMap (Wetter-Optional)](#22-openweathermap-wetter-optional)
    - 2.3 [CalDAV/CardDAV-Sync](#23-caldavcarddav-sync)
@@ -51,7 +51,7 @@
 ## 1. Wer ist Verantwortlicher?
 
 Sobald die Haushaltsausnahme (Abschnitt 4) **nicht** greift, bist **du als
-Betreiber** der Yuvomi-Instanz Verantwortlicher i. S. v. Art. 4 Nr. 7 DSGVO. Das
+Betreiber** der Mochi-Instanz Verantwortlicher i. S. v. Art. 4 Nr. 7 DSGVO. Das
 bedeutet u. a.:
 
 - Du brauchst eine **Rechtsgrundlage** für jede Verarbeitung (typischerweise
@@ -77,7 +77,7 @@ bedeutet u. a.:
 
 ---
 
-## 2. Externe Dienste, die Yuvomi kontaktiert
+## 2. Externe Dienste, die Mochi kontaktiert
 
 Die folgende Tabelle dokumentiert, **welche Komponenten der App vom Backend aus
 welche externen Endpunkte kontaktieren** und welche Pflichten für dich als
@@ -112,7 +112,7 @@ Betreiber daraus resultieren.
 
 - **Betreiber:** Open-Meteo (Bruno Ledergerber), Schweiz.
 - **Was wird übertragen:** Geo-Koordinaten oder Ortsname (je nach
-  Benutzer-Einstellung) sowie die IP-Adresse deines Yuvomi-Servers (nicht die
+  Benutzer-Einstellung) sowie die IP-Adresse deines Mochi-Servers (nicht die
   IP des Endgeräts — die Anfrage geht vom Backend aus).
 - **Endpunkte:** `api.open-meteo.com` für die Vorhersage und
   `geocoding-api.open-meteo.com` für die Ortssuche in den Wetter-Einstellungen
@@ -160,7 +160,7 @@ Betreiber daraus resultieren.
   `server/routes/cardav.js`.
 - **Wer ist Empfänger?** Der **vom Nutzer konfigurierte** CalDAV-/CardDAV-
   Server (z. B. Nextcloud, Apple iCloud, Mailbox.org, Google, eigener Radicale).
-  Yuvomi selbst leitet nichts weiter.
+  Mochi selbst leitet nichts weiter.
 - **Drittland-Bewertung — abhängig vom Anbieter:**
   | Anbieter | Standort | Bewertung |
   |---|---|---|
@@ -171,7 +171,7 @@ Betreiber daraus resultieren.
   | Outlook.com / Microsoft 365 | USA (Microsoft Corp.) | **kein CalDAV** — eigener Kanal, siehe Abschnitt 2.16 |
   | Mailbox-Provider Drittland (sonstige) | Einzelfall | individuelle TIA |
 - **AVV:** ja, bei kommerziellen Anbietern.
-- **Google-Kalender-Sync läuft nicht über CalDAV:** Yuvomi synchronisiert Google
+- **Google-Kalender-Sync läuft nicht über CalDAV:** Mochi synchronisiert Google
   über die **Google-Calendar-REST-API** mit eigenem OAuth-Flow
   (`server/services/google-calendar.js`, Endpunkt `www.googleapis.com`).
   Übertragen werden Termindaten der freigegebenen Kalender in beide Richtungen
@@ -181,14 +181,14 @@ Betreiber daraus resultieren.
   Google-AVV/DPA abschließen) — analog zu Abschnitt 2.7.
 - **Outlook.com spricht kein CalDAV:** Microsoft hat den CalDAV-Zugang für
   Outlook.com abgeschaltet; ein CalDAV-Konto lässt sich dort gar nicht erst
-  einrichten. Yuvomi schreibt stattdessen über die **Microsoft-Graph-API**
+  einrichten. Mochi schreibt stattdessen über die **Microsoft-Graph-API**
   (`server/services/outlook-calendar.js`) — und zwar nur in eine Richtung,
-  Yuvomi → Outlook. Weil dabei Freitext-Inhalte an ein privates
+  Mochi → Outlook. Weil dabei Freitext-Inhalte an ein privates
   Microsoft-Konto gehen und ein AVV für solche Konten nicht existiert, hat
   dieser Kanal einen **eigenen Abschnitt 2.16**; die Bewertung in dieser
   Tabelle greift für ihn nicht.
 - **Empfehlung:** Trage die konkret eingerichteten Sync-Endpoints in dein
-  Verarbeitungsverzeichnis (Abschnitt 5) ein — Yuvomi kennt sie nicht zentral,
+  Verarbeitungsverzeichnis (Abschnitt 5) ein — Mochi kennt sie nicht zentral,
   jeder Nutzer kann andere konfigurieren.
 
 ### 2.4 OIDC-Provider (Single Sign-On)
@@ -225,7 +225,7 @@ Konfiguration so, dass du auf einen EU-Provider umstellen könntest.
   `server/routes/backup.js` und `server/services/backup-scheduler.js`.
 - **Aktiv nur, wenn:** du WebDAV-Backups in deinen Backup-Einstellungen
   konfigurierst.
-- **Was wird übertragen:** Backup-Archive deiner Yuvomi-Instanz mit allen
+- **Was wird übertragen:** Backup-Archive deiner Mochi-Instanz mit allen
   SQLite-Nutzdaten — Kontakte, Termine, Notizen sowie Dokument-Metadaten und
   lokal gespeicherte Dokumentdateien. Dateien aus dem separaten
   WebDAV-Dokumentspeicher sind nicht enthalten. Das Backup ist
@@ -240,7 +240,7 @@ Konfiguration so, dass du auf einen EU-Provider umstellen könntest.
   | pCloud (CH) | CH/USA | Angemessenheit CH; Region wählen, AVV abschließen |
 - **AVV:** **immer** erforderlich, sobald Personendaten Dritter im Backup
   enthalten sind (also außerhalb der Haushaltsausnahme).
-- **Empfehlung:** Verschlüssele Backups **vor** der Übertragung (Yuvomi bietet
+- **Empfehlung:** Verschlüssele Backups **vor** der Übertragung (Mochi bietet
   Backup-Verschlüsselung in den Einstellungen — aktivieren). Damit wird der
   WebDAV-Provider zum reinen Speicheranbieter ohne Klartextzugriff. Halte
   die Verschlüsselungs-Passphrase getrennt vom Backup-Speicherort.
@@ -254,7 +254,7 @@ Konfiguration so, dass du auf einen EU-Provider umstellen könntest.
   setzt.
 - **Was wird übertragen:** neu hochgeladene Dokumentdateien einschließlich
   neuer Kalenderanhänge, außerdem Basic-Auth-Zugangsdaten und die IP-Adresse
-  des Yuvomi-Servers. Dateinamen werden nicht als Objektpfad übernommen; die
+  des Mochi-Servers. Dateinamen werden nicht als Objektpfad übernommen; die
   Dateien können dennoch unmittelbar personenbezogene oder besonders
   schützenswerte Inhalte enthalten.
 - **Drittland und AVV:** Es gelten dieselben providerabhängigen Bewertungen
@@ -273,17 +273,17 @@ Konfiguration so, dass du auf einen EU-Provider umstellen könntest.
   Dokumentenspeicher-Einstellungen. Aktiv erst nach OAuth-Verbindung **und**
   ausdrücklicher Auswahl als Upload-Ziel.
 - **Was wird übertragen:** neue Dokumentdateien und Kalenderanhänge, generierte
-  Dateinamen, Server-IP sowie OAuth-Zugriffs-/Refresh-Token. Yuvomi liest zusätzlich
+  Dateinamen, Server-IP sowie OAuth-Zugriffs-/Refresh-Token. Mochi liest zusätzlich
   die Google-Kontoidentität (Permission-ID, E-Mail, Anzeigename) zur sicheren
   Wiederverbindung. Es wird ausschließlich der Scope `drive.file` angefordert.
 - **Empfänger und Drittland:** Google LLC/Google Ireland; Verarbeitung kann in den
   USA stattfinden. Prüfe aktuellen DPF-Status, schließe den Google-AVV/DPA ab und
   dokumentiere bei Bedarf SCCs und TIA. Für besonders sensible Dokumente ist ein
   EU-gehosteter WebDAV- oder lokaler Speicher die datensparsamere Alternative.
-- **Zugriffsgrenze:** Yuvomis Sichtbarkeitseinstellungen steuern nur den Zugriff
-  über Yuvomi. Alle Personen mit Zugriff auf den verbundenen Google-Drive-Ordner
+- **Zugriffsgrenze:** Mochis Sichtbarkeitseinstellungen steuern nur den Zugriff
+  über Mochi. Alle Personen mit Zugriff auf den verbundenen Google-Drive-Ordner
   `Yuvomi/Documents` können sämtliche dort gespeicherten Dateien sehen. Teile diesen Ordner nicht unnötig.
-- **Löschung und Aufbewahrung:** Das Löschen eines Drive-Dokuments in Yuvomi löscht
+- **Löschung und Aufbewahrung:** Das Löschen eines Drive-Dokuments in Mochi löscht
   die zugehörige Drive-Datei; ein bereits fehlendes Objekt gilt als gelöscht.
   Trennen entfernt nur lokale Token und widerruft keine gemeinsam genutzten
   Google-Credentials. Google-Papierkorb-, Audit- und Backup-Fristen sind separat zu
@@ -307,7 +307,7 @@ Konfiguration so, dass du auf einen EU-Provider umstellen könntest.
 - **Benachrichtigungsdienste:** Je nach Kanal werden Name, Betrag, Währung und
   Fälligkeitsdatum eines Abonnements an Gotify, ntfy oder einen Webhook
   übertragen (`server/services/notification-providers/`); Dienste wie Discord
-  oder Slack erreicht Yuvomi nur über den generischen Webhook, einen eigenen
+  oder Slack erreicht Mochi nur über den generischen Webhook, einen eigenen
   Adapter je Dienst gibt es nicht. Seit #944 kann ein Haushalts-Kanal auch
   selbst per E-Mail zustellen; er nutzt denselben
   SMTP-Zugang wie Passwort-Reset und Einladungen (Abschnitt 2.11). Für private/LAN-Ziele
@@ -320,12 +320,12 @@ Konfiguration so, dass du auf einen EU-Provider umstellen könntest.
 - **Code-Stellen:** `server/index.js` (Mount `/mcp`, nur mit
   Authentifizierung), `server/mcp/server.js`, `server/mcp/protocol.js`,
   `server/mcp/tools.js`; Token-Verwaltung `server/scopes.js`.
-- **Was ist das?** Yuvomi stellt einen **MCP-Endpoint** bereit, über den ein
+- **Was ist das?** Mochi stellt einen **MCP-Endpoint** bereit, über den ein
   **von dir angebundener** KI-/Agent-Client (MCP-Client) per API-Token auf
   Instanzdaten zugreifen und Tools ausführen kann. Der Endpoint ist
   **provider-neutral** - er funktioniert mit einem **lokal gehosteten LLM**
   (z. B. Ollama, LM Studio, llama.cpp) genauso wie mit einem Cloud-Client
-  (z. B. Claude Desktop). Yuvomi selbst ruft **keinen** KI-Anbieter auf; der
+  (z. B. Claude Desktop). Mochi selbst ruft **keinen** KI-Anbieter auf; der
   Client verbindet sich mit dem Endpoint und zieht die Daten.
 - **Aktiv nur, wenn:** du in den Einstellungen ein **API-Token** erstellst und in
   einem MCP-Client hinterlegst. Ohne angebundenen Client verlässt kein Datum die
@@ -363,7 +363,7 @@ Konfiguration so, dass du auf einen EU-Provider umstellen könntest.
   (RFC 8291) **Ende-zu-Ende zwischen Server und Browser verschlüsselt** — der
   Push-Dienst kann sie nicht lesen. Er sieht aber **Metadaten**: den
   Geräte-Endpoint, Zeitpunkt, Häufigkeit und Größe der Nachrichten, die IP
-  deines Yuvomi-Servers und die `VAPID_SUBJECT`-Kontaktangabe.
+  deines Mochi-Servers und die `VAPID_SUBJECT`-Kontaktangabe.
 - **Besonderheit Gesundheitsdaten:** Erinnerungen des Medikamenten-Moduls
   tragen den Medikamentennamen im (verschlüsselten) Inhalt. Aus den Metadaten
   allein ist das nicht erkennbar; wer auch das Metadaten-Muster vermeiden
@@ -402,7 +402,7 @@ Konfiguration so, dass du auf einen EU-Provider umstellen könntest.
   Einstellungen → Haushalt → E-Mail).
 - **Was wird übertragen:** Empfänger-Adresse, Betreff/Inhalt der jeweiligen
   Mail (Reset-Link mit Token, Einladungs-Link, Abo-Erinnerung), Absenderdaten
-  und die IP deines Yuvomi-Servers — an den von dir konfigurierten SMTP-Server.
+  und die IP deines Mochi-Servers — an den von dir konfigurierten SMTP-Server.
 - **Drittland/AVV:** abhängig vom Mail-Provider — für EU-Provider
   (Mailbox.org, Posteo, eigener mailcow) unkritisch; bei US-Providern gelten
   dieselben DPF-/SCC-Überlegungen wie in Abschnitt 2.4. AVV bei kommerziellen
@@ -411,15 +411,15 @@ Konfiguration so, dass du auf einen EU-Provider umstellen könntest.
 ### 2.12 Versions-/Changelog-Abruf (GitHub)
 
 - **Code-Stelle:** `server/routes/changelog.js` — ein authentifizierter Proxy,
-  der `api.github.com/repos/ulsklyc/yuvomi/releases` abruft.
+  der `api.github.com/repos/markplayer/mochi/releases` abruft.
 - **Standard aktiv:** ja. Der Abruf passiert, wenn ein angemeldeter Nutzer den
   Änderungsverlauf öffnet bzw. die App nach einer neueren Version sieht
   (Versions-Hinweis an der Navigation); die Antwort wird serverseitig
   **30 Minuten gecacht**, sodass GitHub nicht bei jedem Klick kontaktiert wird.
   Nach einem fehlgeschlagenen Abruf pausiert der Kanal **5 Minuten**, statt es
   bei jeder Anfrage erneut zu versuchen.
-- **Was wird übertragen:** ausschließlich die IP deines Yuvomi-Servers und der
-  User-Agent `Yuvomi/1.0` — keine Nutzerdaten, keine Instanz-Kennung, keine
+- **Was wird übertragen:** ausschließlich die IP deines Mochi-Servers und der
+  User-Agent `Mochi/1.0` — keine Nutzerdaten, keine Instanz-Kennung, keine
   installierte Version. Anfragen gehen vom Backend aus, nie vom Browser.
 - **Drittland:** GitHub Inc./Microsoft, USA — DPF-zertifiziert (Status prüfen).
 - **AVV:** nein (keine Verarbeitung personenbezogener Nutzerdaten im Auftrag);
@@ -464,7 +464,7 @@ Konfiguration so, dass du auf einen EU-Provider umstellen könntest.
 - **Aktiv nur, wenn:** ein Nutzer einen ICS-Feed abonniert.
 - **Was wird übertragen:** Der Server **ruft** die konfigurierte Feed-URL
   regelmäßig **ab** (Intervall `SYNC_INTERVAL_MINUTES`). Zum Feed-Betreiber
-  fließen dabei nur die IP deines Yuvomi-Servers und die Feed-URL selbst —
+  fließen dabei nur die IP deines Mochi-Servers und die Feed-URL selbst —
   die allerdings bei vielen Anbietern ein **privates Zugriffs-Token im Pfad**
   trägt. Kalenderdaten fließen ausschließlich herein, nie hinaus.
 - **Drittland/AVV:** abhängig vom Feed-Anbieter; für reine Abrufe ohne
@@ -475,11 +475,11 @@ Konfiguration so, dass du auf einen EU-Provider umstellen könntest.
 
 - **Code-Stellen:** `server/services/outlook-calendar.js`,
   `server/routes/calendar/outlook.js`.
-- **Was ist das?** Ein **einseitiger Push Yuvomi → Outlook.com** für private
+- **Was ist das?** Ein **einseitiger Push Mochi → Outlook.com** für private
   Microsoft-Konten (outlook.com, hotmail.com, M365 Family). Outlook.com bietet
   kein CalDAV mehr (siehe Abschnitt 2.3), deshalb läuft dieser Weg über die
-  Microsoft-Graph-API. Yuvomi bleibt die führende Quelle: Änderungen in Outlook
-  werden beim nächsten Lauf auf den Yuvomi-Stand zurückgesetzt.
+  Microsoft-Graph-API. Mochi bleibt die führende Quelle: Änderungen in Outlook
+  werden beim nächsten Lauf auf den Mochi-Stand zurückgesetzt.
 - **Aktiv nur, wenn:** alle drei Variablen `MS_CLIENT_ID`, `MS_CLIENT_SECRET`
   und `MS_REDIRECT_URI` gesetzt sind **und** ein Admin ein Microsoft-Konto per
   OAuth verbunden hat. Fehlt eine der Variablen, ist der Kanal vollständig
@@ -500,7 +500,7 @@ Konfiguration so, dass du auf einen EU-Provider umstellen könntest.
 | Ort | ja, wenn gesetzt |
 | Start/Ende, Ganztags-Kennzeichen, Zeitzone `Europe/Berlin` | ja |
 | Wiederholungsregel | ja, wenn gesetzt |
-| Teilnehmer, Erinnerungen, Anhänge, Farbe, Termin-Icon, Yuvomi-ID | **nein** |
+| Teilnehmer, Erinnerungen, Anhänge, Farbe, Termin-Icon, Mochi-ID | **nein** |
 
 - **Hinweis zu Gesundheitsdaten (Art. 9 DSGVO):** Titel, Beschreibung und Ort
   sind **Freitext**, und im Familienkalender steht dort typischerweise genau
@@ -521,7 +521,7 @@ Konfiguration so, dass du auf einen EU-Provider umstellen könntest.
   (Id, Name, Farbe, Schreibrecht) und je Zielkalender eine Liste aus Event-Id
   und `changeKey` zur Drift-Erkennung. **Inhalte fremder Outlook-Termine werden
   nie abgerufen**, und es gibt keinen Inbound-Sync: nichts aus Outlook wird zu
-  Yuvomi-Termindaten.
+  Mochi-Termindaten.
 - **Sichtbarkeit:** Der **Auto-Sync** respektiert die In-App-Sichtbarkeit —
   private Termine anderer Personen landen nicht im Postfach des Kontoinhabers.
   Ein **ausdrücklich am einzelnen Termin gesetztes** Outlook-Ziel wird dagegen
@@ -545,14 +545,14 @@ Konfiguration so, dass du auf einen EU-Provider umstellen könntest.
   und die Frage stellt sich nicht; sobald du Daten Dritter verarbeitest, ist die
   datenschutzkonforme Alternative ein CalDAV-Ziel (Abschnitt 2.3) statt Outlook.
   Ein AVV-fähiger Microsoft-Weg wäre Microsoft 365 Business gegen ein
-  Arbeitskonto — den unterstützt Yuvomi wegen des `/consumers`-Endpunkts nicht.
+  Arbeitskonto — den unterstützt Mochi wegen des `/consumers`-Endpunkts nicht.
 - **Löschung und Aufbewahrung:**
-  1. Ein in Yuvomi gelöschter Termin wird erst im **nächsten Sync-Lauf** in
+  1. Ein in Mochi gelöschter Termin wird erst im **nächsten Sync-Lauf** in
      Outlook gelöscht (bis zu `SYNC_INTERVAL_MINUTES` Verzug, Default 15 Minuten).
      Dasselbe gilt, wenn ein Termin die Sichtbarkeit für den Kontoinhaber
      verliert oder sein Ziel verliert.
   2. **Beim Trennen eines Kontos bleiben bereits gepushte Termine in Outlook
-     stehen.** Wer sie loswerden will, löscht sie **vor** dem Trennen in Yuvomi
+     stehen.** Wer sie loswerden will, löscht sie **vor** dem Trennen in Mochi
      (oder anschließend von Hand in Outlook).
   3. Die lokalen Tokens werden beim Trennen gelöscht, **ein Widerruf bei
      Microsoft erfolgt aber nicht**. Entziehe die Freigabe zusätzlich unter
@@ -578,9 +578,9 @@ Konfiguration so, dass du auf einen EU-Provider umstellen könntest.
   Sync-Lauf und auf manuellen Anstoß eines Admins; die Antworten liegen in der
   Tabelle `holiday_cache`. Beim Einrichten ruft der Server außerdem die Länder-,
   Regionen- und Gruppenlisten ab. Für einige Länder, die OpenHolidays nicht
-  führt, berechnet Yuvomi die gesetzlichen Feiertage lokal ohne Abruf.
+  führt, berechnet Mochi die gesetzlichen Feiertage lokal ohne Abruf.
 - **Was wird übertragen:** Ländercode, ggf. Regionscode, der abgefragte
-  Zeitraum sowie die IP deines Yuvomi-Servers. Keine Nutzer- oder
+  Zeitraum sowie die IP deines Mochi-Servers. Keine Nutzer- oder
   Haushaltsdaten.
 - **Drittland/AVV:** kein AVV (keine Verarbeitung personenbezogener Nutzerdaten
   im Auftrag); Betreiber und Standort des Dienstes vor der Aktivierung selbst
@@ -598,7 +598,7 @@ Konfiguration so, dass du auf einen EU-Provider umstellen könntest.
   Album beschränkt) und holt deren Vorschaubilder
   (`/api/assets/<id>/thumbnail`). Dabei gehen API-Schlüssel, ggf. Album-ID und
   die Server-IP an Immich. Der Schlüssel verlässt den Server nie; der Browser
-  erhält die Bilder über Yuvomi, dazu Aufnahmezeitpunkt sowie Stadt und Land aus
+  erhält die Bilder über Mochi, dazu Aufnahmezeitpunkt sowie Stadt und Land aus
   den EXIF-Daten.
 - **Besonderheit:** Fotos sind oft personenbezogen, und der Bildschirmschoner
   zeigt sie auf einem gemeinsam genutzten Gerät (Wand-Tablet). Ein eigenes Album
@@ -617,7 +617,7 @@ Konfiguration so, dass du auf einen EU-Provider umstellen könntest.
 - **Was wird übertragen:** Der Server ruft die URL im eingestellten Intervall
   ab (zwischen einer Stunde und 30 Tagen, Voreinstellung täglich; zusätzlich
   „jetzt prüfen" von Hand). Zum Feed-Betreiber fließen die IP deines
-  Yuvomi-Servers und die URL selbst; Abfuhrtermine fließen ausschließlich
+  Mochi-Servers und die URL selbst; Abfuhrtermine fließen ausschließlich
   herein. Ohne Freigabe nur `https://`-Ziele im öffentlichen Netz; `http://`
   und private Netze nur mit `WASTE_SOURCE_ALLOW_PRIVATE_NETWORK`.
 - **Drittland/AVV:** wie bei den ICS-Kalender-Abos (Abschnitt 2.15): abhängig
@@ -650,7 +650,7 @@ Konfiguration so, dass du auf einen EU-Provider umstellen könntest.
   (`gravatarHost` aus `GET /api/v1/auth/me`), bei einem Spiegel also den
   Spiegel und nicht gravatar.com.
 - **Was wird übertragen:** der SHA-256-Hash der kleingeschriebenen
-  E-Mail-Adresse, die IP deines Yuvomi-Servers und der User-Agent. Nie die
+  E-Mail-Adresse, die IP deines Mochi-Servers und der User-Agent. Nie die
   Adresse selbst, nie der Name oder andere Profildaten. Der Hash einer
   bekannten Adresse lässt sich nachrechnen - deshalb ist der Abruf ab Werk
   aus und danach ein bewusster Klick des Mitglieds, nichts Automatisches.
@@ -668,7 +668,7 @@ Konfiguration so, dass du auf einen EU-Provider umstellen könntest.
 
 ## 3. Logging und Speicherbegrenzung (Art. 5 Abs. 1 lit. e DSGVO)
 
-Yuvomi verwendet einen **eigenen, dependency-freien Logger**
+Mochi verwendet einen **eigenen, dependency-freien Logger**
 (`server/logger.js`): strukturierte JSON-Ausgabe nach `stdout` in der
 Produktion, lesbar in der Entwicklung, gesteuert über die Umgebungsvariable
 `LOG_LEVEL` (Default `info`). Es kommt **kein** externer Logging-Dienst zum
@@ -735,7 +735,7 @@ immer" liegenbleiben.
 > „durch natürliche Personen zur Ausübung **ausschließlich persönlicher oder
 > familiärer Tätigkeiten**".
 
-Wenn du Yuvomi **nur für dich selbst** oder **mit Familienmitgliedern unter
+Wenn du Mochi **nur für dich selbst** oder **mit Familienmitgliedern unter
 einem Dach** betreibst (klassischer „Haushalts-Kalender, Einkaufsliste,
 Geburtstage in der Familie") und **keine Daten Dritter** verarbeitest, greift
 diese Ausnahme. Dann brauchst du keine Datenschutzerklärung, kein VVT und
@@ -746,7 +746,7 @@ keinen AVV.
 - Du speicherst Kontakte von Personen **außerhalb** deiner Familie (Freunde,
   Kollegen) und nutzt diese in einer Weise, die über reine private
   Kommunikation hinausgeht.
-- Du nutzt Yuvomi für **berufliche/geschäftliche Zwecke** (z. B. Steuerberater,
+- Du nutzt Mochi für **berufliche/geschäftliche Zwecke** (z. B. Steuerberater,
   Selbstständiger, Verein).
 - Du gibst Zugang zur Instanz an Personen **außerhalb deines Haushalts**
   (Babysitter, Pflegekraft, Putzhilfe — sobald deren Daten dort liegen).

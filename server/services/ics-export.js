@@ -259,7 +259,7 @@ function buildVEvent(
   }
   if (ev.all_day) {
     lines.push(`DTSTART;VALUE=DATE:${formatDate(dtstart)}`);
-    // DTEND ist exklusiv: Yuvomi speichert das letzte sichtbare Datum → +1 Tag.
+    // DTEND ist exklusiv: Mochi speichert das letzte sichtbare Datum → +1 Tag.
     const endKey = dtende || dtstart;
     lines.push(`DTEND;VALUE=DATE:${addDaysDateKey(endKey, 1)}`);
   } else if (usesTzid(ev)) {
@@ -324,7 +324,7 @@ function buildFeed(conn, userId, now = new Date(), tz = householdTimeZone(conn),
     ? `AND ${localCalendarIdSql()} = ? AND ${visibilityWhere('e', 'event_assignments', 'event_id', 'NULL')}`
     : '';
   const calendarFilterParams = options.localCalendarId ? [options.localCalendarId] : [];
-  const calendarName = options.calendarName || 'Yuvomi';
+  const calendarName = options.calendarName || 'Mochi';
 
   // Identische Sichtbarkeitslogik wie GET /api/v1/calendar:
   // alle Events außer fremden, nicht-geteilten ICS-Abos.
@@ -445,7 +445,7 @@ function buildFeed(conn, userId, now = new Date(), tz = householdTimeZone(conn),
   const out = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Yuvomi//Calendar Feed//DE',
+    'PRODID:-//Mochi//Calendar Feed//DE',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     `X-WR-CALNAME:${escapeICSText(calendarName)}`,

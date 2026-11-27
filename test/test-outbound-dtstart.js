@@ -4,7 +4,7 @@
  *        Monatsmitte angelegt wurde, darf nach draussen kein unsynchronisiertes
  *        DTSTART tragen - RFC 5545 3.8.5.3 nennt die Wiederholungsmenge dann
  *        ausdruecklich "undefined", und ein fremder Client darf daraus ein
- *        Vorkommen MEHR machen, als Yuvomi zeigt.
+ *        Vorkommen MEHR machen, als Mochi zeigt.
  * Ausfuehren: node --experimental-sqlite --test test/test-outbound-dtstart.js
  *
  * Geprueft werden die reine Umformung UND der Feed, weil beides schiefgehen
@@ -48,7 +48,7 @@ const QUELLEN = ['local', 'ics', 'caldav', 'google', 'apple'];
 
 test('eine importierte Serie geht Wort fuer Wort zurueck (#756)', () => {
   // Fremde Kalender duerfen ein unsynchronisiertes DTSTART absichtlich fuehren;
-  // beim Round-Trip ist Yuvomi darueber nicht der Schiedsrichter.
+  // beim Round-Trip ist Mochi darueber nicht der Schiedsrichter.
   for (const quelle of QUELLEN) {
     const ev = {
       start_datetime: '2026-01-15T09:00', end_datetime: '2026-01-15T10:00',
@@ -186,7 +186,7 @@ test('ein ganztaegiger Termin wandert ebenfalls, mit exklusivem DTEND', async ()
 // Ein Zeitpunkt mit eigener Zone (#1935)
 // --------------------------------------------------------
 //
-// So liegt eine eingelesene Serie in der Zeile, deren REGEL in Yuvomi geaendert
+// So liegt eine eingelesene Serie in der Zeile, deren REGEL in Mochi geaendert
 // wurde: der Start steht noch in der Form des Anbieters, die Marke ist gesetzt.
 
 test('ein Zeitpunkt mit Zone wird auf der Wanduhr ausgerichtet, nicht am Text', () => {
@@ -260,7 +260,7 @@ test('ein Zeitpunkt mit Zone bleibt ohne die Marke stehen (#756)', () => {
 });
 
 // --------------------------------------------------------
-// Wer die Marke setzt: eine Bearbeitung von Start oder Regel in Yuvomi
+// Wer die Marke setzt: eine Bearbeitung von Start oder Regel in Mochi
 // --------------------------------------------------------
 
 const BERLIN = 'Europe/Berlin';
@@ -356,7 +356,7 @@ test('verglichen wird der Text, der in die Spalte kommt', () => {
   // Derselbe Beginn als Zeitpunkt des Anbieters, dieselbe Regel mit `RRULE:`
   // davor: beides ist die Form des Anbieters und steht danach in der Zeile.
   // Eine passend liegende Serie verliert die Marke damit auch - an ihr ist
-  // nichts auszurichten, und die naechste Aenderung in Yuvomi setzt sie wieder.
+  // nichts auszurichten, und die naechste Aenderung in Mochi setzt sie wieder.
   const passend = eigene({ start_datetime: '2035-01-31T14:00' });
   assert.equal(authoredAfterInbound(passend, { start_datetime: '2035-01-31T13:00:00Z', recurrence_rule: MONATSLETZTER }), 0);
   assert.equal(authoredAfterInbound(passend, { start_datetime: '2035-01-31T14:00', recurrence_rule: `RRULE:${MONATSLETZTER}` }), 0);

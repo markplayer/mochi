@@ -51,7 +51,7 @@ export function runtimeProblem({ node, napi, range = null }) {
   const found = Number.isInteger(have) ? `Node-API ${have}` : 'no known Node-API version';
   const wanted = range ? `a release that matches "${range}"` : 'a newer release';
   return (
-    `Yuvomi cannot start: the database driver needs Node-API ${REQUIRED_NAPI}, ` +
+    `Mochi cannot start: the database driver needs Node-API ${REQUIRED_NAPI}, ` +
     `but this is Node.js ${node} with ${found}. ` +
     `Update Node.js to ${wanted} and start again.`
   );

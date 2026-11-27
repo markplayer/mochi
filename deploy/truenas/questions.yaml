@@ -1,20 +1,20 @@
 groups:
-  - name: Yuvomi Configuration
-    description: Configure Yuvomi
+  - name: Mochi Configuration
+    description: Configure Mochi
   - name: User and Group Configuration
-    description: Configure User and Group for Yuvomi
+    description: Configure User and Group for Mochi
   - name: Network Configuration
-    description: Configure Network for Yuvomi
+    description: Configure Network for Mochi
   - name: Storage Configuration
-    description: Configure Storage for Yuvomi
+    description: Configure Storage for Mochi
   - name: Labels Configuration
-    description: Configure Labels for Yuvomi
+    description: Configure Labels for Mochi
   - name: Resources Configuration
-    description: Configure Resources for Yuvomi
+    description: Configure Resources for Mochi
 
 questions:
   - variable: TZ
-    group: Yuvomi Configuration
+    group: Mochi Configuration
     label: Timezone
     schema:
       type: string
@@ -25,7 +25,7 @@ questions:
 
   - variable: yuvomi
     label: ""
-    group: Yuvomi Configuration
+    group: Mochi Configuration
     schema:
       type: dict
       attrs:
@@ -53,7 +53,7 @@ questions:
             private: true
         - variable: additional_envs
           label: Additional Environment Variables
-          description: See https://github.com/ulsklyc/Yuvomi/blob/main/docs/installation.md#environment-variables for available environment variables.
+          description: See https://github.com/ulsklyc/Mochi/blob/main/docs/installation.md#environment-variables for available environment variables.
           schema:
             type: list
             default: []
@@ -81,7 +81,7 @@ questions:
       attrs:
         - variable: user
           label: User ID
-          description: The user id that Yuvomi files will be owned by.
+          description: The user id that Mochi files will be owned by.
           schema:
             type: int
             min: 568
@@ -89,7 +89,7 @@ questions:
             required: true
         - variable: group
           label: Group ID
-          description: The group id that Yuvomi files will be owned by.
+          description: The group id that Mochi files will be owned by.
           schema:
             type: int
             min: 568
@@ -684,14 +684,14 @@ questions:
             attrs:
               - variable: cpus
                 label: CPUs
-                description: CPUs limit for Yuvomi.
+                description: CPUs limit for Mochi.
                 schema:
                   type: int
                   default: 2
                   required: true
               - variable: memory
                 label: Memory (in MB)
-                description: Memory limit for Yuvomi.
+                description: Memory limit for Mochi.
                 schema:
                   type: int
                   default: 4096

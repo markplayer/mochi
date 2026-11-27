@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="title">Yuvomi Setup</title>
-  <meta name="description" content="Set up your self-hosted Yuvomi family planner: server, security keys, integrations and the first admin account.">
+  <title data-i18n="title">Mochi Setup</title>
+  <meta name="description" content="Set up your self-hosted Mochi family planner: server, security keys, integrations and the first admin account.">
   <!-- Fallback-Tokens VOR dem tokens.css-Link: lädt tokens.css (inkl. Dark-Mode-
        Media-Query), gewinnen dessen spätere :root-Regeln per Cascade. Fehlt
        tokens.css (falscher OIKOS_INSTALLER_ROOT, Packaging-/Volume-Fehler), bleibt
@@ -167,7 +167,7 @@
     .steps-nav { display: none; }
 
     /* Marken-Anker über der Karte: Zeichen plus Wortmarke, dasselbe Motiv wie
-       .login-hero__mark in der App. Der Wizard trug bisher kein Yuvomi-Zeichen. */
+       .login-hero__mark in der App. Der Wizard trug bisher kein Mochi-Zeichen. */
     .brand { text-align: center; margin-bottom: 22px; }
     .brand__mark {
       display: inline-flex; align-items: center; justify-content: center;
@@ -188,7 +188,7 @@
       /* Label-Farbe, nicht Akzent. auth.css:77-81 haelt fest, dass DESIGN.md
          einen Titel in Akzentfarbe ausdruecklich verbietet, und hat die
          Anmeldeseite genau deshalb zurueckgesetzt. Der Installer ist die ERSTE
-         Begegnung mit dem Produkt und trug als einziges Yuvomi-Artefakt noch
+         Begegnung mit dem Produkt und trug als einziges Mochi-Artefakt noch
          die abgeloeste Fassung. Die Marke traegt das Tile darueber. */
       letter-spacing: -.01em; color: var(--color-text-primary);
     }
@@ -481,7 +481,7 @@
        Komponenten-Kanon (DESIGN.md, "Boolean in den Einstellungen"): ein
        Schalter wie in Apples Einstellungen, Label links, Zustand rechts. Die
        native Checkbox steht dort unter "Nicht mehr" - der Installer war die
-       erste Begegnung mit Yuvomi und sprach als einzige Stelle noch den alten
+       erste Begegnung mit Mochi und sprach als einzige Stelle noch den alten
        Dialekt (Critique 2026-09-29, 2. Runde, P1). Nachgebaut nach
        toggleRowHtml({ control: 'switch' }) (settings/components.js) und der
        .toggle-Bahn (layout.css, glass.css), nicht importiert: der Installer ist
@@ -911,7 +911,7 @@
     .done-wrap   { text-align: center; padding: 20px 0 8px; }
     /* Der Abschluss trug ein 🎉-Systemsemoji: der einzige Bildinhalt der ganzen
        Reise, auf jedem Betriebssystem anders gerendert und gegen PRODUCT.md:22
-       („kein Konfetti"). Jetzt trägt ihn das Yuvomi-Zeichen in einem Erfolgsring. */
+       („kein Konfetti"). Jetzt trägt ihn das Mochi-Zeichen in einem Erfolgsring. */
     .done-mark {
       display: inline-grid; place-items: center; width: 72px; height: 72px;
       margin-bottom: 16px; border-radius: var(--radius-full);
@@ -1267,7 +1267,7 @@
         </g>
       </svg>
     </span>
-    <div class="brand__word">Yuvomi</div>
+    <div class="brand__word">Mochi</div>
   </div>
 
   <!-- Die Schrittliste. Statisches Markup fuer JEDEN nummerierten Schritt beider
@@ -1293,22 +1293,22 @@
            Kein Knopf: zurueck auf einen laufenden oder fertigen Start fuehrt
            nichts. renderStepNav() setzt data-run (running/ok/failed), solange
            sein Schirm steht; "(fehlgeschlagen)" sagt nur der Screenreader. -->
-      <li class="steps-nav__item" data-nav-step="docker" hidden><span class="steps-nav__link"><span class="steps-nav__mark" aria-hidden="true"></span><span data-i18n="docker.navLabel">Start Yuvomi</span><span class="vh steps-nav__done" data-i18n="common.stepDone">(done)</span><span class="vh steps-nav__failed" data-i18n="docker.stepFailed">(failed)</span></span></li>
+      <li class="steps-nav__item" data-nav-step="docker" hidden><span class="steps-nav__link"><span class="steps-nav__mark" aria-hidden="true"></span><span data-i18n="docker.navLabel">Start Mochi</span><span class="vh steps-nav__done" data-i18n="common.stepDone">(done)</span><span class="vh steps-nav__failed" data-i18n="docker.stepFailed">(failed)</span></span></li>
       <li class="steps-nav__item" data-nav-step="admin" hidden><button type="button" class="steps-nav__link" data-goto="admin" disabled><span class="steps-nav__mark" aria-hidden="true"></span><span data-i18n="admin.title">Create Admin Account</span><span class="vh steps-nav__done" data-i18n="common.stepDone">(done)</span></button></li>
     </ol>
   </nav>
   </div>
 
   <main class="card">
-    <h1 class="vh" data-i18n="title">Yuvomi Setup</h1>
+    <h1 class="vh" data-i18n="title">Mochi Setup</h1>
 
     <!-- Step: Welcome / mode selection -->
     <div class="step" id="step-welcome">
       <div class="card-head">
-        <!-- Die Aufgabe, nicht der Absender: "Willkommen bei Yuvomi" stand direkt
-             unter der Wortmarke "Yuvomi" - zweimal derselbe Absender, und keine
+        <!-- Die Aufgabe, nicht der Absender: "Willkommen bei Mochi" stand direkt
+             unter der Wortmarke "Mochi" - zweimal derselbe Absender, und keine
              Zeile sagte, was hier zu tun ist. -->
-        <h2 tabindex="-1" data-i18n="welcome.title">How would you like to set up Yuvomi?</h2>
+        <h2 tabindex="-1" data-i18n="welcome.title">How would you like to set up Mochi?</h2>
         <p data-i18n="welcome.subtitle">Afterwards, your private family planner runs on your own server.</p>
       </div>
       <div class="card-body">
@@ -1334,7 +1334,7 @@
              Test als Boolean zugesichert und in der README angekuendigt, aber von
              keiner Zeile gelesen. -->
         <div class="info-banner" id="welcome-running" style="display:none" role="note" data-i18n="welcome.containerRunning">
-          Yuvomi is currently running. Saving will restart the container, so it will be briefly unavailable.
+          Mochi is currently running. Saving will restart the container, so it will be briefly unavailable.
         </div>
         <div class="mode-grid">
           <button type="button" class="mode-card is-primary" id="mode-simple">
@@ -1350,7 +1350,7 @@
                 <div class="mode-card__badge" data-i18n="welcome.simpleBadge">Recommended</div>
               </div>
             </div>
-            <div class="mode-card__desc" data-i18n="welcome.simpleDesc">We handle the technical details for you. Perfect for running Yuvomi at home.</div>
+            <div class="mode-card__desc" data-i18n="welcome.simpleDesc">We handle the technical details for you. Perfect for running Mochi at home.</div>
             <div class="mode-card__meta">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
               <span data-i18n="welcome.simpleTime">About 2 minutes</span>
@@ -1415,7 +1415,7 @@
         <button class="btn btn-ghost" data-back data-i18n="common.back">Back</button>
         <!-- Live-Region wie bei rev-next: das Scharfstellen muss angesagt werden. -->
         <span class="vh" role="status" id="simple-armed-note"></span>
-        <button class="btn btn-primary" id="simple-next" data-i18n="simple.start">Set up &amp; start Yuvomi</button>
+        <button class="btn btn-primary" id="simple-next" data-i18n="simple.start">Set up &amp; start Mochi</button>
       </div>
     </div>
 
@@ -1424,7 +1424,7 @@
       <div class="card-head">
         <div class="step-tag"></div>
         <h2 tabindex="-1" data-i18n="config.title">Basic Configuration</h2>
-        <p data-i18n="config.subtitle">How will you access Yuvomi?</p>
+        <p data-i18n="config.subtitle">How will you access Mochi?</p>
       </div>
       <div class="card-body">
         <div class="warn-banner" id="cfg-existing" role="note" style="display:none">
@@ -1438,7 +1438,7 @@
         <div class="field">
           <label for="cfg-host" data-i18n="config.hostLabel">Domain or IP address</label>
           <input type="text" id="cfg-host" value="localhost" placeholder="localhost or 192.168.1.x">
-          <div class="hint" data-i18n="config.hostHint">The address you'll use to open Yuvomi in your browser.</div>
+          <div class="hint" data-i18n="config.hostHint">The address you'll use to open Mochi in your browser.</div>
         </div>
         <div class="field">
           <label for="cfg-port" data-i18n="config.portLabel">Port</label>
@@ -1461,22 +1461,22 @@
              TRUST_PROXY und entscheidet damit, ob die Anmeldung ueber HTTPS
              sicher ist. Genau falsch herum etikettiert - und sachlich gehoert
              beides zu der Frage, die dieser Schritt stellt ("Wie greifst du auf
-             Yuvomi zu?"). Nebenwirkung: plannedOrigin() kennt die endgueltige
+             Mochi zu?"). Nebenwirkung: plannedOrigin() kennt die endgueltige
              Adresse jetzt schon im Kalenderschritt, der frueher davor lag.
              Die Locale-Schluessel behalten ihr advanced.*-Praefix. -->
         <div class="group-label" data-i18n="review.access">Access</div>
         <div class="inset-group">
         <div class="field">
-          <label for="adv-proxy" data-i18n="advanced.proxyLabel">How is Yuvomi exposed?</label>
+          <label for="adv-proxy" data-i18n="advanced.proxyLabel">How is Mochi exposed?</label>
           <select id="adv-proxy">
             <option value="proxy" data-i18n="advanced.proxyBehindHttps">Behind a reverse proxy with HTTPS (Caddy, nginx, Traefik)</option>
             <option value="direct" data-i18n="advanced.proxyDirect">Direct access over localhost / HTTP</option>
           </select>
-          <div class="hint" data-i18n="advanced.proxyHint">Pick "Direct access" if you open Yuvomi over http:// - otherwise you cannot sign in. Behind a reverse proxy with HTTPS, pick the first option.</div>
+          <div class="hint" data-i18n="advanced.proxyHint">Pick "Direct access" if you open Mochi over http:// - otherwise you cannot sign in. Behind a reverse proxy with HTTPS, pick the first option.</div>
         </div>
         <!-- BASE_URL wurde bisher aus Schema, Host und Port abgeleitet. Hinter
              einem Reverse-Proxy stimmt das nie: die öffentliche Adresse ist
-             https://yuvomi.example.com, nicht host:port des Containers. Der
+             https://mochi.example.com, nicht host:port des Containers. Der
              CLI-Installer fragt sie aus genau diesem Grund ausdrücklich ab
              (tools/installer/README.md). Ein falscher Wert fällt erst Wochen
              später auf, weil er nur Reset- und Einladungsmails betrifft - deren
@@ -1485,8 +1485,8 @@
              leer, ändert sich gegenüber vorher nichts. -->
         <div class="field">
           <label for="adv-base-url" data-i18n="advanced.baseUrlLabel">Public address</label>
-          <input type="text" id="adv-base-url" placeholder="https://yuvomi.example.com">
-          <div class="hint" data-i18n="advanced.baseUrlHint">The address your family opens Yuvomi at - not the container's host and port. Used for password reset and invitation links.</div>
+          <input type="text" id="adv-base-url" placeholder="https://mochi.example.com">
+          <div class="hint" data-i18n="advanced.baseUrlHint">The address your family opens Mochi at - not the container's host and port. Used for password reset and invitation links.</div>
         </div>
         </div>
 
@@ -1613,7 +1613,7 @@
       <div class="card-head">
         <div class="step-tag"></div>
         <h2 tabindex="-1" data-i18n="calendar.title">Calendar Sync</h2>
-        <p data-i18n="calendar.subtitle">Connect Yuvomi to Google Calendar, Outlook or Apple iCloud. All optional - expand to configure.</p>
+        <p data-i18n="calendar.subtitle">Connect Mochi to Google Calendar, Outlook or Apple iCloud. All optional - expand to configure.</p>
       </div>
       <div class="card-body">
         <!-- Drei Anbieter, EINE Gruppe: jede Zeile klappt in sich selbst auf. -->
@@ -1679,7 +1679,7 @@
               <label for="outlook-secret" data-i18n="calendar.outlookSecretLabel">Client Secret</label>
               <input type="password" id="outlook-secret">
             </div>
-            <p class="hint" data-i18n="calendar.outlookNote">One-way push: Yuvomi stays the source of truth and overwrites changes made in Outlook. Family accounts are connected later in the app under Settings.</p>
+            <p class="hint" data-i18n="calendar.outlookNote">One-way push: Mochi stays the source of truth and overwrites changes made in Outlook. Family accounts are connected later in the app under Settings.</p>
           </div>
         </div>
         <!-- Apple zuletzt und als "Legacy": die .env traegt genau EIN iCloud-Konto,
@@ -1740,7 +1740,7 @@
         </div>
         </div>
         <!-- Eingeschaltet folgen zwei Gruppen entlang der Frage, die sie
-             beantworten: wie Yuvomi den Server erreicht, und als wer es schreibt. -->
+             beantworten: wie Mochi den Server erreicht, und als wer es schreibt. -->
         <div id="email-fields" style="display:none">
           <div class="group-label" data-i18n="common.groupServer">Server</div>
           <div class="inset-group">
@@ -1779,12 +1779,12 @@
           <div class="inset-group">
           <div class="field">
             <label for="email-from" data-i18n="email.fromLabel">Sender address</label>
-            <input type="email" id="email-from" placeholder="yuvomi@example.com">
+            <input type="email" id="email-from" placeholder="mochi@example.com">
             <div class="hint" data-i18n="email.fromHint">The “from” address recipients will see. Many providers require it to match your username.</div>
           </div>
           <div class="field">
             <label for="email-from-name"><span data-i18n="email.fromNameLabel">Sender name</span> <span class="opt" data-i18n="common.opt">(optional)</span></label>
-            <input type="text" id="email-from-name" placeholder="Yuvomi">
+            <input type="text" id="email-from-name" placeholder="Mochi">
           </div>
           </div>
         </div>
@@ -1803,7 +1803,7 @@
          Bildschirm trug - der zweitgroesste hatte 12. Der Schnitt laeuft entlang
          einer Frage, nicht entlang einer Zahl: hier steht alles, was entscheidet,
          WO Daten liegen (Ordner, Sicherungen, Dokumentablage); im Erweitert-Schritt
-         bleibt, was entscheidet, WOMIT sich Yuvomi verbindet.
+         bleibt, was entscheidet, WOMIT sich Mochi verbindet.
 
          Beide Schritte sind jetzt nummeriert. 'advanced' stand in UNNUMBERED mit
          der Begruendung "optionaler Sammel-Schritt" - und war damit ausgerechnet
@@ -2048,13 +2048,13 @@
         </div>
 
         <!-- Die drei Freigaben stehen zusammen, weil sie DIESELBE Frage beantworten:
-             darf Yuvomi Ziele im eigenen Netz erreichen? Sie hingen vorher an drei
+             darf Mochi Ziele im eigenen Netz erreichen? Sie hingen vorher an drei
              Orten - zwei lose unter "Weitere Optionen", eine im WebDAV-Akkordeon -,
              weil sie technisch an verschiedenen Feldern haengen. Die Pruefseite fasst
              sie laengst zu einer Zeile zusammen und begruendet das dort auch; was sie
              als eine Auskunft zeigt, wird hier als eine Frage gestellt. -->
         <div class="group-label" data-i18n="advanced.sectionPrivateNetwork">Access to your home network</div>
-        <p class="group-note" data-i18n="advanced.privateNetworkHint">Yuvomi refuses connections to addresses on your own network by default, which protects against a server being tricked into reaching internal services. Enable what you actually run at home.</p>
+        <p class="group-note" data-i18n="advanced.privateNetworkHint">Mochi refuses connections to addresses on your own network by default, which protects against a server being tricked into reaching internal services. Enable what you actually run at home.</p>
         <!-- Die drei Einzel-Hints lagen fertig uebersetzt in allen 24 Locales,
              wurden aber nie gerendert - dabei tragen genau sie die Anker
              (Mealie, Tandoor, Nextcloud), an denen ein Erstinstallierer erkennt,
@@ -2086,7 +2086,7 @@
         <div class="field">
           <label for="adv-sync-interval" data-i18n="advanced.syncIntervalLabel">Calendar sync interval (minutes)</label>
           <input type="number" id="adv-sync-interval" min="5" max="1440" step="5" placeholder="15">
-          <div class="hint" data-i18n="advanced.syncIntervalHint">How often Yuvomi syncs calendars and contacts. Raise it if your provider rate-limits you.</div>
+          <div class="hint" data-i18n="advanced.syncIntervalHint">How often Mochi syncs calendars and contacts. Raise it if your provider rate-limits you.</div>
         </div>
         <div class="field">
           <label for="adv-fixer" data-i18n="advanced.fixerLabel">Fixer API key (live currency rates)</label>
@@ -2228,10 +2228,10 @@
       <div class="card-head">
         <div class="step-tag"></div>
         <!-- Titel und Untertitel wechseln mit dem Ausgang (setDockerHead): der
-             Schlussstand "Yuvomi laeuft" bzw. "konnte nicht gestartet werden"
+             Schlussstand "Mochi laeuft" bzw. "konnte nicht gestartet werden"
              steht dort, wo man zuerst hinsieht. data-i18n wandert mit, damit
              ein Sprachwechsel den Zustand behaelt. -->
-        <h2 tabindex="-1" id="dkr-title" data-i18n="docker.title">Starting Yuvomi</h2>
+        <h2 tabindex="-1" id="dkr-title" data-i18n="docker.title">Starting Mochi</h2>
         <p id="dkr-subtitle" data-i18n="docker.subtitle">Pulling the image and starting the Docker container.</p>
       </div>
       <div class="card-body">
@@ -2303,7 +2303,7 @@
       <div class="card-head">
         <div class="step-tag"></div>
         <h2 tabindex="-1" data-i18n="admin.title">Create Admin Account</h2>
-        <p data-i18n="admin.subtitle">Set up your first login. This account has full access to Yuvomi.</p>
+        <p data-i18n="admin.subtitle">Set up your first login. This account has full access to Mochi.</p>
       </div>
       <div class="card-body">
         <div class="inset-group">
@@ -2378,7 +2378,7 @@
               </g>
             </svg>
           </div>
-          <h2 tabindex="-1" data-i18n="done.title">Yuvomi is ready!</h2>
+          <h2 tabindex="-1" data-i18n="done.title">Mochi is ready!</h2>
           <!-- Kein data-i18n: der Text haengt seit dem 404-Zweig vom Zustand ab
                (frisch angelegt gegen schon vorhanden). applyTranslations wuerde
                beim Sprachwechsel den Grundtext zurueckschreiben und die
@@ -2402,7 +2402,7 @@
               The file could not be loaded - the installer has most likely shut down already. Your keys are in the .env file on your server.
             </div>
             <div class="hint" id="done-path" style="display:none; margin:0; font-family:var(--font-mono); word-break:break-all"></div>
-            <a id="done-link" class="open-link" href="#" target="_blank" rel="noopener" data-i18n="done.open">Open Yuvomi &#x2192;</a>
+            <a id="done-link" class="open-link" href="#" target="_blank" rel="noopener" data-i18n="done.open">Open Mochi &#x2192;</a>
             <!-- Der Installer beendet sich nach der Kontoerstellung von selbst.
                  Wer den Tab liegen lässt, findet den Download-Endpunkt tot vor -
                  das gehört auf den Bildschirm, nicht nur in den Quelltext. -->
@@ -2434,7 +2434,7 @@
             </a>
             <div class="next-step next-step--static">
               <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
-              <span><b data-i18n="done.nextInstall">Install it on your phones</b><br><span data-i18n="done.nextInstallDesc">Open Yuvomi on a phone and add it to the home screen - it works offline.</span></span>
+              <span><b data-i18n="done.nextInstall">Install it on your phones</b><br><span data-i18n="done.nextInstallDesc">Open Mochi on a phone and add it to the home screen - it works offline.</span></span>
             </div>
             </div>
           </div>
@@ -2744,7 +2744,7 @@ function plannedOrigin() {
   // drei falsche Redirect-URIs und einen Oeffnen-Knopf auf localhost.
   const field = $('adv-base-url');
   const typed = field?.dataset.touched ? field.value.trim().replace(/\/+$/, '') : '';
-  // Ohne http(s)-Schema ist die Eingabe keine Origin: "yuvomi.example.com"
+  // Ohne http(s)-Schema ist die Eingabe keine Origin: "mochi.example.com"
   // ergaebe schemalose Redirect-URIs, eine kaputte BASE_URL in der .env und
   // einen Oeffnen-Link, der jedes getippte Schema unbesehen uebernaehme.
   if (typed.startsWith('http://') || typed.startsWith('https://')) return typed;
@@ -3624,7 +3624,7 @@ $('cfg-next').addEventListener('click', () => {
 
   // Reverse proxy vs. direct access drives the secure-cookie / trust-proxy pair.
   // Steht seit dem Umzug hier statt in adv-next: die Entscheidung gehoert zu
-  // "Wie greifst du auf Yuvomi zu?", und alles Weitere (Schema, BASE_URL, die
+  // "Wie greifst du auf Mochi zu?", und alles Weitere (Schema, BASE_URL, die
   // Redirect-URIs im Kalenderschritt) haengt daran.
   if ($('adv-proxy').value === 'direct') {
     S.SESSION_SECURE = 'false';     // allow login cookies over plain HTTP
@@ -3912,7 +3912,7 @@ $('storage-next').addEventListener('click', () => {
 
 $('adv-next').addEventListener('click', () => {
   clearInvalid();
-  // Alles, was entscheidet, WOMIT sich Yuvomi verbindet. Speicher und
+  // Alles, was entscheidet, WOMIT sich Mochi verbindet. Speicher und
   // Sicherungen stehen einen Schritt davor.
   const origin = S.BASE_URL;
   if (S.GOOGLE_CLIENT_ID) S.GOOGLE_REDIRECT_URI = `${origin}/api/v1/calendar/google/callback`;
@@ -4030,7 +4030,7 @@ function renderReview() {
     ['rv-document-google-drive', S.GOOGLE_DRIVE_REDIRECT_URI ? setUp : ''],
   ]);
   // Die vier Heimnetz-Schalter zusammen in einer Zeile: sie beantworten dieselbe
-  // Frage („darf Yuvomi Ziele im eigenen Netz erreichen?"). Ein Schalter ist
+  // Frage („darf Mochi Ziele im eigenen Netz erreichen?"). Ein Schalter ist
   // nie "nicht eingerichtet", also steht die Zeile immer da - im Grundzustand
   // mit "Aus".
   const privateNet = [

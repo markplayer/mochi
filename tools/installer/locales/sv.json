@@ -1,5 +1,5 @@
 {
-  "title": "Yuvomi-installation",
+  "title": "Mochi-installation",
   "common": {
     "continue": "Fortsätt",
     "setUp": "Konfigurerat",
@@ -21,10 +21,10 @@
   },
   "config": {
     "title": "Grundkonfiguration",
-    "subtitle": "Hur kommer du att nå Yuvomi?",
+    "subtitle": "Hur kommer du att nå Mochi?",
     "existing": "Befintlig konfiguration upptäckt — en säkerhetskopia av din nuvarande .env-fil skapas innan den sparas.",
     "hostLabel": "Domän eller IP-adress",
-    "hostHint": "Adressen du använder för att öppna Yuvomi i webbläsaren.",
+    "hostHint": "Adressen du använder för att öppna Mochi i webbläsaren.",
     "portLabel": "Port",
     "tzLabel": "Tidszon",
     "tzHint": "Används som standard för hushållet. Du kan ändra den senare i appen under Inställningar → Konto → Utseende.",
@@ -67,7 +67,7 @@
   },
   "calendar": {
     "title": "Kalendersynkronisering",
-    "subtitle": "Anslut Yuvomi till Google Kalender, Outlook eller Apple iCloud. Alla valfria - expandera för att konfigurera.",
+    "subtitle": "Anslut Mochi till Google Kalender, Outlook eller Apple iCloud. Alla valfria - expandera för att konfigurera.",
     "google": "Google Kalender",
     "googleHint": "Skapa OAuth-uppgifter på {{link}}. Omdirigerings-URI: {{redirect}}",
     "googleLink": "console.cloud.google.com",
@@ -88,7 +88,7 @@
     "outlookLink": "entra.microsoft.com",
     "outlookIdLabel": "Klient-ID",
     "outlookSecretLabel": "Klienthemlighet",
-    "outlookNote": "Enkelriktad push: Yuvomi förblir källan - ändringar gjorda i Outlook skrivs över. Familjens konton kopplas senare i appens inställningar."
+    "outlookNote": "Enkelriktad push: Mochi förblir källan - ändringar gjorda i Outlook skrivs över. Familjens konton kopplas senare i appens inställningar."
   },
   "review": {
     "title": "Granskning",
@@ -134,8 +134,8 @@
     "moduleWebInstall": "Installera moduler från Inställningar"
   },
   "docker": {
-    "title": "Startar Yuvomi",
-    "navLabel": "Starta Yuvomi",
+    "title": "Startar Mochi",
+    "navLabel": "Starta Mochi",
     "subtitle": "Hämtar avbildningen och startar Docker-containern.",
     "elapsed": "{{n}} s förflutna",
     "running": "Containern är frisk och körs",
@@ -156,14 +156,14 @@
     "stepBoot": "Starta containern",
     "stepHealth": "Hälsokontroll",
     "stepFailed": "(misslyckades)",
-    "doneTitle": "Yuvomi körs",
+    "doneTitle": "Mochi körs",
     "doneSubtitle": "Containern klarade hälsokontrollen.",
     "doneIn": "Klart på {{n}} s",
     "failedSubtitle": "Loggen nedan visar vad som gick fel."
   },
   "admin": {
     "title": "Skapa administratörskonto",
-    "subtitle": "Konfigurera din första inloggning. Detta konto har full åtkomst till Yuvomi.",
+    "subtitle": "Konfigurera din första inloggning. Detta konto har full åtkomst till Mochi.",
     "userLabel": "Användarnamn",
     "userHint": "3-64 tecken: bokstäver, siffror, . - _",
     "nameLabel": "Visningsnamn",
@@ -180,9 +180,9 @@
     "errCreate": "Det gick inte att skapa administratörskontot."
   },
   "done": {
-    "title": "Yuvomi är klart!",
+    "title": "Mochi är klart!",
     "subtitle": "Din familjeplanerare körs och ditt administratörskonto är konfigurerat.",
-    "open": "Öppna Yuvomi →",
+    "open": "Öppna Mochi →",
     "backupReminder": "Kom ihåg att säkerhetskopiera din .env-fil nu — den innehåller dina nycklar.",
     "download": "Ladda ner .env-filen",
     "savedTo": "Sparad i {{path}}",
@@ -196,16 +196,16 @@
     "nextRegion": "Region och språk",
     "nextRegionDesc": "Ställ in valuta, datumformat och helgdagar efter där du bor.",
     "nextInstall": "Installera på telefonerna",
-    "nextInstallDesc": "Öppna Yuvomi i telefonen och lägg till den på hemskärmen - den fungerar offline.",
-    "subtitleExisting": "Yuvomi körs. Den här installationen har redan ett administratörskonto - logga in med dina befintliga uppgifter."
+    "nextInstallDesc": "Öppna Mochi i telefonen och lägg till den på hemskärmen - den fungerar offline.",
+    "subtitleExisting": "Mochi körs. Den här installationen har redan ett administratörskonto - logga in med dina befintliga uppgifter."
   },
   "advanced": {
     "title": "Avancerade inställningar",
     "subtitle": "Enkel inloggning, åtkomst till ditt hemnätverk och några finjusteringar. Allt är valfritt.",
-    "proxyLabel": "Hur exponeras Yuvomi?",
+    "proxyLabel": "Hur exponeras Mochi?",
     "proxyBehindHttps": "Bakom en omvänd proxy med HTTPS (Caddy, nginx, Traefik)",
     "proxyDirect": "Direkt åtkomst via localhost / HTTP",
-    "proxyHint": "Välj \"Direktåtkomst\" om du öppnar Yuvomi via http:// - annars kan du inte logga in. Bakom en omvänd proxy med HTTPS väljer du det första alternativet.",
+    "proxyHint": "Välj \"Direktåtkomst\" om du öppnar Mochi via http:// - annars kan du inte logga in. Bakom en omvänd proxy med HTTPS väljer du det första alternativet.",
     "oidc": "Enkel inloggning (OIDC)",
     "oidcHint": "Fyll i alla fyra fält för att aktivera SSO, eller lämna dem tomma.",
     "oidcIssuerLabel": "Issuer-URL",
@@ -270,29 +270,29 @@
     "oidcAllowSignup": "Låt SSO-inloggningar skapa nya konton",
     "oidcAllowSignupHint": "Stäng av det om din leverantör betjänar fler personer än det här hushållet. Befintliga konton loggar fortfarande in och länkas fortfarande.",
     "baseUrlLabel": "Publik adress",
-    "baseUrlHint": "Adressen där din familj öppnar Yuvomi - inte containerns värd och port. Används för länkar till lösenordsåterställning och inbjudningar.",
+    "baseUrlHint": "Adressen där din familj öppnar Mochi - inte containerns värd och port. Används för länkar till lösenordsåterställning och inbjudningar.",
     "syncIntervalLabel": "Synkroniseringsintervall för kalender (minuter)",
-    "syncIntervalHint": "Hur ofta Yuvomi synkroniserar kalendrar och kontakter. Höj det om din leverantör begränsar antalet anrop.",
+    "syncIntervalHint": "Hur ofta Mochi synkroniserar kalendrar och kontakter. Höj det om din leverantör begränsar antalet anrop.",
     "errSyncInterval": "Ange ett positivt heltal antal minuter.",
     "sectionPrivateNetwork": "Åtkomst till ditt hemnätverk",
-    "privateNetworkHint": "Yuvomi vägrar som standard anslutningar till adresser i ditt eget nätverk, vilket skyddar mot att servern luras att nå interna tjänster. Aktivera det du faktiskt kör hemma.",
+    "privateNetworkHint": "Mochi vägrar som standard anslutningar till adresser i ditt eget nätverk, vilket skyddar mot att servern luras att nå interna tjänster. Aktivera det du faktiskt kör hemma.",
     "authPasswordLogin": "Behåll inloggning med användarnamn och lösenord",
     "authPasswordLoginHint": "Om du stänger av detta blir SSO enda vägen in: inloggningsformuläret och lösenordsåterställningen försvinner. Om leverantören blir onåbar går vägen tillbaka via .env-filen och en omstart.",
     "moduleWebInstall": "Tillåt installation av moduler från Inställningar",
     "moduleWebInstallHint": "Låter en administratör lägga tredjepartsmoduler på servern från webbgränssnittet (ZIP-uppladdning eller GitHub-URL) utan filåtkomst. Installerade moduler förblir avstängda tills en administratör godkänner dem. Av: moduler kopieras för hand till modulmappen."
   },
   "welcome": {
-    "title": "Hur vill du konfigurera Yuvomi?",
+    "title": "Hur vill du konfigurera Mochi?",
     "subtitle": "Sedan körs din privata familjeplanerare på din egen server.",
     "simpleTitle": "Enkel installation",
     "simpleBadge": "Rekommenderas",
-    "simpleDesc": "Vi sköter de tekniska detaljerna åt dig. Perfekt för att köra Yuvomi hemma.",
+    "simpleDesc": "Vi sköter de tekniska detaljerna åt dig. Perfekt för att köra Mochi hemma.",
     "simpleTime": "Ungefär 2 minuter",
     "advancedTitle": "Avancerad installation",
     "advancedDesc": "Full kontroll: omvänd proxy, kalendersynk, e-post, enkel inloggning och säkerhetskopior.",
     "advancedTime": "Varje alternativ, steg för steg",
     "existingLocked": "En befintlig installation hittades. Använd den avancerade installationen så att dina nuvarande inställningar behålls.",
-    "containerRunning": "Yuvomi körs just nu. Att spara startar om containern, så den blir kortvarigt otillgänglig."
+    "containerRunning": "Mochi körs just nu. Att spara startar om containern, så den blir kortvarigt otillgänglig."
   },
   "simple": {
     "title": "Klart att köra",
@@ -305,7 +305,7 @@
     "itemBackupsDesc": "En lokal säkerhetskopia sparas varje natt.",
     "backupReminder": "Säkerhetskopiera den genererade .env-filen efter installationen — den innehåller dina enda krypteringsnycklar.",
     "switchAdvanced": "Behöver du fler alternativ? Byt till avancerad installation",
-    "start": "Konfigurera & starta Yuvomi"
+    "start": "Konfigurera & starta Mochi"
   },
   "email": {
     "title": "E-post & lösenordsåterställning",

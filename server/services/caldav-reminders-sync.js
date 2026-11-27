@@ -32,10 +32,10 @@ export class ReminderListAssigneeError extends Error {}
 // --------------------------------------------------------
 
 /**
- * Map an RFC-5545 VTODO PRIORITY (1–9, 0/undefined) to an Yuvomi task priority.
+ * Map an RFC-5545 VTODO PRIORITY (1–9, 0/undefined) to an Mochi task priority.
  * 1–4 → high, 5 → medium, 6–9 → low, else none.
  *
- * `current` ist die lokale Priorität, falls es die Aufgabe schon gibt. Yuvomi
+ * `current` ist die lokale Priorität, falls es die Aufgabe schon gibt. Mochi
  * kennt vier Stufen, RFC 5545 drei Bänder - `urgent` und `high` teilen sich das
  * obere. Meldet der Server dasselbe Band, in dem die Aufgabe lokal schon liegt,
  * bleibt die feinere lokale Angabe stehen; sonst käme jede hochgeschobene
@@ -60,7 +60,7 @@ function mapVtodoPriority(p, current = null) {
 const LOCAL_OPEN_STATES = new Set(['in_progress']);
 
 /**
- * VTODO-Status → Yuvomi-Aufgabenstatus, unter Rücksicht auf den lokalen Stand:
+ * VTODO-Status → Mochi-Aufgabenstatus, unter Rücksicht auf den lokalen Stand:
  * ohne ihn käme eine begonnene oder abgelegte Aufgabe bei jedem Lauf als
  * „offen" zurück (#617).
  */
@@ -78,7 +78,7 @@ function mapVtodoStatus(todo, current = null) {
  * UTC, `DUE;TZID=…` wird dorthin umgerechnet. `due_date`/`due_time` einer Aufgabe
  * sind dagegen reine Wanduhr-Werte, die die Oberfläche unverändert anzeigt - der
  * Instant muss deshalb erst in die Zone des Haushalts (#617). Ohne diesen Schritt
- * stand eine um 14:30 fällige Aufgabe in Yuvomi um 12:30, verschoben um genau den
+ * stand eine um 14:30 fällige Aufgabe in Mochi um 12:30, verschoben um genau den
  * Zonenoffset. Eine Fälligkeit ohne Zonenangabe (floating) ist bereits Wanduhr
  * und bleibt unangetastet.
  */
@@ -283,7 +283,7 @@ function updateReminderSelection(accountId, listUrl, { enabled, targetModule, de
 }
 
 // --------------------------------------------------------
-// Upsert Helpers (Inbound: Server → Yuvomi)
+// Upsert Helpers (Inbound: Server → Mochi)
 // --------------------------------------------------------
 
 /**
@@ -366,7 +366,7 @@ function upsertTask(todo, accountId, createdBy, objectUrl = null, { completions 
       assignListDefault(d, Number(taskId), defaultAssignees);
     }
 
-    // Derselbe Erledigungseintrag wie beim Abhaken in Yuvomi (#1836): ohne ihn
+    // Derselbe Erledigungseintrag wie beim Abhaken in Mochi (#1836): ohne ihn
     // fehlte eine auf dem Telefon abgehakte Aufgabe im Verlauf und an der Wand
     // ("heute erledigt"), und eine dort wieder geöffnete behielte ihren Eintrag.
     // Keine Person - der Sync weiss nicht, wer abgehakt hat (Begründung an
@@ -421,7 +421,7 @@ function upsertTask(todo, accountId, createdBy, objectUrl = null, { completions 
  *
  * Nur, wo die Zeile noch auf dem Status steht, den der Upsert gesehen hat, und
  * keine lokale Bearbeitung auf ihren Push wartet: zwischen Upsert und hier
- * liegen die Abrufe der übrigen Listen. Wer die Aufgabe in der Zeit in Yuvomi
+ * liegen die Abrufe der übrigen Listen. Wer die Aufgabe in der Zeit in Mochi
  * umgeschaltet oder bearbeitet hat, gewinnt wie sonst im Inbound (#617), und
  * ihren Eintrag hat die Route schon richtig gestellt.
  *
@@ -486,7 +486,7 @@ function pastOrNull(iso) {
  * danach, und über Listengrenzen hinweg ohnehin. Erst wenn alle UIDs eine
  * lokale ID haben, ist die Zuordnung entscheidbar.
  *
- * Yuvomi kennt genau eine Ebene (die POST-Route weist ein Enkelkind ab), CalDAV
+ * Mochi kennt genau eine Ebene (die POST-Route weist ein Enkelkind ab), CalDAV
  * kennt beliebig tiefe Ketten. Ein Enkel wird deshalb an den obersten Vorfahren
  * gehängt statt fallen gelassen - flach unter dem falschen Kopf ist immer noch
  * eine Hierarchie, gar keine wäre der gemeldete Zustand.
@@ -535,7 +535,7 @@ function applyTaskRelations(seen) {
     const rootUid = parentUidOf.has(uid) ? rootOf(uid) : null;
     const parentId = rootUid ? idByUid.get(rootUid) ?? null : null;
     // Auch der NULL-Fall muss geschrieben werden: wer auf dem Server aus der
-    // Unterliste gezogen wurde, ist sonst in Yuvomi für immer ein Kind.
+    // Unterliste gezogen wurde, ist sonst in Mochi für immer ein Kind.
     if (update.run(parentId, entry.taskId, parentId).changes > 0) changed.add(Number(entry.taskId));
   }
   return changed;
@@ -1115,7 +1115,7 @@ async function runSync({ createClient: makeClient } = {}) {
       }
 
       // Dasselbe für den Einkauf (#831). Ein Artikel trägt kein eigenes Ziel -
-      // die Zuordnung Server-Liste ↔ Yuvomi-Liste ist die Zielangabe, also
+      // die Zuordnung Server-Liste ↔ Mochi-Liste ist die Zielangabe, also
       // reicht sie hier hinein.
       try {
         const shoppingSelections = enabledLists.filter((s) => s.target_module === 'shopping');

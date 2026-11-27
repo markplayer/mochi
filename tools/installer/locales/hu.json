@@ -1,5 +1,5 @@
 {
-  "title": "Yuvomi Beállítási varázsló",
+  "title": "Mochi Beállítási varázsló",
   "common": {
     "continue": "Folytatás",
     "setUp": "Beállítva",
@@ -21,10 +21,10 @@
   },
   "config": {
     "title": "Alapbeállítások",
-    "subtitle": "Hogyan fogja elérni a Yuvomi-t?",
+    "subtitle": "Hogyan fogja elérni a Mochi-t?",
     "existing": "Már létezik konfiguráció — a jelenlegi .env fájl biztonsági mentésre kerül a mentés előtt.",
     "hostLabel": "Domain vagy IP cím",
-    "hostHint": "Az a cím, amellyel megnyitja a Yuvomi-t a böngészőjében.",
+    "hostHint": "Az a cím, amellyel megnyitja a Mochi-t a böngészőjében.",
     "portLabel": "Port",
     "tzLabel": "Időzóna",
     "tzHint": "A háztartás alapértéke lesz. Később az alkalmazásban módosíthatod: Beállítások → Fiók → Megjelenés.",
@@ -67,7 +67,7 @@
   },
   "calendar": {
     "title": "Naptár szinkronizálás",
-    "subtitle": "Csatlakoztassa a Yuvomi-t a Google Naptárhoz, az Outlookhoz vagy az Apple iCloudhoz. Mindegyik opcionális - bővítse a konfigurációhoz.",
+    "subtitle": "Csatlakoztassa a Mochi-t a Google Naptárhoz, az Outlookhoz vagy az Apple iCloudhoz. Mindegyik opcionális - bővítse a konfigurációhoz.",
     "google": "Google Naptár",
     "googleHint": "Hozzon létre OAuth hitelesítő adatokat itt: {{link}}. Átirányítási URI: {{redirect}}",
     "googleLink": "console.cloud.google.com",
@@ -88,7 +88,7 @@
     "outlookLink": "entra.microsoft.com",
     "outlookIdLabel": "Ügyfél azonosító",
     "outlookSecretLabel": "Ügyfél titkos kulcs",
-    "outlookNote": "Egyirányú push: a Yuvomi marad a mérvadó - az Outlookban tett módosítások felülíródnak. A családi fiókok később, az alkalmazás beállításaiban csatlakoztathatók."
+    "outlookNote": "Egyirányú push: a Mochi marad a mérvadó - az Outlookban tett módosítások felülíródnak. A családi fiókok később, az alkalmazás beállításaiban csatlakoztathatók."
   },
   "review": {
     "title": "Áttekintés",
@@ -134,8 +134,8 @@
     "moduleWebInstall": "Modulok telepítése a Beállításokból"
   },
   "docker": {
-    "title": "Yuvomi indítása",
-    "navLabel": "Yuvomi indítása",
+    "title": "Mochi indítása",
+    "navLabel": "Mochi indítása",
     "subtitle": "A kép letöltése és a Docker konténer indítása.",
     "elapsed": "{{n}}s eltelt",
     "running": "A konténer egészséges és fut",
@@ -156,14 +156,14 @@
     "stepBoot": "Konténer indítása",
     "stepHealth": "Állapotellenőrzés",
     "stepFailed": "(sikertelen)",
-    "doneTitle": "A Yuvomi fut",
+    "doneTitle": "A Mochi fut",
     "doneSubtitle": "A konténer átment az állapotellenőrzésen.",
     "doneIn": "Kész {{n}}s alatt",
     "failedSubtitle": "Az alábbi napló megmutatja, mi romlott el."
   },
   "admin": {
     "title": "Adminisztrátor fiók létrehozása",
-    "subtitle": "Állítsa be az első bejelentkezést. Ez a fiók teljes hozzáféréssel rendelkezik a Yuvomihoz.",
+    "subtitle": "Állítsa be az első bejelentkezést. Ez a fiók teljes hozzáféréssel rendelkezik a Mochihoz.",
     "userLabel": "Felhasználónév",
     "userHint": "3-64 karakter: betűk, számok, . - _",
     "nameLabel": "Megjelenítendő név",
@@ -180,9 +180,9 @@
     "errCreate": "Nem sikerült létrehozni az adminisztrátor fiókot."
   },
   "done": {
-    "title": "Yuvomi készen áll!",
+    "title": "Mochi készen áll!",
     "subtitle": "A családi tervező fut, és az adminisztrátor fiók be van állítva.",
-    "open": "Yuvomi megnyitása →",
+    "open": "Mochi megnyitása →",
     "backupReminder": "Ne feledd most menteni a .env fájlt — ez tartalmazza a kulcsaidat.",
     "download": ".env fájl letöltése",
     "savedTo": "Elmentve ide: {{path}}",
@@ -196,16 +196,16 @@
     "nextRegion": "Régió és nyelv",
     "nextRegionDesc": "Állítsd be a pénznemet, a dátumformátumot és az ünnepnapokat a lakóhelyed szerint.",
     "nextInstall": "Telepítsd a telefonokra",
-    "nextInstallDesc": "Nyisd meg a Yuvomit telefonon, és tedd a kezdőképernyőre - offline is működik.",
-    "subtitleExisting": "A Yuvomi fut. Ennek a telepítésnek már van rendszergazdai fiókja - jelentkezz be a meglévő adataiddal."
+    "nextInstallDesc": "Nyisd meg a Mochit telefonon, és tedd a kezdőképernyőre - offline is működik.",
+    "subtitleExisting": "A Mochi fut. Ennek a telepítésnek már van rendszergazdai fiókja - jelentkezz be a meglévő adataiddal."
   },
   "advanced": {
     "title": "Speciális beállítások",
     "subtitle": "Egyszeri bejelentkezés, hozzáférés az otthoni hálózathoz és néhány finombeállítás. Minden opcionális.",
-    "proxyLabel": "Hogyan van kitéve a Yuvomi?",
+    "proxyLabel": "Hogyan van kitéve a Mochi?",
     "proxyBehindHttps": "Reverse proxy mögött HTTPS-sel (Caddy, nginx, Traefik)",
     "proxyDirect": "Közvetlen hozzáférés localhost / HTTP-n keresztül",
-    "proxyHint": "Válaszd a „Közvetlen hozzáférés\" lehetőséget, ha http://-en nyitod meg a Yuvomit - különben nem tudsz bejelentkezni. HTTPS-es fordított proxy mögött az első lehetőséget válaszd.",
+    "proxyHint": "Válaszd a „Közvetlen hozzáférés\" lehetőséget, ha http://-en nyitod meg a Mochit - különben nem tudsz bejelentkezni. HTTPS-es fordított proxy mögött az első lehetőséget válaszd.",
     "oidc": "Egyszeri bejelentkezés (OIDC)",
     "oidcHint": "Töltse ki mind a négy mezőt az SSO engedélyezéséhez, vagy hagyja üresen.",
     "oidcIssuerLabel": "Kibocsátó URL",
@@ -270,29 +270,29 @@
     "oidcAllowSignup": "Az SSO bejelentkezések létrehozhatnak új fiókokat",
     "oidcAllowSignupHint": "Kapcsolja ki, ha a szolgáltató több embert szolgál ki, mint ez a háztartás. A meglévő fiókok továbbra is bejelentkeznek és összekapcsolódnak.",
     "baseUrlLabel": "Nyilvános cím",
-    "baseUrlHint": "Az a cím, amelyen a családod megnyitja a Yuvomit - nem a konténer gazdagépe és portja. Jelszó-visszaállítási és meghívó linkekhez használatos.",
+    "baseUrlHint": "Az a cím, amelyen a családod megnyitja a Mochit - nem a konténer gazdagépe és portja. Jelszó-visszaállítási és meghívó linkekhez használatos.",
     "syncIntervalLabel": "Naptár-szinkronizálás gyakorisága (perc)",
-    "syncIntervalHint": "Milyen gyakran szinkronizálja a Yuvomi a naptárakat és névjegyeket. Növeld, ha a szolgáltatód korlátozza.",
+    "syncIntervalHint": "Milyen gyakran szinkronizálja a Mochi a naptárakat és névjegyeket. Növeld, ha a szolgáltatód korlátozza.",
     "errSyncInterval": "Adj meg egy pozitív egész számot percben.",
     "sectionPrivateNetwork": "Hozzáférés az otthoni hálózatodhoz",
-    "privateNetworkHint": "A Yuvomi alapértelmezés szerint elutasítja a saját hálózatod címeire irányuló kapcsolatokat, ami megvédi attól, hogy a kiszolgálót belső szolgáltatások elérésére vegyék rá. Engedélyezd, amit valóban futtatsz otthon.",
+    "privateNetworkHint": "A Mochi alapértelmezés szerint elutasítja a saját hálózatod címeire irányuló kapcsolatokat, ami megvédi attól, hogy a kiszolgálót belső szolgáltatások elérésére vegyék rá. Engedélyezd, amit valóban futtatsz otthon.",
     "authPasswordLogin": "A felhasználónévvel és jelszóval való belépés megtartása",
     "authPasswordLoginHint": "Kikapcsolásával az SSO lesz az egyetlen út befelé: a bejelentkezési űrlap és a jelszó-visszaállítás eltűnik. Ha a szolgáltató elérhetetlenné válik, a visszaút a .env fájl szerkesztése és egy újraindítás.",
     "moduleWebInstall": "Modulok telepítésének engedélyezése a Beállításokból",
     "moduleWebInstallHint": "Lehetővé teszi, hogy egy rendszergazda fájlhozzáférés nélkül, a webes felületről (ZIP feltöltés vagy GitHub URL) helyezzen harmadik féltől származó modulokat a szerverre. A telepített modulok kikapcsolva maradnak, amíg egy rendszergazda jóvá nem hagyja őket. Kikapcsolva: a modulokat kézzel kell a modulmappába másolni."
   },
   "welcome": {
-    "title": "Hogyan szeretnéd beállítani a Yuvomi-t?",
+    "title": "Hogyan szeretnéd beállítani a Mochi-t?",
     "subtitle": "Ezután a privát családi tervező a saját szervereden fut.",
     "simpleTitle": "Egyszerű telepítés",
     "simpleBadge": "Ajánlott",
-    "simpleDesc": "A technikai részleteket elintézzük helyetted. Ideális a Yuvomi otthoni használatához.",
+    "simpleDesc": "A technikai részleteket elintézzük helyetted. Ideális a Mochi otthoni használatához.",
     "simpleTime": "Körülbelül 2 perc",
     "advancedTitle": "Speciális telepítés",
     "advancedDesc": "Teljes irányítás: reverse proxy, naptárszinkron, e-mail, egyszeri bejelentkezés és biztonsági mentések.",
     "advancedTime": "Minden lehetőség, lépésről lépésre",
     "existingLocked": "Meglévő telepítést találtunk. Használd a haladó beállítást, hogy a jelenlegi beállításaid megmaradjanak.",
-    "containerRunning": "A Yuvomi éppen fut. A mentés újraindítja a konténert, így az rövid ideig nem lesz elérhető."
+    "containerRunning": "A Mochi éppen fut. A mentés újraindítja a konténert, így az rövid ideig nem lesz elérhető."
   },
   "simple": {
     "title": "Minden kész",
@@ -305,7 +305,7 @@
     "itemBackupsDesc": "Minden éjjel megőrzünk egy helyi biztonsági mentést.",
     "backupReminder": "A telepítés után mentsd el a létrehozott .env fájlt — ez tartalmazza az egyetlen titkosítási kulcsaidat.",
     "switchAdvanced": "Több beállítás kell? Válts speciális telepítésre",
-    "start": "Yuvomi beállítása és indítása"
+    "start": "Mochi beállítása és indítása"
   },
   "email": {
     "title": "E-mail és jelszó-visszaállítás",

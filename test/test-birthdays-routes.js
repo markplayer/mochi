@@ -674,7 +674,7 @@ test('eine verworfene Geburtstagserinnerung bleibt verworfen, bis sich ihr Termi
 
 // --------------------------------------------------------------------------
 // Geburtstag ohne Jahr (#2095): iCloud speicherte "Jahr unbekannt" als 1604,
-// Yuvomi zeigte es als echtes Jahr und "wird 422". Die Marke `year_unknown`
+// Mochi zeigte es als echtes Jahr und "wird 422". Die Marke `year_unknown`
 // haelt Tag und Monat, das Datum traegt das Platzhalterjahr 2000.
 // --------------------------------------------------------------------------
 test('ohne Jahr: kein Alter aus dem Platzhalterjahr (#2095)', () => {

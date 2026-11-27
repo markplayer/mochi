@@ -1,5 +1,5 @@
 /**
- * Demo Seed Script - Yuvomi
+ * Demo Seed Script - Mochi
  * Fills the database with realistic demo content for screenshots/mockups,
  * in English or German.
  * Usage: node scripts/seed-demo.js [--db /path/to/yuvomi.db] [--locale en|de]
@@ -271,7 +271,7 @@ cfgSet.run('disabled_modules', '[]');
 // test:region-presets haelt das Tripel dieser Datei gegen die Presets.
 cfgSet.run('date_format', 'dmy');
 cfgSet.run('time_format', '24h');
-cfgSet.run('app_name', 'Yuvomi');
+cfgSet.run('app_name', 'Mochi');
 cfgSet.run('visible_meal_types', 'breakfast,lunch,dinner,snack');
 // Weather widget - Dortmund via Open-Meteo (no API key required)
 cfgSet.run('weather_provider', 'open-meteo');
@@ -939,8 +939,8 @@ const insertNote = db.prepare('INSERT INTO notes (title, content, color, pinned,
    L('- [x] Passports (exp. 2028)\n- [x] Travel insurance\n- [ ] Euro cash - €300\n- [ ] Book airport parking\n- [ ] Ask Mike to water the plants\n- [ ] Pack sunscreen SPF 50',
      '- [x] Reisepässe (gültig bis 2028)\n- [x] Auslandskrankenschein\n- [ ] Bargeld - 300 €\n- [ ] Parkplatz am Flughafen buchen\n- [ ] Mike wegen Blumengießen fragen\n- [ ] Sonnencreme LSF 50 einpacken'), '#0EA5E9', 1, alexId],
   [L('WiFi & Smart Home', 'WLAN & Smart Home'),
-   L('WiFi: Yuvomi_Home_5G (password in the router app)\nPhilips Hue: bridge 192.168.1.42\nThermostat: eco mode 18°C\nRouter admin: fritz.box',
-     'WLAN: Yuvomi_Home_5G (Passwort in der Router-App)\nPhilips Hue: Bridge 192.168.1.42\nThermostat: Eco-Modus 18 °C\nRouter-Verwaltung: fritz.box'), '#F59E0B', 1, alexId],
+   L('WiFi: Mochi_Home_5G (password in the router app)\nPhilips Hue: bridge 192.168.1.42\nThermostat: eco mode 18°C\nRouter admin: fritz.box',
+     'WLAN: Mochi_Home_5G (Passwort in der Router-App)\nPhilips Hue: Bridge 192.168.1.42\nThermostat: Eco-Modus 18 °C\nRouter-Verwaltung: fritz.box'), '#F59E0B', 1, alexId],
   [L("Emma's School Info", 'Emmas Schulinfos'),
    L('Class: 3b - Mrs Bauer\nSchool starts: 08:10\nCollection: 13:30 (Tue/Thu 15:00)\nAllergy: mild lactose intolerance\nBest friends: Lena, Sophie, Tim',
      'Klasse: 3b - Frau Bauer\nSchulbeginn: 08:10\nAbholung: 13:30 (Di/Do 15:00)\nUnverträglichkeit: leichte Laktoseintoleranz\nBeste Freunde: Lena, Sophie, Tim'), '#EC4899', 1, lindaId],
@@ -1056,8 +1056,8 @@ for (const [name, description, category, visibility, folder, original, mime, siz
         L('This page stands in for the real document. The demo household keeps its papers here: scanned, filed in folders and shared with the family.',
           'Diese Seite steht für das echte Dokument. Der Demo-Haushalt legt hier seine Unterlagen ab: gescannt, in Ordnern sortiert und mit der Familie geteilt.'),
       ],
-      footer: L('Yuvomi demo document - sample content, not a real record.',
-        'Yuvomi-Demodokument - Beispielinhalt, keine echte Unterlage.'),
+      footer: L('Mochi demo document - sample content, not a real record.',
+        'Mochi-Demodokument - Beispielinhalt, keine echte Unterlage.'),
     })
     : payload(Math.min(size, 4096)).base64; // store a small placeholder, report a realistic size
   documentIdByName[name] = insertDoc.run({

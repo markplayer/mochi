@@ -1035,7 +1035,7 @@ function buildMirroredCleanup({ count, endpoint }) {
   return group;
 }
 
-const GOOGLE_SETUP_GUIDE_URL = 'https://github.com/ulsklyc/yuvomi/blob/main/docs/installation.md#google-calendar-sync-optional';
+const GOOGLE_SETUP_GUIDE_URL = 'https://github.com/markplayer/mochi/blob/main/docs/installation.md#google-calendar-sync-optional';
 const GOOGLE_CALLBACK_PATH = '/api/v1/calendar/google/callback';
 const CALENDAR_SUBSCRIPTIONS_HREF = '/settings/modules/calendar?section=personal-calendar-subscriptions';
 const GOOGLE_ENV_KEYS = ['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'GOOGLE_REDIRECT_URI'];
@@ -1329,7 +1329,7 @@ function buildGoogleReadonlyToggle(googleStatus, googleCall) {
 }
 
 // --------------------------------------------------------------------------
-// Outlook (Microsoft Graph, One-Way-Push Yuvomi → Outlook)
+// Outlook (Microsoft Graph, One-Way-Push Mochi → Outlook)
 // --------------------------------------------------------------------------
 
 function buildOutlookCalendarList(account, calendars, user) {
@@ -1390,7 +1390,7 @@ function buildOutlookCalendarList(account, calendars, user) {
 
 /**
  * Auto-Sync-Steuerung eines Outlook-Kontos: ein Zielkalender (beschreibbar,
- * Empfehlung: dedizierter „Yuvomi"-Kalender) + die Person, deren sichtbare
+ * Empfehlung: dedizierter „Mochi"-Kalender) + die Person, deren sichtbare
  * Termine automatisch gepusht werden. Beides admin-only, Partial-Update via
  * PUT /calendar/outlook/accounts/:id.
  */

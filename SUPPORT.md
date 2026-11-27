@@ -1,14 +1,14 @@
 # Support
 
-Yuvomi is a solo-maintained open-source project. Pick the channel that fits:
+Mochi is a solo-maintained open-source project. Pick the channel that fits:
 
-- **Questions & ideas** - [GitHub Discussions](https://github.com/ulsklyc/yuvomi/discussions).
-  Feature ideas go to the [Ideas category](https://github.com/ulsklyc/yuvomi/discussions/new?category=ideas);
+- **Questions & ideas** - [GitHub Discussions](https://github.com/markplayer/mochi/discussions).
+  Feature ideas go to the [Ideas category](https://github.com/markplayer/mochi/discussions/new?category=ideas);
   issues are reserved for bugs.
-- **Bugs** - [open a bug report](https://github.com/ulsklyc/yuvomi/issues/new/choose).
+- **Bugs** - [open a bug report](https://github.com/markplayer/mochi/issues/new/choose).
   Please fill in the version and deployment fields - they decide where to look first.
 - **Security vulnerabilities** - never a public issue: use
-  [private vulnerability reporting](https://github.com/ulsklyc/yuvomi/security/advisories/new)
+  [private vulnerability reporting](https://github.com/markplayer/mochi/security/advisories/new)
   (see [SECURITY.md](SECURITY.md)).
 - **Setup help** - the [installation guide](docs/installation.md) covers Docker/Podman,
   HTTPS, backups and troubleshooting; the README answers the

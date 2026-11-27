@@ -925,7 +925,7 @@ test('R22-F: ein Termin wird ueber der Uebersicht bearbeitet und geloescht, die 
   globalThis.window ??= {};
   globalThis.window.matchMedia ??= () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
   globalThis.ResizeObserver ??= class { observe() {} disconnect() {} };
-  const priorYuvomi = globalThis.window.yuvomi;
+  const priorMochi = globalThis.window.yuvomi;
   const navigated = [];
   globalThis.window.yuvomi = { showToast: () => {}, navigate: (to) => navigated.push(to) };
   const event = { id: 7, title: 'Sportfest', start_datetime: '2026-10-23', end_datetime: '2026-10-23', all_day: 1, assigned_users: [], external_source: 'local' };
@@ -984,7 +984,7 @@ test('R22-F: ein Termin wird ueber der Uebersicht bearbeitet und geloescht, die 
     delete globalThis.__apiStub;
     delete globalThis.__openDetailView;
     delete globalThis.__undoStub;
-    globalThis.window.yuvomi = priorYuvomi;
+    globalThis.window.yuvomi = priorMochi;
   }
 
   // Speichern: ohne Kalenderseite zeichnet es keine Ansicht, es meldet sich.
@@ -1177,7 +1177,7 @@ test('DW p7: openEventById leiht calendar.css fuer sein Formular - mit dem Signa
   Object.defineProperty(globalThis, 'document', { value: fakeDoc, configurable: true, writable: true });
   globalThis.window ??= {};
   globalThis.window.matchMedia ??= () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
-  const priorYuvomi = globalThis.window.yuvomi;
+  const priorMochi = globalThis.window.yuvomi;
   globalThis.window.yuvomi = { showToast: () => {}, navigate: () => {} };
   let opened = null;
   globalThis.__apiStub = {
@@ -1205,7 +1205,7 @@ test('DW p7: openEventById leiht calendar.css fuer sein Formular - mit dem Signa
   } finally {
     delete globalThis.__apiStub;
     delete globalThis.__openDetailView;
-    globalThis.window.yuvomi = priorYuvomi;
+    globalThis.window.yuvomi = priorMochi;
     if (savedDoc) Object.defineProperty(globalThis, 'document', savedDoc); else delete globalThis.document;
   }
 });
@@ -1243,7 +1243,7 @@ test('DW p11: verlaesst man die Uebersicht, waehrend ein Anlegen-Blatt laedt, ge
   Object.defineProperty(globalThis, 'document', { value: fakeDoc, configurable: true, writable: true });
   globalThis.window ??= {};
   globalThis.window.matchMedia ??= () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
-  const priorYuvomi = globalThis.window.yuvomi;
+  const priorMochi = globalThis.window.yuvomi;
   globalThis.window.yuvomi = { showToast: () => {}, navigate: () => {} };
   globalThis.__apiStub = {
     get: async (path) => {
@@ -1284,7 +1284,7 @@ test('DW p11: verlaesst man die Uebersicht, waehrend ein Anlegen-Blatt laedt, ge
     for (const name of missingGlobals) delete globalThis[name];
     delete globalThis.__apiStub;
     delete globalThis.__openModal;
-    globalThis.window.yuvomi = priorYuvomi;
+    globalThis.window.yuvomi = priorMochi;
     if (savedDoc) Object.defineProperty(globalThis, 'document', savedDoc); else delete globalThis.document;
   }
 });
@@ -1311,7 +1311,7 @@ test('Review p11 (B7): openNewTask uebernimmt tasks_default_target, ohne dass di
   Object.defineProperty(globalThis, 'document', { value: fakeDoc, configurable: true, writable: true });
   globalThis.window ??= {};
   globalThis.window.matchMedia ??= () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
-  const priorYuvomi = globalThis.window.yuvomi;
+  const priorMochi = globalThis.window.yuvomi;
   globalThis.window.yuvomi = { showToast: () => {}, navigate: () => {} };
   const target = 'caldav:3|https://dav.example/lists/family/';
   globalThis.__apiStub = {
@@ -1335,7 +1335,7 @@ test('Review p11 (B7): openNewTask uebernimmt tasks_default_target, ohne dass di
     for (const name of missingGlobals) delete globalThis[name];
     delete globalThis.__apiStub;
     delete globalThis.__openModal;
-    globalThis.window.yuvomi = priorYuvomi;
+    globalThis.window.yuvomi = priorMochi;
     if (savedDoc) Object.defineProperty(globalThis, 'document', savedDoc); else delete globalThis.document;
   }
 });

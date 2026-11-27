@@ -1,5 +1,5 @@
 {
-  "title": "Nastavení Yuvomi",
+  "title": "Nastavení Mochi",
   "common": {
     "continue": "Pokračovat",
     "setUp": "Nastaveno",
@@ -21,10 +21,10 @@
   },
   "config": {
     "title": "Základní konfigurace",
-    "subtitle": "Jak chceš přistupovat k Yuvomi?",
+    "subtitle": "Jak chceš přistupovat k Mochi?",
     "existing": "Nalezena stávající konfigurace – před uložením bude záloha tvého souboru .env.",
     "hostLabel": "Doména nebo IP adresa",
-    "hostHint": "Adresa, na které otevřeš Yuvomi v prohlížeči.",
+    "hostHint": "Adresa, na které otevřeš Mochi v prohlížeči.",
     "portLabel": "Port",
     "tzLabel": "Časové pásmo",
     "tzHint": "Slouží jako výchozí hodnota domácnosti. Později ji změníš v aplikaci v Nastavení → Účet → Vzhled.",
@@ -67,7 +67,7 @@
   },
   "calendar": {
     "title": "Synchronizace kalendáře",
-    "subtitle": "Propoj Yuvomi s Kalendářem Google, Outlookem nebo Apple iCloud. Vše volitelné - rozbal pro konfiguraci.",
+    "subtitle": "Propoj Mochi s Kalendářem Google, Outlookem nebo Apple iCloud. Vše volitelné - rozbal pro konfiguraci.",
     "google": "Kalendář Google",
     "googleHint": "Vytvoř OAuth přihlašovací údaje na {{link}}. Přesměrovací URI: {{redirect}}",
     "googleLink": "console.cloud.google.com",
@@ -88,15 +88,15 @@
     "outlookLink": "entra.microsoft.com",
     "outlookIdLabel": "ID klienta",
     "outlookSecretLabel": "Tajný klíč klienta",
-    "outlookNote": "Jednosměrný push: Yuvomi zůstává zdrojem pravdy - změny v Outlooku se přepíší. Rodinné účty se připojí později v nastavení aplikace."
+    "outlookNote": "Jednosměrný push: Mochi zůstává zdrojem pravdy - změny v Outlooku se přepíší. Rodinné účty se připojí později v nastavení aplikace."
   },
   "advanced": {
     "title": "Pokročilá nastavení",
     "subtitle": "Jednotné přihlášení, přístup do domácí sítě a pár jemných nastavení. Vše volitelné.",
-    "proxyLabel": "Jak je Yuvomi zpřístupněn?",
+    "proxyLabel": "Jak je Mochi zpřístupněn?",
     "proxyBehindHttps": "Za reverzní proxy s HTTPS (Caddy, nginx, Traefik)",
     "proxyDirect": "Přímý přístup přes localhost / HTTP",
-    "proxyHint": "Zvol „Přímý přístup\", pokud Yuvomi otevíráš přes http:// - jinak se nepřihlásíš. Za reverzní proxy s HTTPS zvol první možnost.",
+    "proxyHint": "Zvol „Přímý přístup\", pokud Mochi otevíráš přes http:// - jinak se nepřihlásíš. Za reverzní proxy s HTTPS zvol první možnost.",
     "oidc": "Jednotné přihlášení (OIDC)",
     "oidcHint": "Vyplň všechna čtyři pole pro povolení SSO, nebo je nechej prázdná.",
     "oidcIssuerLabel": "URL vydavatele",
@@ -161,12 +161,12 @@
     "oidcAllowSignup": "Povolit přihlášením přes SSO zakládat nové účty",
     "oidcAllowSignupHint": "Vypněte, pokud váš poskytovatel slouží více lidem než této domácnosti. Stávající účty se dál přihlašují a dál se propojují.",
     "baseUrlLabel": "Veřejná adresa",
-    "baseUrlHint": "Adresa, na které tvoje rodina otevírá Yuvomi - ne hostitel a port kontejneru. Používá se pro odkazy na obnovu hesla a pozvánky.",
+    "baseUrlHint": "Adresa, na které tvoje rodina otevírá Mochi - ne hostitel a port kontejneru. Používá se pro odkazy na obnovu hesla a pozvánky.",
     "syncIntervalLabel": "Interval synchronizace kalendáře (minuty)",
-    "syncIntervalHint": "Jak často Yuvomi synchronizuje kalendáře a kontakty. Zvyš, pokud tě poskytovatel omezuje.",
+    "syncIntervalHint": "Jak často Mochi synchronizuje kalendáře a kontakty. Zvyš, pokud tě poskytovatel omezuje.",
     "errSyncInterval": "Zadej celé kladné číslo minut.",
     "sectionPrivateNetwork": "Přístup do domácí sítě",
-    "privateNetworkHint": "Yuvomi ve výchozím nastavení odmítá spojení na adresy ve tvé síti, což chrání před tím, aby byl server přiměn k oslovení interních služeb. Povol to, co doma opravdu provozuješ.",
+    "privateNetworkHint": "Mochi ve výchozím nastavení odmítá spojení na adresy ve tvé síti, což chrání před tím, aby byl server přiměn k oslovení interních služeb. Povol to, co doma opravdu provozuješ.",
     "authPasswordLogin": "Zachovat přihlášení uživatelským jménem a heslem",
     "authPasswordLoginHint": "Vypnutím se SSO stane jedinou cestou dovnitř: přihlašovací formulář i obnova hesla zmizí. Pokud je poskytovatel nedostupný, cesta zpět vede přes úpravu souboru .env a restart.",
     "moduleWebInstall": "Povolit instalaci modulů z Nastavení",
@@ -216,8 +216,8 @@
     "moduleWebInstall": "Instalace modulů z Nastavení"
   },
   "docker": {
-    "title": "Spouštění Yuvomi",
-    "navLabel": "Spuštění Yuvomi",
+    "title": "Spouštění Mochi",
+    "navLabel": "Spuštění Mochi",
     "subtitle": "Obraz se načítá a kontejner Docker se spouští.",
     "elapsed": "{{n}} s uplynulo",
     "running": "Kontejner je v pořádku a spuštěn",
@@ -238,14 +238,14 @@
     "stepBoot": "Spuštění kontejneru",
     "stepHealth": "Kontrola stavu",
     "stepFailed": "(selhalo)",
-    "doneTitle": "Yuvomi běží",
+    "doneTitle": "Mochi běží",
     "doneSubtitle": "Kontejner prošel kontrolou stavu.",
     "doneIn": "Hotovo za {{n}} s",
     "failedSubtitle": "Protokol níže ukazuje, co se pokazilo."
   },
   "admin": {
     "title": "Vytvoření účtu správce",
-    "subtitle": "Nastav své první přihlášení. Tento účet má úplný přístup k Yuvomi.",
+    "subtitle": "Nastav své první přihlášení. Tento účet má úplný přístup k Mochi.",
     "userLabel": "Uživatelské jméno",
     "userHint": "3-64 znaků: písmena, číslice, . - _",
     "nameLabel": "Zobrazované jméno",
@@ -262,9 +262,9 @@
     "errCreate": "Nepodařilo se vytvořit účet správce."
   },
   "done": {
-    "title": "Yuvomi je připraven!",
+    "title": "Mochi je připraven!",
     "subtitle": "Tvůj rodinný plánovač běží a účet správce je nastaven.",
-    "open": "Otevřít Yuvomi →",
+    "open": "Otevřít Mochi →",
     "backupReminder": "Nezapomeňte nyní zálohovat soubor .env — obsahuje vaše klíče.",
     "download": "Stáhnout soubor .env",
     "savedTo": "Uloženo do {{path}}",
@@ -278,21 +278,21 @@
     "nextRegion": "Region a jazyk",
     "nextRegionDesc": "Nastav měnu, formát data a svátky podle místa, kde žiješ.",
     "nextInstall": "Nainstaluj do telefonů",
-    "nextInstallDesc": "Otevři Yuvomi v telefonu a přidej ho na plochu - funguje i offline.",
-    "subtitleExisting": "Yuvomi běží. Tato instalace už má účet správce - přihlas se svými stávajícími údaji."
+    "nextInstallDesc": "Otevři Mochi v telefonu a přidej ho na plochu - funguje i offline.",
+    "subtitleExisting": "Mochi běží. Tato instalace už má účet správce - přihlas se svými stávajícími údaji."
   },
   "welcome": {
-    "title": "Jak chcete Yuvomi nastavit?",
+    "title": "Jak chcete Mochi nastavit?",
     "subtitle": "Poté poběží váš soukromý rodinný plánovač na vašem vlastním serveru.",
     "simpleTitle": "Jednoduché nastavení",
     "simpleBadge": "Doporučeno",
-    "simpleDesc": "Technické detaily vyřešíme za vás. Ideální pro provoz Yuvomi doma.",
+    "simpleDesc": "Technické detaily vyřešíme za vás. Ideální pro provoz Mochi doma.",
     "simpleTime": "Přibližně 2 minuty",
     "advancedTitle": "Pokročilé nastavení",
     "advancedDesc": "Plná kontrola: reverzní proxy, synchronizace kalendáře, e-mail, jednotné přihlášení a zálohy.",
     "advancedTime": "Každá volba, krok za krokem",
     "existingLocked": "Byla nalezena existující instalace. Použij pokročilé nastavení, aby se zachovalo tvé současné nastavení.",
-    "containerRunning": "Yuvomi právě běží. Uložení restartuje kontejner, takže bude na chvíli nedostupný."
+    "containerRunning": "Mochi právě běží. Uložení restartuje kontejner, takže bude na chvíli nedostupný."
   },
   "simple": {
     "title": "Připraveno",
@@ -305,7 +305,7 @@
     "itemBackupsDesc": "Každou noc se uchová místní záloha.",
     "backupReminder": "Po nastavení zálohujte vygenerovaný soubor .env — obsahuje vaše jediné šifrovací klíče.",
     "switchAdvanced": "Potřebujete více možností? Přepněte na pokročilé nastavení",
-    "start": "Nastavit a spustit Yuvomi"
+    "start": "Nastavit a spustit Mochi"
   },
   "email": {
     "title": "E-mail a obnovení hesla",

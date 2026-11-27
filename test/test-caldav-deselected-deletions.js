@@ -6,7 +6,7 @@
  *
  *   - Termin, Kalender abgewählt, Auftrag mit Adresse: der Lauf übersprang ihn
  *     (sechs Läufe, `attempts` 0, kein DELETE), der SOFORTVERSUCH schickte das
- *     DELETE trotzdem - in einen Kalender, in dem Yuvomi nichts löschen soll.
+ *     DELETE trotzdem - in einen Kalender, in dem Mochi nichts löschen soll.
  *     Lehnte der Server ab, zählte jede Absage; nach fünf war der Auftrag
  *     aufgegeben, und der gelöschte Termin kam beim Wieder-Einschalten zurück.
  *   - derselbe Auftrag ohne Adresse, oder in einem Konto ganz ohne Auswahl:
@@ -130,7 +130,7 @@ async function mirroredEvent({ withAddress = true } = {}) {
 }
 
 /** Wie die Löschroute: erst vormerken, dann die Zeile entfernen. */
-function deleteInYuvomi(row) {
+function deleteInMochi(row) {
   assert.equal(outbound.queueEventDeletion(row), true, 'die Löschung wurde nicht vorgemerkt');
   db.prepare('DELETE FROM calendar_events WHERE id = ?').run(row.id);
 }
@@ -159,7 +159,7 @@ async function capture(level, fn) {
 test('Abgewählter Kalender: weder Lauf noch Sofortversuch löschen dort, der Auftrag altert nicht', async () => {
   const { a, row } = await mirroredEvent();
   select(a, false);
-  deleteInYuvomi(row);
+  deleteInMochi(row);
   // Lehnte der Server ab, zählte vorher jede Absage des Sofortversuchs.
   dav.refuse({ method: 'DELETE', status: 403 });
 
@@ -175,7 +175,7 @@ test('Abgewählter Kalender: weder Lauf noch Sofortversuch löschen dort, der Au
 test('Wieder eingeschaltet: der wartende Auftrag läuft, das Objekt ist fort, der Termin kommt nicht zurück', async () => {
   const { a, row } = await mirroredEvent();
   select(a, false);
-  deleteInYuvomi(row);
+  deleteInMochi(row);
   dav.refuse({ method: 'DELETE', status: 403 });
   for (let i = 0; i < 6; i++) await caldavSync.flushOutbound();
   for (let i = 0; i < 2; i++) await caldavSync.sync();
@@ -195,7 +195,7 @@ test('Wieder eingeschaltet: der wartende Auftrag läuft, das Objekt ist fort, de
 test('Wieder eingeschaltet, Auftrag ohne gespeicherte Adresse: der Lauf findet das Objekt über seinen Abruf', async () => {
   const { a, row } = await mirroredEvent({ withAddress: false });
   select(a, false);
-  deleteInYuvomi(row);
+  deleteInMochi(row);
   for (let i = 0; i < 3; i++) await caldavSync.sync();
   await caldavSync.flushOutbound();
   assert.equal(deletes(), 0);
@@ -211,7 +211,7 @@ test('Wieder eingeschaltet, Auftrag ohne gespeicherte Adresse: der Lauf findet d
 test('Sofortversuch nach dem Wieder-Einschalten: das DELETE geht hinaus', async () => {
   const { a, row } = await mirroredEvent();
   select(a, false);
-  deleteInYuvomi(row);
+  deleteInMochi(row);
   const before = dav.requests.length;
   await caldavSync.flushOutbound();
   assert.equal(deletes(), 0);
@@ -225,7 +225,7 @@ test('Sofortversuch nach dem Wieder-Einschalten: das DELETE geht hinaus', async 
 
 test('Die Auswahl führt den Kalender ohne Schlussstrich: eingeschaltet bleibt eingeschaltet', async () => {
   const { a, row } = await mirroredEvent();
-  deleteInYuvomi(row);
+  deleteInMochi(row);
   db.prepare('UPDATE caldav_calendar_selection SET calendar_url = ? WHERE calendar_url = ?').run(a.replace(/\/$/, ''), a);
   const res = await caldavSync.flushOutbound();
   assert.equal(res.deleted, 1, 'ein eingeschalteter Kalender galt wegen seiner Schreibweise als abgewählt');
@@ -239,7 +239,7 @@ test('Während des Durchgangs abgewählt: der Auftrag davor geht hinaus, der fü
   dav.putObject(b, 'second.ics', ics('VEVENT', 'second@test', 'Zweiter'));
   await caldavSync.sync();
   for (const uid of ['first@test', 'second@test']) {
-    deleteInYuvomi(db.prepare('SELECT * FROM calendar_events WHERE external_calendar_id = ?').get(uid));
+    deleteInMochi(db.prepare('SELECT * FROM calendar_events WHERE external_calendar_id = ?').get(uid));
   }
   // Der Nutzer wählt `b` ab, während das DELETE für `a` unterwegs ist.
   let switchedOff = false;
@@ -305,7 +305,7 @@ test('Bedingter Auftrag, das Objekt wurde während der Abwahl geändert: beim Wi
 test('Abgewählt und auf dem Server gelöscht: der Auftrag fällt ohne Anfrage', async () => {
   const { a, row } = await mirroredEvent({ withAddress: false });
   select(a, false);
-  deleteInYuvomi(row);
+  deleteInMochi(row);
   await caldavSync.sync();
   assert.equal(eventOrders().length, 1, 'solange es den Kalender gibt, bleibt der Auftrag');
 
@@ -319,7 +319,7 @@ test('Konto ganz ohne Auswahl: der Auftrag wartet, und fällt, sobald es den Kal
   const { a, b, row } = await mirroredEvent();
   select(a, false);
   select(b, false);
-  deleteInYuvomi(row);
+  deleteInMochi(row);
 
   for (let i = 0; i < 3; i++) await caldavSync.sync();
   await caldavSync.flushOutbound();
@@ -342,7 +342,7 @@ test('Konto ohne Auswahl und ohne wartenden Auftrag: der Lauf fragt keine Auflis
 
 test('Eingeschalteter Kalender verschwindet: er wird abgeschaltet, sein Auftrag fällt mit ihm', async () => {
   const { a, row } = await mirroredEvent({ withAddress: false });
-  deleteInYuvomi(row);
+  deleteInMochi(row);
   dav.removeCollection(a);
 
   await caldavSync.sync();
@@ -355,7 +355,7 @@ test('Eingeschalteter Kalender verschwindet: er wird abgeschaltet, sein Auftrag 
 test('Die Auflistung nennt den Kalender ohne Schlussstrich: der Auftrag gilt nicht als verwaist', async () => {
   const { a, row } = await mirroredEvent({ withAddress: false });
   select(a, false);
-  deleteInYuvomi(row);
+  deleteInMochi(row);
   assert.equal(outbound.dropDeletionsOfMissingCalendars('caldav', {
     accountId, listedUrls: [a.replace(/\/$/, '')],
   }), 0);
@@ -365,7 +365,7 @@ test('Die Auflistung nennt den Kalender ohne Schlussstrich: der Auftrag gilt nic
 test('Unvollständige Auflistung (nur die Home-Collection): kein wartender Auftrag fällt', async () => {
   const { a, b, row } = await mirroredEvent({ withAddress: false });
   select(a, false);
-  deleteInYuvomi(row);
+  deleteInMochi(row);
   const listing = () => dav.refuse({
     method: 'PROPFIND', path: '/cal/', status: 207,
     contentType: 'application/xml; charset=utf-8', body: dav.homeOnlyListing(),
@@ -385,7 +385,7 @@ test('Unvollständige Auflistung (nur die Home-Collection): kein wartender Auftr
 
 test('Der Abruf des eingeschalteten Kalenders scheitert: der Auftrag bleibt und zählt nicht', async () => {
   const { a, row } = await mirroredEvent();
-  deleteInYuvomi(row);
+  deleteInMochi(row);
   dav.refuse({ method: 'REPORT', path: new URL(a).pathname, status: 500 });
   const errors = await capture('error', async () => {
     for (let i = 0; i < 3; i++) await caldavSync.sync();
@@ -399,7 +399,7 @@ test('Der Abruf des eingeschalteten Kalenders scheitert: der Auftrag bleibt und 
 test('Konto gelöscht: seine wartenden Aufträge fallen mit ihm', async () => {
   const { a, row } = await mirroredEvent();
   select(a, false);
-  deleteInYuvomi(row);
+  deleteInMochi(row);
   assert.equal(eventOrders().length, 1);
   caldavSync.deleteAccount(accountId);
   assert.deepEqual(eventOrders(), []);
@@ -408,7 +408,7 @@ test('Konto gelöscht: seine wartenden Aufträge fallen mit ihm', async () => {
 test('Die Auswahl eines ANDEREN Kontos zählt nicht: dessen eingeschalteter Kalender gibt den Auftrag nicht frei', async () => {
   const { a, row } = await mirroredEvent();
   select(a, false);
-  deleteInYuvomi(row);
+  deleteInMochi(row);
   const other = Number(db.prepare(`
     INSERT INTO caldav_accounts (name, caldav_url, username, password) VALUES ('Zweites', ?, 'u2', 'p')
   `).run(dav.url).lastInsertRowid);
@@ -431,7 +431,7 @@ test('Der Lauf meldet wartende Aufträge einmal, nicht bei jedem Lauf, und wiede
   dav.putObject(a, 'two.ics', ics('VEVENT', 'two@test', 'Zwei'));
   await caldavSync.sync();
   select(a, false);
-  deleteInYuvomi(db.prepare("SELECT * FROM calendar_events WHERE external_calendar_id = 'one@test'").get());
+  deleteInMochi(db.prepare("SELECT * FROM calendar_events WHERE external_calendar_id = 'one@test'").get());
   const waiting = (lines) => lines.filter((line) => line.includes('wait for a calendar that is not selected'));
 
   const first = waiting(await capture('info', () => caldavSync.sync()));
@@ -439,7 +439,7 @@ test('Der Lauf meldet wartende Aufträge einmal, nicht bei jedem Lauf, und wiede
   assert.match(first[0], /1 pending deletion/);
   assert.equal(waiting(await capture('info', () => caldavSync.sync())).length, 0, 'dieselbe Meldung bei jedem Lauf');
 
-  deleteInYuvomi(db.prepare("SELECT * FROM calendar_events WHERE external_calendar_id = 'two@test'").get());
+  deleteInMochi(db.prepare("SELECT * FROM calendar_events WHERE external_calendar_id = 'two@test'").get());
   const changed = waiting(await capture('info', () => caldavSync.sync()));
   assert.equal(changed.length, 1);
   assert.match(changed[0], /2 pending deletion/);
@@ -504,7 +504,7 @@ async function mirroredTodo(module = 'tasks') {
   return { a, b, row, table };
 }
 
-function deleteTodoInYuvomi(module, table, row) {
+function deleteTodoInMochi(module, table, row) {
   assert.equal(todoOutbound.queueTodoDeletion(module, row), true, 'die Löschung wurde nicht vorgemerkt');
   db.prepare(`DELETE FROM ${table} WHERE id = ?`).run(row.id);
 }
@@ -515,7 +515,7 @@ for (const module of ['tasks', 'shopping']) {
   test(`${module}: abgewählte Liste - weder Lauf noch Sofortversuch löschen dort, der Auftrag altert nicht`, async () => {
     const { a, row, table } = await mirroredTodo(module);
     selectList(a, false);
-    deleteTodoInYuvomi(module, table, row);
+    deleteTodoInMochi(module, table, row);
     dav.refuse({ method: 'DELETE', status: 403 });
 
     for (let i = 0; i < 6; i++) await remindersSync.sync();
@@ -530,7 +530,7 @@ for (const module of ['tasks', 'shopping']) {
   test(`${module}: wieder eingeschaltet - der Auftrag läuft, der Eintrag kommt nicht zurück`, async () => {
     const { a, row, table } = await mirroredTodo(module);
     selectList(a, false);
-    deleteTodoInYuvomi(module, table, row);
+    deleteTodoInMochi(module, table, row);
     await remindersSync.sync();
     await todoOutbound.flushOutbound();
     assert.equal(deletes(), 0);
@@ -550,7 +550,7 @@ test('tasks: Konto ohne eingeschaltete Liste - der Sofortversuch baut keinen Cli
   const { a, b, row, table } = await mirroredTodo();
   selectList(a, false);
   selectList(b, false);
-  deleteTodoInYuvomi('tasks', table, row);
+  deleteTodoInMochi('tasks', table, row);
   const before = dav.requests.length;
 
   await todoOutbound.flushOutbound();
@@ -574,7 +574,7 @@ test('tasks: während des Durchgangs abgewählt - in die gerade abgewählte List
   dav.putObject(b, 'second.ics', ics('VTODO', 'todo-second@test', 'Zweiter'));
   await remindersSync.sync();
   for (const uid of ['todo-first@test', 'todo-second@test']) {
-    deleteTodoInYuvomi('tasks', 'tasks', db.prepare('SELECT * FROM tasks WHERE external_uid = ?').get(uid));
+    deleteTodoInMochi('tasks', 'tasks', db.prepare('SELECT * FROM tasks WHERE external_uid = ?').get(uid));
   }
   let switchedOff = false;
   dav.refuse({
@@ -595,8 +595,8 @@ test('tasks: Sofortversuch mit anderer Arbeit - die abgewählte Liste wird dabei
   dav.putObject(b, 'other.ics', ics('VTODO', 'todo-other@test', 'Anderer'));
   await remindersSync.sync();
   selectList(a, false);
-  deleteTodoInYuvomi('tasks', table, row);
-  deleteTodoInYuvomi('tasks', table, db.prepare("SELECT * FROM tasks WHERE external_uid = 'todo-other@test'").get());
+  deleteTodoInMochi('tasks', table, row);
+  deleteTodoInMochi('tasks', table, db.prepare("SELECT * FROM tasks WHERE external_uid = 'todo-other@test'").get());
   const before = dav.requests.length;
 
   await todoOutbound.flushOutbound();
@@ -609,7 +609,7 @@ test('tasks: Sofortversuch mit anderer Arbeit - die abgewählte Liste wird dabei
 
 test('tasks: eine Liste, die die Auswahl nicht kennt, wird nicht als verschwunden beurteilt', async () => {
   const { a, b, row, table } = await mirroredTodo();
-  deleteTodoInYuvomi('tasks', table, row);
+  deleteTodoInMochi('tasks', table, row);
   db.prepare('DELETE FROM caldav_reminder_selection WHERE list_url = ?').run(a);
   assert.equal(todoOutbound.dropDeletionsOfMissingLists(accountId, [b]), 0);
   assert.equal(todoOrders().length, 1);
@@ -625,7 +625,7 @@ test('tasks: eine Liste, die die Auswahl nicht kennt, wird nicht als verschwunde
 test('tasks: abgewählte Liste auf dem Server gelöscht - der Auftrag fällt ohne Anfrage', async () => {
   const { a, row, table } = await mirroredTodo();
   selectList(a, false);
-  deleteTodoInYuvomi('tasks', table, row);
+  deleteTodoInMochi('tasks', table, row);
   await remindersSync.sync();
   assert.equal(todoOrders().length, 1, 'solange es die Liste gibt, bleibt der Auftrag');
 
@@ -639,7 +639,7 @@ test('tasks: unvollständige Auflistung - kein wartender Auftrag fällt', async 
   const { a, b, row, table } = await mirroredTodo();
   selectList(a, false);
   selectList(b, false);
-  deleteTodoInYuvomi('tasks', table, row);
+  deleteTodoInMochi('tasks', table, row);
   dav.refuse({
     method: 'PROPFIND', path: '/cal/', status: 207,
     contentType: 'application/xml; charset=utf-8', body: dav.homeOnlyListing(),
@@ -651,7 +651,7 @@ test('tasks: unvollständige Auflistung - kein wartender Auftrag fällt', async 
 test('tasks: das Objekt liegt inzwischen in einer eingeschalteten Liste - dort wird es gelöscht', async () => {
   const { a, b, row, table } = await mirroredTodo();
   selectList(a, false);
-  deleteTodoInYuvomi('tasks', table, row);
+  deleteTodoInMochi('tasks', table, row);
   // Auf einem anderen Gerät in die eingeschaltete Liste verschoben.
   const data = dav.getObject(a, 'gone.ics').data;
   dav.removeCollection(a);
@@ -670,7 +670,7 @@ test('tasks: die Auswahl führt die abgewählte Liste ohne Schlussstrich - sie b
   const { a, row, table } = await mirroredTodo();
   selectList(a, false);
   db.prepare('UPDATE caldav_reminder_selection SET list_url = ? WHERE list_url = ?').run(a.replace(/\/$/, ''), a);
-  deleteTodoInYuvomi('tasks', table, row);
+  deleteTodoInMochi('tasks', table, row);
   await todoOutbound.flushOutbound();
   assert.equal(deletes(), 0, 'eine abgewählte Liste galt wegen ihrer Schreibweise als unbekannt');
   assert.equal(todoOrders().length, 1);
@@ -678,7 +678,7 @@ test('tasks: die Auswahl führt die abgewählte Liste ohne Schlussstrich - sie b
 
 test('tasks: eine Adresse ausserhalb jeder bekannten Liste wird nicht als abgewählt behandelt', async () => {
   const { a, row, table } = await mirroredTodo();
-  deleteTodoInYuvomi('tasks', table, row);
+  deleteTodoInMochi('tasks', table, row);
   db.prepare('DELETE FROM caldav_reminder_selection WHERE list_url = ?').run(a);
   await todoOutbound.flushOutbound();
   assert.equal(dav.getObject(a, 'gone.ics'), null);
@@ -688,7 +688,7 @@ test('tasks: eine Adresse ausserhalb jeder bekannten Liste wird nicht als abgew�
 test('tasks: Konto gelöscht - seine wartenden Aufträge fallen mit ihm', async () => {
   const { a, row, table } = await mirroredTodo();
   selectList(a, false);
-  deleteTodoInYuvomi('tasks', table, row);
+  deleteTodoInMochi('tasks', table, row);
   assert.equal(todoOrders().length, 1);
   caldavSync.deleteAccount(accountId);
   assert.deepEqual(todoOrders(), []);
@@ -697,7 +697,7 @@ test('tasks: Konto gelöscht - seine wartenden Aufträge fallen mit ihm', async 
 test('tasks: der Lauf meldet wartende Aufträge einmal, nicht bei jedem Lauf', async () => {
   const { a, row, table } = await mirroredTodo();
   selectList(a, false);
-  deleteTodoInYuvomi('tasks', table, row);
+  deleteTodoInMochi('tasks', table, row);
   const waiting = (lines) => lines.filter((line) => line.includes('wait for a reminder list that is not selected'));
   assert.equal(waiting(await capture('info', () => remindersSync.sync())).length, 1);
   assert.equal(waiting(await capture('info', () => remindersSync.sync())).length, 0);

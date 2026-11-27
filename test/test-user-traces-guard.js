@@ -341,7 +341,7 @@ test('beim Deaktivieren enden alle Abo-Adressen, auch neue', () => {
  *
  *   ended    - endet in der Transaktion (das Verhalten misst test:user-deactivation)
  *   kept     - bleibt, und kein Weg wertet sie fuer ein deaktiviertes Konto aus
- *   household- gehoert dem Haushalt, nicht dem Konto; oeffnet nichts in Yuvomi
+ *   household- gehoert dem Haushalt, nicht dem Konto; oeffnet nichts in Mochi
  *   no-secret- heisst nur so
  */
 const SECRET_COLUMNS = {

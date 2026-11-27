@@ -331,7 +331,7 @@ export function refillState(med) {
  * Zufaelliger Idempotency-Key, 128 Bit hex.
  *
  * `crypto.getRandomValues` statt `crypto.randomUUID`: randomUUID gibt es nur
- * im sicheren Kontext, und Yuvomi laeuft im Heimnetz oft ueber plain HTTP.
+ * im sicheren Kontext, und Mochi laeuft im Heimnetz oft ueber plain HTTP.
  */
 export function randomIdempotencyKey() {
   const bytes = new Uint8Array(16);

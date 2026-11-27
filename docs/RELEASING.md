@@ -1,4 +1,4 @@
-# Releasing Yuvomi
+# Releasing Mochi
 
 This is the public version of the release procedure. It exists for two readers: a contributor who
 wants to know what happens between "merged" and "the image updated on my NAS", and whoever cuts the
@@ -9,7 +9,7 @@ first release of a fork under the clause in [CONTRIBUTING.md](../CONTRIBUTING.md
 A release is a tag `vX.Y.Z` on this repository. Everything downstream hangs on that tag:
 
 - `docker-publish.yml` runs on every `v*` tag, from any branch, and pushes the multi-arch image
-  to `ghcr.io/ulsklyc/yuvomi` and to the legacy mirror `ghcr.io/ulsklyc/oikos` (the mirror must
+  to `ghcr.io/markplayer/mochi` and to the legacy mirror `ghcr.io/ulsklyc/oikos` (the mirror must
   stay: installations from before the rename pull it and are updated through it).
 - `umbrel-publish.yml` runs when the GitHub release is published and opens, or renames, the
   store PR against `getumbrel/umbrel-apps`.
@@ -92,8 +92,8 @@ the last tag is an interface release.
     a failed shell substitution yields an empty string that `gh` accepts without a word:
 
     ```bash
-    gh release create vX.Y.Z --repo ulsklyc/yuvomi --title "vX.Y.Z" --notes-file <file>
-    gh release view vX.Y.Z --repo ulsklyc/yuvomi --json body --jq .body
+    gh release create vX.Y.Z --repo markplayer/mochi --title "vX.Y.Z" --notes-file <file>
+    gh release view vX.Y.Z --repo markplayer/mochi --json body --jq .body
     ```
 
     Read the body back. A successful `create` reports the URL either way.

@@ -1,8 +1,8 @@
 services:
-  yuvomi:
-    image: ghcr.io/ulsklyc/yuvomi:latest
-    build: .                          # optional: use --build to build locally instead
-    container_name: yuvomi
+  mochi:
+    image: mochi:local
+    build: .                          # Build this fork, not the upstream app
+    container_name: mochi
     restart: unless-stopped
     ports:
       # Host-Port aus .env (OIKOS_HTTP_PORT); App im Container bleibt auf 3000.
@@ -10,7 +10,7 @@ services:
     volumes:
       - ${DATA_DIR:-./data}:/data
       - ${BACKUP_DIR:-./backups}:/backups
-      # Drop Yuvomi modules into ./modules, or set MODULES_DIR=/path/to/modules in
+      # Drop Mochi modules into ./modules, or set MODULES_DIR=/path/to/modules in
       # .env. The app reads that name inside the container too, so environment:
       # below pins it to /app/modules; the .env value only moves the mount source.
       - ${MODULES_DIR:-./modules}:/app/modules
@@ -22,7 +22,7 @@ services:
     # Bewusst die Kurzform, nicht `path:`/`required:` (Issue #765): die Langform
     # gibt es erst ab Compose v2.24, und Synology DSM, QNAP und ältere Distros
     # liefern älter - dort scheitert schon das Einlesen mit
-    # "services.yuvomi.env_file.0 must be a string", also noch vor dem ersten
+    # "services.mochi.env_file.0 must be a string", also noch vor dem ersten
     # Start. Die Langform stand hier für Git-/GitOps-Stacks ohne .env (#698);
     # dieser Weg geht seitdem über docs/docker-compose.portainer.yml, das jede
     # Variable einzeln aufführt. Sie hier zu behalten kaufte nichts: ohne .env

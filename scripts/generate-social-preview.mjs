@@ -248,7 +248,7 @@ body::after {
         
       </svg>
     </div>
-    <div class="name">Yuvomi</div>
+    <div class="name">Mochi</div>
   </div>
 
   <div class="kicker"><span class="dot"></span>Self-hosted · Open Source</div>
@@ -283,7 +283,7 @@ body::after {
         yuvomi.local
       </span>
     </div>
-    <img src="${imgSrc}" alt="Yuvomi Dashboard">
+    <img src="${imgSrc}" alt="Mochi Dashboard">
   </div>
 </div>
 

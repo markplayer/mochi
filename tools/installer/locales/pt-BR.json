@@ -1,5 +1,5 @@
 {
-  "title": "Configuração do Yuvomi",
+  "title": "Configuração do Mochi",
   "common": {
     "continue": "Continuar",
     "setUp": "Configurado",
@@ -21,10 +21,10 @@
   },
   "config": {
     "title": "Configuração básica",
-    "subtitle": "Como você vai acessar o Yuvomi?",
+    "subtitle": "Como você vai acessar o Mochi?",
     "existing": "Configuração existente detectada - será feito um backup do seu arquivo .env atual antes de salvar.",
     "hostLabel": "Domínio ou endereço IP",
-    "hostHint": "O endereço que você usará para abrir o Yuvomi no navegador.",
+    "hostHint": "O endereço que você usará para abrir o Mochi no navegador.",
     "portLabel": "Porta",
     "tzLabel": "Fuso horário",
     "tzHint": "Usado como padrão da casa. Você pode alterar depois no app, em Configurações → Conta → Aparência.",
@@ -67,7 +67,7 @@
   },
   "calendar": {
     "title": "Sincronização de calendário",
-    "subtitle": "Conecte o Yuvomi ao Google Agenda, Outlook ou Apple iCloud. Todos são opcionais - expanda para configurar.",
+    "subtitle": "Conecte o Mochi ao Google Agenda, Outlook ou Apple iCloud. Todos são opcionais - expanda para configurar.",
     "google": "Google Agenda",
     "googleHint": "Crie credenciais OAuth em {{link}}. URI de redirecionamento: {{redirect}}",
     "googleLink": "console.cloud.google.com",
@@ -88,7 +88,7 @@
     "outlookLink": "entra.microsoft.com",
     "outlookIdLabel": "ID do cliente",
     "outlookSecretLabel": "Chave secreta do cliente",
-    "outlookNote": "Sincronização unidirecional: o Yuvomi continuará sendo a fonte principal - alterações feitas no Outlook serão sobrescritas. As contas da família são vinculadas posteriormente nas configurações do app."
+    "outlookNote": "Sincronização unidirecional: o Mochi continuará sendo a fonte principal - alterações feitas no Outlook serão sobrescritas. As contas da família são vinculadas posteriormente nas configurações do app."
   },
   "review": {
     "title": "Revisão",
@@ -134,8 +134,8 @@
     "moduleWebInstall": "Instalar módulos pelas Configurações"
   },
   "docker": {
-    "title": "Iniciando o Yuvomi",
-    "navLabel": "Iniciar o Yuvomi",
+    "title": "Iniciando o Mochi",
+    "navLabel": "Iniciar o Mochi",
     "subtitle": "Baixando a imagem e iniciando o contêiner Docker.",
     "elapsed": "{{n}} s decorridos",
     "running": "O contêiner está ativo e em execução",
@@ -156,14 +156,14 @@
     "stepBoot": "Iniciar o contêiner",
     "stepHealth": "Verificação de integridade",
     "stepFailed": "(falhou)",
-    "doneTitle": "O Yuvomi está em execução",
+    "doneTitle": "O Mochi está em execução",
     "doneSubtitle": "O contêiner passou na verificação de integridade.",
     "doneIn": "Concluído em {{n}} s",
     "failedSubtitle": "O log abaixo mostra o que deu errado."
   },
   "admin": {
     "title": "Criar conta de administrador",
-    "subtitle": "Configure seu primeiro login. Esta conta terá acesso total ao Yuvomi.",
+    "subtitle": "Configure seu primeiro login. Esta conta terá acesso total ao Mochi.",
     "userLabel": "Nome de usuário",
     "userHint": "3 a 64 caracteres: letras, números, . - _",
     "nameLabel": "Nome de exibição",
@@ -180,9 +180,9 @@
     "errCreate": "Falha ao criar a conta de administrador."
   },
   "done": {
-    "title": "O Yuvomi está pronto!",
+    "title": "O Mochi está pronto!",
     "subtitle": "Seu organizador familiar está em execução e sua conta de administrador foi configurada.",
-    "open": "Abrir o Yuvomi →",
+    "open": "Abrir o Mochi →",
     "backupReminder": "Lembre-se de fazer um backup do seu arquivo .env agora - ele contém suas chaves de segurança.",
     "download": "Baixar arquivo .env",
     "savedTo": "Salvo em {{path}}",
@@ -196,16 +196,16 @@
     "nextRegion": "Região e idioma",
     "nextRegionDesc": "Ajuste moeda, formato de data e feriados ao lugar onde você mora.",
     "nextInstall": "Instale nos celulares",
-    "nextInstallDesc": "Abra o Yuvomi no celular e adicione à tela inicial - funciona offline.",
-    "subtitleExisting": "O Yuvomi está em execução. Esta instalação já possui uma conta de administrador - acesse com suas credenciais existentes."
+    "nextInstallDesc": "Abra o Mochi no celular e adicione à tela inicial - funciona offline.",
+    "subtitleExisting": "O Mochi está em execução. Esta instalação já possui uma conta de administrador - acesse com suas credenciais existentes."
   },
   "advanced": {
     "title": "Configurações avançadas",
     "subtitle": "Logon único (SSO), acesso à rede local e ajustes finos. Tudo opcional.",
-    "proxyLabel": "Como o Yuvomi será exposto?",
+    "proxyLabel": "Como o Mochi será exposto?",
     "proxyBehindHttps": "Atrás de um proxy reverso com HTTPS (Caddy, NGINX, Traefik)",
     "proxyDirect": "Acesso direto via localhost / HTTP",
-    "proxyHint": "Escolha \"Acesso direto\" se você abre o Yuvomi por http:// - caso contrário, não conseguirá fazer login. Se estiver atrás de um proxy reverso com HTTPS, selecione a primeira opção.",
+    "proxyHint": "Escolha \"Acesso direto\" se você abre o Mochi por http:// - caso contrário, não conseguirá fazer login. Se estiver atrás de um proxy reverso com HTTPS, selecione a primeira opção.",
     "oidc": "Logon único (SSO / OIDC)",
     "oidcHint": "Preencha os quatro campos para ativar o SSO ou deixe-os em branco.",
     "oidcIssuerLabel": "URL do emissor",
@@ -270,29 +270,29 @@
     "oidcAllowSignup": "Permitir que logins via SSO criem novas contas",
     "oidcAllowSignupHint": "Desative se o provedor atender a mais pessoas do que apenas os membros da sua família. Contas existentes continuarão conseguindo acessar normalmente.",
     "baseUrlLabel": "Endereço público",
-    "baseUrlHint": "O endereço que sua família usa para abrir o Yuvomi (não o host e a porta interna do contêiner). Utilizado em convites e links de redefinição de senha.",
+    "baseUrlHint": "O endereço que sua família usa para abrir o Mochi (não o host e a porta interna do contêiner). Utilizado em convites e links de redefinição de senha.",
     "syncIntervalLabel": "Intervalo de sincronização do calendário (minutos)",
-    "syncIntervalHint": "Frequência com que o Yuvomi sincroniza calendários e contatos. Aumente se o provedor limitar requisições (rate limit).",
+    "syncIntervalHint": "Frequência com que o Mochi sincroniza calendários e contatos. Aumente se o provedor limitar requisições (rate limit).",
     "errSyncInterval": "Informe um número inteiro positivo de minutos.",
     "sectionPrivateNetwork": "Acesso à rede doméstica",
-    "privateNetworkHint": "Por padrão, o Yuvomi bloqueia conexões para endereços da rede local para evitar ataques do tipo SSRF (onde serviços internos são acessados indevidamente). Habilite apenas os serviços que você realmente roda em casa.",
+    "privateNetworkHint": "Por padrão, o Mochi bloqueia conexões para endereços da rede local para evitar ataques do tipo SSRF (onde serviços internos são acessados indevidamente). Habilite apenas os serviços que você realmente roda em casa.",
     "authPasswordLogin": "Permitir login com usuário e senha",
     "authPasswordLoginHint": "Ao desativar esta opção, o SSO se torna o único método de login: o formulário de login tradicional e a redefinição de senha serão removidos. Caso o provedor de SSO fique inacessível, será necessário editar o arquivo .env manualmente e reiniciar o contêiner.",
     "moduleWebInstall": "Permitir instalar módulos pelas Configurações",
     "moduleWebInstallHint": "Permite que um administrador coloque módulos de terceiros no servidor pela interface web (upload de ZIP ou URL do GitHub) sem acesso aos arquivos. Os módulos instalados ficam desligados até que um administrador os aprove. Desligado: os módulos são copiados manualmente para a pasta de módulos."
   },
   "welcome": {
-    "title": "Como você quer configurar o Yuvomi?",
+    "title": "Como você quer configurar o Mochi?",
     "subtitle": "Depois disso, seu organizador familiar privado roda no seu próprio servidor.",
     "simpleTitle": "Configuração simples",
     "simpleBadge": "Recomendada",
-    "simpleDesc": "Nós cuidamos da parte técnica por você. Ideal para rodar o Yuvomi em casa.",
+    "simpleDesc": "Nós cuidamos da parte técnica por você. Ideal para rodar o Mochi em casa.",
     "simpleTime": "Cerca de 2 minutos",
     "advancedTitle": "Configuração avançada",
     "advancedDesc": "Controle total: proxy reverso, sincronização de calendário, e-mail, logon único (SSO) e backups.",
     "advancedTime": "Todas as opções, passo a passo",
     "existingLocked": "Uma instalação existente foi detectada. Use a configuração avançada para manter suas preferências atuais.",
-    "containerRunning": "O Yuvomi já está em execução. Salvar as alterações reiniciará o contêiner, que ficará temporariamente indisponível."
+    "containerRunning": "O Mochi já está em execução. Salvar as alterações reiniciará o contêiner, que ficará temporariamente indisponível."
   },
   "simple": {
     "title": "Tudo pronto!",
@@ -305,7 +305,7 @@
     "itemBackupsDesc": "Um backup local é gerado automaticamente todas as noites.",
     "backupReminder": "Ao concluir a configuração, faça uma cópia de segurança do arquivo .env gerado - ele guarda suas chaves exclusivas de criptografia.",
     "switchAdvanced": "Precisa de configurações personalizadas? Alterne para a configuração avançada",
-    "start": "Configurar e iniciar o Yuvomi"
+    "start": "Configurar e iniciar o Mochi"
   },
   "email": {
     "title": "E-mail e redefinição de senha",

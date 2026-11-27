@@ -1,11 +1,11 @@
 /* ============================================================================
-   Yuvomi - shared script of the GitHub Pages site (yuvomi.cloud)
+   Mochi - shared script of the GitHub Pages site (yuvomi.cloud)
    ============================================================================
 
    Loaded by all five pages with `defer` (S7; before, it blocked the parser
    at the end of the body). It therefore runs AFTER the page's own inline
    script, once the document is parsed: a page script must not need
-   window.YuvomiSite at its first run (index.html reads <html data-theme>,
+   window.MochiSite at its first run (index.html reads <html data-theme>,
    which the head script sets, until it exists), and a "yuvomi:lang" fired
    before this file ran is not missed - syncLabels() reads <html lang> when
    this script starts. The theme itself never waits for this file: the head
@@ -105,7 +105,7 @@
   }
   document.addEventListener('yuvomi:lang', syncLabels);
 
-  window.YuvomiSite = { isDark: isDark, mode: function () { return mode; } };
+  window.MochiSite = { isDark: isDark, mode: function () { return mode; } };
   apply();
 
   /* BACK TO TOP (assets/site.css, "Back to top"). Every page carries the

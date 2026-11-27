@@ -6,8 +6,8 @@ const { __test: calendar } = await import('../public/pages/calendar.js');
 
 test('the default local calendar displays its saved name', () => {
   assert.equal(
-    calendar.localCalendarDisplayName({ id: 1, name: 'Yuvomi', is_default: true }),
-    'Yuvomi',
+    calendar.localCalendarDisplayName({ id: 1, name: 'Mochi', is_default: true }),
+    'Mochi',
   );
 });
 
@@ -21,21 +21,21 @@ test('renamed and additional calendars display their saved names', () => {
     'Work',
   );
   assert.equal(
-    calendar.localCalendarDisplayName({ id: 2, name: 'Yuvomi', is_default: false }),
-    'Yuvomi',
+    calendar.localCalendarDisplayName({ id: 2, name: 'Mochi', is_default: false }),
+    'Mochi',
   );
 });
 
 test('one local calendar adds neither an event name nor a destination picker', () => {
   const before = calendar.localCalendarState.localCalendars;
-  const event = { local_calendar_id: 1, local_calendar_name: 'Yuvomi' };
+  const event = { local_calendar_id: 1, local_calendar_name: 'Mochi' };
   try {
-    calendar.localCalendarState.localCalendars = [{ id: 1, name: 'Yuvomi', is_default: true }];
+    calendar.localCalendarState.localCalendars = [{ id: 1, name: 'Mochi', is_default: true }];
     assert.equal(calendar.eventLocalCalendarDisplayName(event), '');
     assert.equal(calendar.eventLocalCalendarDisplayName({ cal_name: 'External' }), 'External');
     assert.doesNotMatch(calendar.buildEventModalContent({ mode: 'create', date: '2035-05-01' }), /id="event-local-calendar"/);
     calendar.localCalendarState.localCalendars.push({ id: 2, name: 'Work' });
-    assert.equal(calendar.eventLocalCalendarDisplayName(event), 'Yuvomi');
+    assert.equal(calendar.eventLocalCalendarDisplayName(event), 'Mochi');
     assert.match(calendar.buildEventModalContent({ mode: 'create', date: '2035-05-01' }), /id="event-local-calendar"/);
   } finally { calendar.localCalendarState.localCalendars = before; }
 });
@@ -190,7 +190,7 @@ test('deleting a calendar names the iCloud upload only while the default calenda
       [undefined, 'calendar.localCalendarDeleteDetail'],
     ]) {
       served = [
-        { id: 1, name: 'Yuvomi', color: '#007AFF', is_default: true, uploads_to_icloud: uploads },
+        { id: 1, name: 'Mochi', color: '#007AFF', is_default: true, uploads_to_icloud: uploads },
         { id: 2, name: 'School', color: '#336699', is_default: false, uploads_to_icloud: false },
       ];
       await calendar.openLocalCalendarsModal();
@@ -229,7 +229,7 @@ async function withManager(api, run) {
     querySelectorAll: () => [], addEventListener() {}, removeEventListener() {} };
   globalThis.window = { yuvomi: { showToast(message, type) { toasts.push([message, type]); } } };
   const served = [
-    { id: 1, name: 'Yuvomi', color: '#007AFF', is_default: true },
+    { id: 1, name: 'Mochi', color: '#007AFF', is_default: true },
     { id: 2, name: 'School', color: '#336699', is_default: false },
   ];
   globalThis.__apiStub = { get: async (...args) => { gets.push(args); return { data: served }; }, ...api };
@@ -424,7 +424,7 @@ test('the event form names the iCloud upload under the calendar picker while the
   try {
     for (const uploads of [true, false, undefined]) {
       calendar.localCalendarState.localCalendars = [
-        { id: 1, name: 'Yuvomi', is_default: true, uploads_to_icloud: uploads },
+        { id: 1, name: 'Mochi', is_default: true, uploads_to_icloud: uploads },
         { id: 2, name: 'School', is_default: false, uploads_to_icloud: false },
       ];
       const html = calendar.buildEventModalContent({ mode: 'create', date: '2035-05-01' });
@@ -461,7 +461,7 @@ test('with a single local calendar the event form names the iCloud upload under 
   };
   try {
     for (const uploads of [true, false]) {
-      calendar.localCalendarState.localCalendars = [{ id: 1, name: 'Yuvomi', is_default: true, uploads_to_icloud: uploads }];
+      calendar.localCalendarState.localCalendars = [{ id: 1, name: 'Mochi', is_default: true, uploads_to_icloud: uploads }];
       const html = calendar.buildEventModalContent({ mode: 'create', date: '2035-05-01' });
       assert.doesNotMatch(html, /id="event-local-calendar"/, 'no picker with one calendar');
       const hintAt = html.indexOf('id="event-local-calendar-upload-hint"');
@@ -484,7 +484,7 @@ test('with a single local calendar the event form names the iCloud upload under 
     }
 
     // Ein schon zu einem anderen Anbieter gespiegelter Termin bekommt die Zeile nicht.
-    calendar.localCalendarState.localCalendars = [{ id: 1, name: 'Yuvomi', is_default: true, uploads_to_icloud: true }];
+    calendar.localCalendarState.localCalendars = [{ id: 1, name: 'Mochi', is_default: true, uploads_to_icloud: true }];
     const mirrored = calendar.buildEventModalContent({ mode: 'edit', event: {
       id: 3, title: 'Termin', start_datetime: '2035-05-01T10:00', end_datetime: '2035-05-01T11:00',
       external_source: 'apple', assigned_users: [],

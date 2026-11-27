@@ -1,7 +1,7 @@
 /**
  * Modul: Jeder Weg, eine Aufgabe zu erledigen, schreibt den Erledigungseintrag (#1836)
  * Zweck: "Erledigt, wann, von wem" stand bisher nur fuer Aufgaben fest, die in
- *        Yuvomi abgehakt wurden. Der eingehende CalDAV-Sync und die
+ *        Mochi abgehakt wurden. Der eingehende CalDAV-Sync und die
  *        Zahlungsaufgabe der Haushaltshilfe setzten `status` direkt und liessen
  *        `task_completions` leer: eine auf dem Telefon abgehakte Aufgabe fehlte
  *        im Verlauf und verschwand an der Wand, statt ihren Haken zu bekommen.
@@ -101,7 +101,7 @@ test('Sync: auf dem Telefon abgehakt -> Erledigungseintrag mit COMPLETED, ohne P
   upsertTask(todoOf('s1', { status: 'COMPLETED', completed: '20261017T081500Z' }), ACCOUNT, ADMIN, '/l/s1.ics');
   assert.equal(taskOf(id).status, 'done');
   const c = completionOf(id);
-  assert.ok(c, 'der Sync schreibt denselben Eintrag wie ein Haken in Yuvomi');
+  assert.ok(c, 'der Sync schreibt denselben Eintrag wie ein Haken in Mochi');
   assert.equal(c.completed_at, '2026-10-17T08:15:00Z', 'Zeitpunkt aus COMPLETED');
   assert.equal(c.user_id, null, 'der Sync kennt keine abhakende Person');
   assert.equal(c.done_by_user_id, null);
@@ -127,7 +127,7 @@ test('Sync: auf dem Telefon wieder geoeffnet -> der Eintrag geht', () => {
   assert.equal(completionOf(id), undefined, 'eine wieder offene Aufgabe sagt nicht weiter, sie sei erledigt');
 });
 
-test('Sync: in Yuvomi erledigt, auf dem Telefon geoeffnet -> auch dieser Eintrag geht', () => {
+test('Sync: in Mochi erledigt, auf dem Telefon geoeffnet -> auch dieser Eintrag geht', () => {
   const id = Number(upsertTask(todoOf('s4'), ACCOUNT, ADMIN));
   db.prepare("UPDATE tasks SET status = 'done' WHERE id = ?").run(id);
   db.prepare('INSERT INTO task_completions (task_id, series_id, user_id) VALUES (?, ?, ?)').run(id, id, ADMIN);
@@ -286,7 +286,7 @@ test('voller Lauf: herausgeloest ohne COMPLETED -> kein Eintrag (#2078)', async 
   assert.equal(completionOf(id), undefined, 'ohne COMPLETED waere der Zeitpunkt geraten');
 });
 
-test('voller Lauf: herausgeloest, aber in Yuvomi bearbeitet -> der Sync traegt nichts ein (#2078)', async () => {
+test('voller Lauf: herausgeloest, aber in Mochi bearbeitet -> der Sync traegt nichts ein (#2078)', async () => {
   dav.putObject(listUrl, 'busy.ics', davTodo('r-busy', { done: true, parent: 'h-parent' }));
   await remindersSync.sync();
   const id = mirroredId('r-busy');
@@ -358,7 +358,7 @@ test('voller Lauf: dieselbe UID in zwei Listen -> das zuletzt gelesene Objekt be
   assert.ok(completionOf(id), 'und mit ihm sein Eintrag');
 });
 
-test('voller Lauf: in Yuvomi bearbeitet, bevor der Lauf abschliesst -> der Status vom Server wartet', () => {
+test('voller Lauf: in Mochi bearbeitet, bevor der Lauf abschliesst -> der Status vom Server wartet', () => {
   const id = Number(upsertTask(todoOf('h-dirty'), ACCOUNT, ADMIN));
   const queued = new Map();
   upsertTask(todoOf('h-dirty', { status: 'COMPLETED', completed: '20261017T081500Z' }), ACCOUNT, ADMIN, null, { completions: queued });

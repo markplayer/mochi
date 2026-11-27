@@ -1,6 +1,6 @@
 /**
  * Modul: Echo des eigenen Pushs erkennen (#1956)
- * Zweck: Der Abruf soll eine Serie, die Yuvomi selbst ausgerichtet hinaufgegeben
+ * Zweck: Der Abruf soll eine Serie, die Mochi selbst ausgerichtet hinaufgegeben
  *        hat, nicht mit dem eigenen ausgerichteten Start ueberschreiben.
  * Abhaengigkeiten: services/outbound-dtstart.js, services/ics-parser.js,
  *                  utils/timezone.js
@@ -63,7 +63,7 @@ const VERSION = 1;
  * (`T235959Z`) geht an einer eigenen Serie ohne Zone als Ende des Ortstags
  * hinaus (`outboundRecurrenceRule`). Ohne Schnappschuss laese der Abruf diese
  * Form als Aenderung beim Anbieter, schriebe sie in die Zeile und naehme die
- * Marke - fuer einen Push, den Yuvomi selbst so gebaut hat.
+ * Marke - fuer einen Push, den Mochi selbst so gebaut hat.
  *
  * @param {object} row
  * @param {{ zone?: string|null, householdZone?: string|null }} [options]

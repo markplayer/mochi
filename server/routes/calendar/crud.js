@@ -652,7 +652,7 @@ router.post('/', async (req, res) => {
            target_caldav_account_id, target_caldav_calendar_url, target_google_calendar_id,
            target_outlook_account_id, target_outlook_calendar_id, visibility,
            countdown, local_calendar_id, series_authored)
-        -- series_authored = 1: Start und Regel stammen aus Yuvomi und bleiben
+        -- series_authored = 1: Start und Regel stammen aus Mochi und bleiben
         -- es, auch wenn der Upload die Zeile zum Spiegel macht (#1935).
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
       `).run(

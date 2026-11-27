@@ -1,6 +1,6 @@
 /**
  * Modul: README als Landingpage - Drift- und Struktur-Guard
- * Zweck: Yuvomi hat DREI handgepflegte Verkaufsflaechen, die dasselbe Produkt
+ * Zweck: Mochi hat DREI handgepflegte Verkaufsflaechen, die dasselbe Produkt
  *        beschreiben: `README.md`, `README.de.md` und `docs/index.html`. Die
  *        Critique vom 2026-08-16 hat fuenf bereits eingetretene Einwegdrifts
  *        gefunden - jedes Mal war die Homepage weiter und die README nicht
@@ -604,7 +604,7 @@ const README_FACTS = [
   { says: { en: /amd64 and arm64 \(Raspberry Pi 4\/5\)/, de: /amd64 und arm64 \(Raspberry Pi 4\/5\)/ },
     holds: (s) => /platforms:\s*linux\/amd64,\s*linux\/arm64/.test(s.dockerPublish),
     what: 'Multi-Arch-Build (.github/workflows/docker-publish.yml platforms)' },
-  { says: { en: /With a placeholder left in, Yuvomi refuses to start/, de: /Bleibt ein Platzhalter stehen, startet Yuvomi nicht/ },
+  { says: { en: /With a placeholder left in, Mochi refuses to start/, de: /Bleibt ein Platzhalter stehen, startet Mochi nicht/ },
     holds: (s) => /SESSION_SECRET\.startsWith\('REPLACE_WITH_'\)\) \{\s*throw/.test(s.auth) && /if \(!existsSync\(DB_PATH\)\) \{\s*throw/.test(s.db),
     what: 'Startabbruch bei Platzhaltern (server/auth.js SESSION_SECRET, server/db.js assertKeyIsNotPlaceholder)' },
   { says: { en: /ssh -L 8090:localhost:8090/, de: /ssh -L 8090:localhost:8090/ },

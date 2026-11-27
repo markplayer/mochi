@@ -1792,7 +1792,7 @@ test('die Pille der Auswahl: ohne Dokument nur der Ausstieg, Loeschen fragt in d
 
 test('das Sammel-Loeschen sagt, dass es keinen Papierkorb gibt - in jeder Sprache (R11)', () => {
   // Mit dem Umzug in die Pille (R11 H4) fiel der Detailsatz der alten Leiste
-  // weg: von Yuvomi gespeicherte Dateien verschwinden aus dem Speicher, einen
+  // weg: von Mochi gespeicherte Dateien verschwinden aus dem Speicher, einen
   // Papierkorb gibt es nicht. Die Pille haette danach nur noch "3 Dokumente
   // loeschen?" gefragt - und das liest sich wie jede andere Rueckfrage.
   assert.match(de.documents.bulkDeleteConfirmDetail ?? '', /Papierkorb/);

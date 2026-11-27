@@ -667,7 +667,7 @@ const CORE_TOOLS = [
 const OPENAPI_TOOLS = [
   {
     name: 'list_api_operations',
-    description: 'List Yuvomi REST API operations reachable through call_api_operation.',
+    description: 'List Mochi REST API operations reachable through call_api_operation.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -699,7 +699,7 @@ const OPENAPI_TOOLS = [
   },
   {
     name: 'get_api_operation',
-    description: 'Return OpenAPI metadata for one Yuvomi API operation key.',
+    description: 'Return OpenAPI metadata for one Mochi API operation key.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -711,7 +711,7 @@ const OPENAPI_TOOLS = [
   },
   {
     name: 'call_api_operation',
-    description: 'Call any Yuvomi REST API operation from the live OpenAPI spec. Runs with the permissions of the authenticated MCP token — admin-only routes require an admin token.',
+    description: 'Call any Mochi REST API operation from the live OpenAPI spec. Runs with the permissions of the authenticated MCP token — admin-only routes require an admin token.',
     inputSchema: {
       type: 'object',
       properties: {

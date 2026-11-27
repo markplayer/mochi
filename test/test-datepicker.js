@@ -207,8 +207,8 @@ test('Keine Locale hat überschüssige datepicker-Keys', () => {
   });
   let result;
   try {
-    const { YuvomiDatepicker } = await import('../public/components/datepicker.js');
-    const picker = new YuvomiDatepicker();
+    const { MochiDatepicker } = await import('../public/components/datepicker.js');
+    const picker = new MochiDatepicker();
     // Zeichnen und Positionieren sind hier nicht die Frage, nur die Entscheidung
     // davor - so laeuft der Stand vor dem Fix bis zu `aria-expanded="true"`.
     Object.assign(picker, {

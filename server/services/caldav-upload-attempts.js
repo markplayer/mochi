@@ -197,7 +197,7 @@ function attemptById(id) {
  *
  *   - dort liegt das Objekt mit der UID des Uploads: DELETE an diese Adresse,
  *     mit dem gerade gelesenen ETag als If-Match. Die Notiz fällt, wenn es
- *     fort ist. Ohne Bedingung an den INHALT: der Eintrag ist in Yuvomi
+ *     fort ist. Ohne Bedingung an den INHALT: der Eintrag ist in Mochi
  *     gelöscht oder gehört dort nicht mehr hin, gleich was eine andere App
  *     inzwischen daran geändert hat. Ändert es sich zwischen Lesen und
  *     Löschen, antwortet der Server 412 und der nächste Durchgang liest neu.

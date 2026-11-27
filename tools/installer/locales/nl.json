@@ -1,5 +1,5 @@
 {
-  "title": "Yuvomi instellen",
+  "title": "Mochi instellen",
   "common": {
     "continue": "Doorgaan",
     "setUp": "Ingesteld",
@@ -21,10 +21,10 @@
   },
   "config": {
     "title": "Basisconfiguratie",
-    "subtitle": "Hoe wil je Yuvomi bereiken?",
+    "subtitle": "Hoe wil je Mochi bereiken?",
     "existing": "Bestaande configuratie gevonden — je huidige .env-bestand wordt voor het opslaan geback-upt.",
     "hostLabel": "Domein of IP-adres",
-    "hostHint": "Het adres waarmee je Yuvomi in de browser opent.",
+    "hostHint": "Het adres waarmee je Mochi in de browser opent.",
     "portLabel": "Poort",
     "tzLabel": "Tijdzone",
     "tzHint": "Geldt als standaard voor het huishouden. Je kunt dit later in de app wijzigen onder Instellingen → Account → Weergave.",
@@ -67,7 +67,7 @@
   },
   "calendar": {
     "title": "Kalendersynchronisatie",
-    "subtitle": "Verbind Yuvomi met Google Agenda, Outlook of Apple iCloud. Alles optioneel - uitklappen om te configureren.",
+    "subtitle": "Verbind Mochi met Google Agenda, Outlook of Apple iCloud. Alles optioneel - uitklappen om te configureren.",
     "google": "Google Agenda",
     "googleHint": "Maak OAuth-inloggegevens aan op {{link}}. Redirect-URI: {{redirect}}",
     "googleLink": "console.cloud.google.com",
@@ -88,15 +88,15 @@
     "outlookLink": "entra.microsoft.com",
     "outlookIdLabel": "Client-ID",
     "outlookSecretLabel": "Client-secret",
-    "outlookNote": "Eenrichtingspush: Yuvomi blijft leidend - wijzigingen in Outlook worden overschreven. Gezinsaccounts worden later in de app-instellingen gekoppeld."
+    "outlookNote": "Eenrichtingspush: Mochi blijft leidend - wijzigingen in Outlook worden overschreven. Gezinsaccounts worden later in de app-instellingen gekoppeld."
   },
   "advanced": {
     "title": "Geavanceerde instellingen",
     "subtitle": "Eenmalige aanmelding, toegang tot je thuisnetwerk en een paar fijnafstellingen. Alles optioneel.",
-    "proxyLabel": "Hoe wordt Yuvomi aangeboden?",
+    "proxyLabel": "Hoe wordt Mochi aangeboden?",
     "proxyBehindHttps": "Achter een reverse proxy met HTTPS (Caddy, nginx, Traefik)",
     "proxyDirect": "Directe toegang via localhost / HTTP",
-    "proxyHint": "Kies \"Directe toegang\" als je Yuvomi via http:// opent - anders kun je niet inloggen. Achter een reverse proxy met HTTPS kies je de eerste optie.",
+    "proxyHint": "Kies \"Directe toegang\" als je Mochi via http:// opent - anders kun je niet inloggen. Achter een reverse proxy met HTTPS kies je de eerste optie.",
     "oidc": "Eenmalige aanmelding (OIDC)",
     "oidcHint": "Vul alle vier velden in om SSO in te schakelen, of laat ze leeg.",
     "oidcIssuerLabel": "Issuer-URL",
@@ -161,12 +161,12 @@
     "oidcAllowSignup": "SSO-aanmeldingen mogen nieuwe accounts aanmaken",
     "oidcAllowSignupHint": "Zet dit uit als je provider meer mensen bedient dan dit huishouden. Bestaande accounts melden zich nog steeds aan en worden nog steeds gekoppeld.",
     "baseUrlLabel": "Openbaar adres",
-    "baseUrlHint": "Het adres waarop je gezin Yuvomi opent - niet de host en poort van de container. Wordt gebruikt voor links om wachtwoorden te herstellen en voor uitnodigingen.",
+    "baseUrlHint": "Het adres waarop je gezin Mochi opent - niet de host en poort van de container. Wordt gebruikt voor links om wachtwoorden te herstellen en voor uitnodigingen.",
     "syncIntervalLabel": "Synchronisatie-interval agenda (minuten)",
-    "syncIntervalHint": "Hoe vaak Yuvomi agenda's en contacten synchroniseert. Verhoog dit als je provider je afremt.",
+    "syncIntervalHint": "Hoe vaak Mochi agenda's en contacten synchroniseert. Verhoog dit als je provider je afremt.",
     "errSyncInterval": "Voer een positief geheel aantal minuten in.",
     "sectionPrivateNetwork": "Toegang tot je thuisnetwerk",
-    "privateNetworkHint": "Yuvomi weigert standaard verbindingen naar adressen in je eigen netwerk, wat beschermt tegen een server die verleid wordt interne diensten te benaderen. Sta toe wat je thuis echt draait.",
+    "privateNetworkHint": "Mochi weigert standaard verbindingen naar adressen in je eigen netwerk, wat beschermt tegen een server die verleid wordt interne diensten te benaderen. Sta toe wat je thuis echt draait.",
     "authPasswordLogin": "Aanmelden met gebruikersnaam en wachtwoord behouden",
     "authPasswordLoginHint": "Uitschakelen maakt SSO de enige manier om binnen te komen: het aanmeldformulier en het herstellen van het wachtwoord verdwijnen. Is de provider onbereikbaar, dan loopt de weg terug via het .env-bestand en een herstart.",
     "moduleWebInstall": "Modules installeren vanuit Instellingen toestaan",
@@ -216,8 +216,8 @@
     "moduleWebInstall": "Modules installeren vanuit Instellingen"
   },
   "docker": {
-    "title": "Yuvomi wordt gestart",
-    "navLabel": "Yuvomi starten",
+    "title": "Mochi wordt gestart",
+    "navLabel": "Mochi starten",
     "subtitle": "Het image wordt geladen en de Docker-container wordt gestart.",
     "elapsed": "{{n}} s verstreken",
     "running": "Container is gezond en actief",
@@ -238,14 +238,14 @@
     "stepBoot": "Container starten",
     "stepHealth": "Health check",
     "stepFailed": "(mislukt)",
-    "doneTitle": "Yuvomi draait",
+    "doneTitle": "Mochi draait",
     "doneSubtitle": "De container heeft de health check doorstaan.",
     "doneIn": "Klaar in {{n}} s",
     "failedSubtitle": "Het logboek hieronder laat zien wat er misging."
   },
   "admin": {
     "title": "Beheerdersaccount aanmaken",
-    "subtitle": "Stel je eerste login in. Dit account heeft volledige toegang tot Yuvomi.",
+    "subtitle": "Stel je eerste login in. Dit account heeft volledige toegang tot Mochi.",
     "userLabel": "Gebruikersnaam",
     "userHint": "3-64 tekens: letters, cijfers, . - _",
     "nameLabel": "Weergavenaam",
@@ -262,9 +262,9 @@
     "errCreate": "Beheerdersaccount kon niet worden aangemaakt."
   },
   "done": {
-    "title": "Yuvomi is klaar!",
+    "title": "Mochi is klaar!",
     "subtitle": "Je gezinsplanner werkt en je beheerdersaccount is ingesteld.",
-    "open": "Yuvomi openen →",
+    "open": "Mochi openen →",
     "backupReminder": "Vergeet niet je .env-bestand nu te back-uppen — het bevat je sleutels.",
     "download": ".env-bestand downloaden",
     "savedTo": "Opgeslagen in {{path}}",
@@ -278,21 +278,21 @@
     "nextRegion": "Regio en taal",
     "nextRegionDesc": "Stel valuta, datumnotatie en feestdagen in op waar je woont.",
     "nextInstall": "Installeer het op de telefoons",
-    "nextInstallDesc": "Open Yuvomi op een telefoon en zet het op het startscherm - het werkt offline.",
-    "subtitleExisting": "Yuvomi draait. Deze installatie heeft al een beheerdersaccount - log in met je bestaande gegevens."
+    "nextInstallDesc": "Open Mochi op een telefoon en zet het op het startscherm - het werkt offline.",
+    "subtitleExisting": "Mochi draait. Deze installatie heeft al een beheerdersaccount - log in met je bestaande gegevens."
   },
   "welcome": {
-    "title": "Hoe wil je Yuvomi instellen?",
+    "title": "Hoe wil je Mochi instellen?",
     "subtitle": "Daarna draait je privé-gezinsplanner op je eigen server.",
     "simpleTitle": "Eenvoudige installatie",
     "simpleBadge": "Aanbevolen",
-    "simpleDesc": "Wij regelen de technische details voor je. Ideaal om Yuvomi thuis te draaien.",
+    "simpleDesc": "Wij regelen de technische details voor je. Ideaal om Mochi thuis te draaien.",
     "simpleTime": "Ongeveer 2 minuten",
     "advancedTitle": "Geavanceerde installatie",
     "advancedDesc": "Volledige controle: reverse proxy, agenda-synchronisatie, e-mail, single sign-on en back-ups.",
     "advancedTime": "Elke optie, stap voor stap",
     "existingLocked": "Er is een bestaande installatie gevonden. Gebruik de geavanceerde installatie zodat je huidige instellingen behouden blijven.",
-    "containerRunning": "Yuvomi draait op dit moment. Bij opslaan wordt de container herstart en is hij even niet bereikbaar."
+    "containerRunning": "Mochi draait op dit moment. Bij opslaan wordt de container herstart en is hij even niet bereikbaar."
   },
   "simple": {
     "title": "Klaar voor gebruik",
@@ -305,7 +305,7 @@
     "itemBackupsDesc": "Elke nacht wordt een lokale back-up bewaard.",
     "backupReminder": "Maak na de installatie een back-up van het gegenereerde .env-bestand — het bevat je enige versleutelingssleutels.",
     "switchAdvanced": "Meer opties nodig? Ga naar de geavanceerde installatie",
-    "start": "Yuvomi instellen & starten"
+    "start": "Mochi instellen & starten"
   },
   "email": {
     "title": "E-mail & wachtwoordherstel",

@@ -296,8 +296,8 @@ test('UTF-8 ueberlebt den Byte-Modus', () => {
 });
 
 test('eine otpauth-URI ergibt genau sich selbst', () => {
-  const uri = 'otpauth://totp/Yuvomi:anna?secret=CG6TTILZUIZ5RWZ2VTK7TFEWGCTIHDVB'
-            + '&issuer=Yuvomi&algorithm=SHA1&digits=6&period=30';
+  const uri = 'otpauth://totp/Mochi:anna?secret=CG6TTILZUIZ5RWZ2VTK7TFEWGCTIHDVB'
+            + '&issuer=Mochi&algorithm=SHA1&digits=6&period=30';
   assert.equal(decodeQr(encodeQr(uri)), uri);
 });
 

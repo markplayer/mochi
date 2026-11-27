@@ -114,7 +114,7 @@ import { createStaticAssets } from './utils/static-assets.js';
 
 const log     = createLogger('Server');
 const logSync = createLogger('Sync');
-const logYuvomi = createLogger('Yuvomi');
+const logMochi = createLogger('Mochi');
 
 const { version: APP_VERSION } = JSON.parse(
   readFileSync(new URL('../package.json', import.meta.url), 'utf-8')
@@ -132,7 +132,7 @@ const getServiceWorkerResponse = createServiceWorkerResponseLoader(
 // Das prüft die Build-Revision schon beim Start und liefert in der Entwicklung
 // nach einer sw.js-Änderung dennoch die neue Quelle ohne manuellen Neustart.
 getServiceWorkerResponse();
-const DEFAULT_APP_NAME = 'Yuvomi';
+const DEFAULT_APP_NAME = 'Mochi';
 
 const app  = express();
 const PORT = process.env.PORT || 3000;
@@ -258,7 +258,7 @@ const apiLimiter = rateLimit({
 // Bildern bleibt darunter, auch wenn ein zweites Geraet hinter demselben
 // Router dasselbe tut. Nach oben begrenzt bleibt es trotzdem, weil jeder
 // ungecachte Abruf von provider-thumbnail einen Abruf beim Provider ausloest
-// (routes/recipes.js) - ohne Deckel liesse sich Mealie ueber Yuvomi fluten.
+// (routes/recipes.js) - ohne Deckel liesse sich Mealie ueber Mochi fluten.
 const imageLimiter = rateLimit({
   windowMs: 60_000,
   max: 1200,
@@ -527,7 +527,7 @@ app.get('/feed/calendar/:token.ics', feedLimiter, (req, res) => {
       ? icsExport.buildFeed(db.get(), userId)
       : icsExport.buildCalendarFeed(db.get(), localCalendar.id);
     res.set('Cache-Control', 'private, no-store');
-    res.set('Content-Disposition', `inline; filename="${localCalendar ? `yuvomi-${localCalendar.id}.ics` : 'yuvomi.ics'}"`);
+    res.set('Content-Disposition', `inline; filename="${localCalendar ? `mochi-${localCalendar.id}.ics` : 'mochi.ics'}"`);
     res.type('text/calendar; charset=utf-8').send(ics);
   } catch (err) {
     log.error('', err);
@@ -541,7 +541,7 @@ app.get('/feed/birthdays/:token.ics', feedLimiter, (req, res) => {
       return res.status(404).type('text/plain').send('Not found');
     }
     res.set('Cache-Control', 'private, no-store');
-    res.set('Content-Disposition', 'inline; filename="yuvomi-birthdays.ics"');
+    res.set('Content-Disposition', 'inline; filename="mochi-birthdays.ics"');
     res.type('text/calendar; charset=utf-8').send(birthdayIcs.buildBirthdayFeed(db.get()));
   } catch (err) {
     log.error('Birthday feed', err);
@@ -560,7 +560,7 @@ app.get('/feed/inventory-deadlines/:token.ics', feedLimiter, (req, res) => {
     if (!userId) return res.status(404).type('text/plain').send('Not found');
     const ics = inventoryDeadlinesIcs.buildInventoryDeadlinesFeed(db.get());
     res.set('Cache-Control', 'private, no-store');
-    res.set('Content-Disposition', 'inline; filename="yuvomi-inventory-deadlines.ics"');
+    res.set('Content-Disposition', 'inline; filename="mochi-inventory-deadlines.ics"');
     res.type('text/calendar; charset=utf-8').send(ics);
   } catch (err) {
     log.error('', err);
@@ -587,7 +587,7 @@ app.get('/feed/cycle/:token.ics', feedLimiter, (req, res) => {
     if (!userId) return res.status(404).type('text/plain').send('Not found');
     const ics = cycleIcs.buildCycleFeed(db.get(), userId);
     res.set('Cache-Control', 'private, no-store');
-    res.set('Content-Disposition', 'inline; filename="yuvomi-cycle.ics"');
+    res.set('Content-Disposition', 'inline; filename="mochi-cycle.ics"');
     res.type('text/calendar; charset=utf-8').send(ics);
   } catch (err) {
     log.error('', err);
@@ -605,7 +605,7 @@ app.get('/feed/schedule/:token.ics', feedLimiter, (req, res) => {
     if (!userId) return res.status(404).type('text/plain').send('Not found');
     const ics = scheduleIcs.buildScheduleFeed(db.get(), userId);
     res.set('Cache-Control', 'private, no-store');
-    res.set('Content-Disposition', 'inline; filename="yuvomi-schedule.ics"');
+    res.set('Content-Disposition', 'inline; filename="mochi-schedule.ics"');
     res.type('text/calendar; charset=utf-8').send(ics);
   } catch (err) {
     log.error('', err);
@@ -623,7 +623,7 @@ app.get('/feed/waste/:token.ics', feedLimiter, (req, res) => {
     if (!userId) return res.status(404).type('text/plain').send('Not found');
     const ics = wasteIcs.buildWasteFeed(db.get(), userId);
     res.set('Cache-Control', 'private, no-store');
-    res.set('Content-Disposition', 'inline; filename="yuvomi-waste.ics"');
+    res.set('Content-Disposition', 'inline; filename="mochi-waste.ics"');
     res.type('text/calendar; charset=utf-8').send(ics);
   } catch (err) {
     log.error('', err);
@@ -949,8 +949,8 @@ const server = app.listen(PORT, BIND_ADDRESS, () => {
   // einen freien Port, und genau der gehoert ins Log. Fuer den Regelfall
   // (PORT=3000, kein BIND_ADDRESS) steht dort weiterhin wortgleich dieselbe Zeile.
   const boundTo = BIND_ADDRESS ? ` (bound to ${BIND_ADDRESS})` : '';
-  logYuvomi.info(`Server running on port ${server.address()?.port ?? PORT}${boundTo} | Version ${APP_VERSION}`);
-  logYuvomi.info(`Environment: ${process.env.NODE_ENV || 'development'}`);
+  logMochi.info(`Server running on port ${server.address()?.port ?? PORT}${boundTo} | Version ${APP_VERSION}`);
+  logMochi.info(`Environment: ${process.env.NODE_ENV || 'development'}`);
 
   // Ein Sicherheitsschalter, der still nicht greift, ist schlimmer als keiner:
   // der Betreiber glaubt, das Anmeldeformular sei zu (#847). Beide Fail-open-
@@ -961,7 +961,7 @@ const server = app.listen(PORT, BIND_ADDRESS, () => {
       .prepare("SELECT 1 FROM users WHERE oidc_sub IS NOT NULL AND role = 'admin' LIMIT 1").get();
   } catch { /* ohne Antwort lieber keine falsche Entwarnung */ }
   const loginWarning = passwordLoginWarning({ hasLinkedSsoAccount: linkedSso });
-  if (loginWarning) logYuvomi.warn(loginWarning);
+  if (loginWarning) logMochi.warn(loginWarning);
 
   // Erster Sync nach 10 Sekunden (warten bis DB vollständig initialisiert)
   //

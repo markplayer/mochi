@@ -1,6 +1,6 @@
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 
-const DEFAULT_CALENDAR_NAME = 'Yuvomi';
+const DEFAULT_CALENDAR_NAME = 'Mochi';
 const DEFAULT_CALENDAR_COLOR = '#007AFF';
 const HEX_COLOR_RE = /^#[0-9a-fA-F]{6}$/;
 

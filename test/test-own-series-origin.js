@@ -25,7 +25,7 @@
  *   - Kontrollen: ein Start, der schon passt, und eine BYDAY-Regel (#549);
  *   - eine eingelesene Serie mit einem Start neben ihrer Regel geht nach einer
  *     Titeländerung Wort für Wort zurück (#756);
- *   - wer Start oder Regel einer gespiegelten Serie in Yuvomi ändert, hat sie
+ *   - wer Start oder Regel einer gespiegelten Serie in Mochi ändert, hat sie
  *     ab dann verfasst - auch an einer eingelesenen;
  *   - übernimmt der Abruf vom Anbieter einen anderen Start, fällt die Marke;
  *     schreibt er denselben Start und dieselbe Regel, bleibt sie;
@@ -565,9 +565,9 @@ for (const name of Object.keys(PROVIDERS)) {
     assert.equal(atProvider().start, wall('2035-01-31T14:01'));
   });
 
-  // ── Wer Start oder Regel in Yuvomi ändert, hat sie verfasst ────────────────────
+  // ── Wer Start oder Regel in Mochi ändert, hat sie verfasst ────────────────────
 
-  test(`${name} [${ZONE}] eine eingelesene Serie, deren Regel in Yuvomi geändert wird, ist ab dann verfasst`, async () => {
+  test(`${name} [${ZONE}] eine eingelesene Serie, deren Regel in Mochi geändert wird, ist ab dann verfasst`, async () => {
     const p = provider(name);
     const atProvider = p.seedForeign({ start: '2035-01-15T14:00', end: '2035-01-15T15:00', rrule: 'FREQ=MONTHLY' });
     await p.sync();
@@ -577,7 +577,7 @@ for (const name of Object.keys(PROVIDERS)) {
     assert.deepEqual(atProvider(), { start: wall('2035-01-31T14:00'), end: wall('2035-01-31T15:00') },
       'dasselbe, was eine frisch angelegte Serie mit diesen Daten trüge');
     assert.equal(imported.series_authored, 0, 'eingelesen trug sie keine Marke');
-    assert.equal(row(imported.id).series_authored, 1, 'die Regel stammt jetzt aus Yuvomi');
+    assert.equal(row(imported.id).series_authored, 1, 'die Regel stammt jetzt aus Mochi');
   });
 
   test(`${name} [${ZONE}] eine gespiegelte eigene Serie: Regel geändert, Start bleibt`, async () => {
@@ -654,7 +654,7 @@ for (const name of Object.keys(PROVIDERS)) {
     assert.deepEqual(p.last(), { start: '2035-01-31', end: '2035-02-01' });
     assert.deepEqual(p.last(), p.first());
 
-    // Wer den Start danach in Yuvomi verlegt, hat ihn wieder verfasst.
+    // Wer den Start danach in Mochi verlegt, hat ihn wieder verfasst.
     await editTitle(p, event.id, { start_datetime: '2035-02-10', end_datetime: '2035-02-10', all_day: 1 });
     assert.equal(row(event.id).series_authored, 1);
     assert.deepEqual(p.last(), { start: '2035-02-28', end: '2035-03-01' });
@@ -740,7 +740,7 @@ for (const name of Object.keys(PROVIDERS)) {
 // Google bekommt neben dem Zeitpunkt eine `timeZone` und rechnet die Vorkommen
 // in IHR - das ist die Zone des Haushalts bzw. des Kalenders, nicht die `tzid`
 // der Zeile. Eine eingelesene Serie aus einer anderen Zone, deren Regel in
-// Yuvomi geändert wird, muss deshalb in der Zone ausgerichtet werden, die
+// Mochi geändert wird, muss deshalb in der Zone ausgerichtet werden, die
 // hinausgeht: 23:30 in New York ist in Berlin und in UTC schon der Folgetag.
 
 test(`Google [${ZONE}] eine Serie aus einer anderen Zone wird in der Zone ausgerichtet, die hinausgeht`, async () => {
@@ -811,7 +811,7 @@ test(`[${ZONE}] Migration 246 markiert lokale Zeilen und lässt gespiegelte unbe
 // ── Jede Stelle, die einen Termin anlegt, sagt, wer ihn verfasst hat ─────────────
 //
 // Der Default der Spalte ist 0 ("unbekannt, wie eingelesen"). Eine neue
-// Anlegestelle in Yuvomi, die die Marke vergisst, legte Serien an, die nie
+// Anlegestelle in Mochi, die die Marke vergisst, legte Serien an, die nie
 // ausgerichtet hinausgehen - still, weil nichts scheitert. Deshalb muss jedes
 // INSERT entweder die Spalte nennen oder die Quelle eines Abrufs fest im Text
 // tragen. Die Wege selbst prüfen die Tests darüber; das hier hält nur die Liste.

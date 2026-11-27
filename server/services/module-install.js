@@ -543,7 +543,7 @@ async function collectBackups(entries, onlyId = null) {
  * the crash. Never throws: a missing or read-only modules folder is logged,
  * and the server starts as before. Takes the install lock, so even a later call can never
  * pull a folder from under a running install. The lock is per process: this
- * assumes one Yuvomi per modules folder (two containers sharing a modules
+ * assumes one Mochi per modules folder (two containers sharing a modules
  * volume during a rolling update could remove each other's staging).
  *
  * @returns {Promise<{ removedStaging: string[], restored: string[], removedBackups: string[] }>}

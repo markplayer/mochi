@@ -191,7 +191,7 @@ function consumeAccessNotice() {
  * Karte für die Verknüpfung mit dem Single-Sign-on-Konto (#832).
  *
  * Ohne sie bekam ein Nutzer, dessen IdP-Kontoname zufällig einem bestehenden
- * Yuvomi-Konto entspricht, bei der ersten SSO-Anmeldung ein zweites Konto -
+ * Mochi-Konto entspricht, bei der ersten SSO-Anmeldung ein zweites Konto -
  * gleicher Name, angehängte Ziffer, leere Daten. Zusammengeführt wird hier,
  * angemeldet: erst die Sitzung und dann der Provider belegen, dass beide Konten
  * derselben Person gehören.
@@ -378,7 +378,7 @@ function renderRecoveryCodes(card, codes, onDone) {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'yuvomi-recovery-codes.txt';
+    link.download = 'mochi-recovery-codes.txt';
     link.click();
     URL.revokeObjectURL(url);
   });

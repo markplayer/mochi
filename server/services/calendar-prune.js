@@ -21,7 +21,7 @@ const log = createLogger('CalendarPrune');
  * vergibt heute nur dieses (`ownUid`). Eine Zeile mit der UID nach dem alten
  * Muster ginge unter einer neuen hinauf - lag ihr Objekt doch noch oben, gäbe
  * es zwei; sie bleibt deshalb stehen wie eine fremde (Review). Eine fremde
- * Kennung ist eine andere Yuvomi-Installation am selben Konto.
+ * Kennung ist eine andere Mochi-Installation am selben Konto.
  *
  * @param {object} database
  * @param {string} uid
@@ -159,7 +159,7 @@ function backToLocal(database, eventId, { source, accountId, calRefId }) {
 //
 // Etwas anderes als der Prune darüber, obwohl beide Termine löschen: dort
 // entscheidet der Server ("der Kalender liefert diesen Termin nicht mehr"), hier
-// der Mensch ("ich will diesen Kalender in Yuvomi nicht mehr sehen"). Deshalb
+// der Mensch ("ich will diesen Kalender in Mochi nicht mehr sehen"). Deshalb
 // kein Leer-Guard und kein UID-Abgleich - die Auswahl ist die Ansage.
 //
 // LOKAL, NICHT NACH AUSSEN: Gelöscht wird mit einem direkten DELETE, ohne

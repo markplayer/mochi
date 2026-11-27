@@ -1498,7 +1498,7 @@ const MIN_DOWNLOADS = { 'index.html': 0, [INSTALL]: 2 };
 test('docs: jede heruntergeladene Datei und jede Compose-Datei existiert im Repository', () => {
   for (const page of ['index.html', INSTALL]) {
     const html = read(page);
-    const fetched = [...html.matchAll(/raw\.githubusercontent\.com\/ulsklyc\/yuvomi\/main\/([\w./-]+)/g)].map((m) => m[1]);
+    const fetched = [...html.matchAll(/raw\.githubusercontent\.com\/markplayer\/mochi\/main\/([\w./-]+)/g)].map((m) => m[1]);
     const composed = [...html.matchAll(/compose -f ([\w./-]+\.ya?ml)/g)].map((m) => m[1]);
     assert.ok(fetched.length >= MIN_DOWNLOADS[page], `${page}: keine Download-URL gefunden - Muster veraltet?`);
     const missing = [...new Set([...fetched, ...composed])].filter((f) => !existsSync(resolve(ROOT, f)));
@@ -2294,7 +2294,7 @@ test('der Tag-Bilanz-Guard erkennt den Schaden, gegen den er gebaut ist', () => 
   assert.deepEqual(tagBalance(damaged), { span: tagBalance(damaged).span });
   assert.match(tagBalance(damaged).span, /auf/);
   // Ein </span> in einem Woerterbuchwert zaehlt nicht: Skripte sind maskiert.
-  assert.deepEqual(tagBalance(html.replace("cta_install:'Install Yuvomi'", "cta_install:'</span>Install Yuvomi'")), {});
+  assert.deepEqual(tagBalance(html.replace("cta_install:'Install Mochi'", "cta_install:'</span>Install Mochi'")), {});
 });
 
 /**
@@ -2391,7 +2391,7 @@ function heroFindings(html) {
 /** Das Kopfskript, das die Hero-Aufnahme waehlt (S7), oder ''. */
 function heroHeadScript(html) {
   const head = html.slice(0, html.indexOf('</head>'));
-  return [...head.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\b[^>]*>/gi)].map((m) => m[1]).find((js) => /YuvomiHero/.test(js)) || '';
+  return [...head.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\b[^>]*>/gi)].map((m) => m[1]).find((js) => /MochiHero/.test(js)) || '';
 }
 
 /**
@@ -2410,7 +2410,7 @@ function heroDeliveryFindings(html) {
   const inline = (html.match(/id="heroShot">\s*<script>([\s\S]*?)<\/script>/) || [])[1] || '';
   const noscript = (html.match(/id="heroShot">\s*<script>[\s\S]*?<\/script>\s*<noscript>([\s\S]*?)<\/noscript>/) || [])[1] || '';
   const head = heroHeadScript(html);
-  if (!head) return ['kein Kopfskript waehlt die Hero-Aufnahme (window.YuvomiHero)'];
+  if (!head) return ['kein Kopfskript waehlt die Hero-Aufnahme (window.MochiHero)'];
   for (const [where, code] of [['Kopfskript', head], ['Inline-Skript am Bild', inline], ['noscript-Kopie', noscript]]) {
     if (/\b[12]x\b['"]|\s[12]x,|\s[12]x"/.test(code)) found.push(`Hero: Dichte-Deskriptoren (1x/2x) im ${where}`);
   }
@@ -2441,8 +2441,8 @@ test('der Hero-Schaerfe-Guard erkennt den Schaden, gegen den er gebaut ist', () 
   assert.notEqual(old, html);
   assert.ok(heroDeliveryFindings(old).some((f) => /Dichte-Deskriptoren \(1x\/2x\) im Inline-Skript/.test(f)));
   assert.ok(heroDeliveryFindings(old).some((f) => /uebernimmt srcset\/sizes/.test(f)));
-  const noHead = html.replace(/window\.YuvomiHero = hero;/, '').replace(/YuvomiHero/g, 'Other');
-  assert.deepEqual(heroDeliveryFindings(noHead), ['kein Kopfskript waehlt die Hero-Aufnahme (window.YuvomiHero)']);
+  const noHead = html.replace(/window\.MochiHero = hero;/, '').replace(/MochiHero/g, 'Other');
+  assert.deepEqual(heroDeliveryFindings(noHead), ['kein Kopfskript waehlt die Hero-Aufnahme (window.MochiHero)']);
   const drift = html.replace('data-sizes="(max-width: 467px)', 'data-sizes="(max-width: 468px)');
   assert.notEqual(drift, html);
   assert.ok(heroDeliveryFindings(drift).some((f) => /weichen ab/.test(f)));
@@ -2529,7 +2529,7 @@ test('der Frueh-Sprache-Guard erkennt den Schaden, gegen den er gebaut ist', () 
  * ------------------------------------------------------------------------- */
 
 const SITE = 'https://yuvomi.cloud/';
-const REPO_BLOB = 'https://github.com/ulsklyc/yuvomi/blob/main/';
+const REPO_BLOB = 'https://github.com/markplayer/mochi/blob/main/';
 
 function canonicalOf(html) {
   return (html.match(/<link rel="canonical" href="([^"]+)">/) || [])[1] || null;
@@ -2681,7 +2681,7 @@ function proofLinkFindings(html) {
   const readmes = { en: ['README.md', /\*\*Outbound\*\*/], de: ['README.de.md', /\*\*Nach außen\*\*/] };
   for (const [lang, [file, item]] of Object.entries(readmes)) {
     const href = (proof[1].match(new RegExp(`data-href-${lang}="([^"]+)"`)) || [])[1] || '';
-    const m = href.match(/^https:\/\/github\.com\/ulsklyc\/yuvomi(?:\/blob\/main\/([\w.-]+))?#([\w-]+)$/);
+    const m = href.match(/^https:\/\/github\.com\/markplayer\/mochi(?:\/blob\/main\/([\w.-]+))?#([\w-]+)$/);
     if (!m) { found.push(`${lang}: ${href || 'kein data-href'} zeigt nicht in eine README`); continue; }
     if ((m[1] || 'README.md') !== file) { found.push(`${lang}: ${href} ist nicht ${file}`); continue; }
     const md = repo(file);
@@ -2694,7 +2694,7 @@ function proofLinkFindings(html) {
   else if (!code[1].startsWith(REPO_BLOB)) found.push(`${code[1]} zeigt nicht ins Repository`);
   else {
     const file = resolve(ROOT, code[1].slice(REPO_BLOB.length));
-    if (!existsSync(file) || !/api\.github\.com\/repos\/ulsklyc\/yuvomi\/releases/.test(readFileSync(file, 'utf8'))) {
+    if (!existsSync(file) || !/api\.github\.com\/repos\/markplayer\/mochi\/releases/.test(readFileSync(file, 'utf8'))) {
       found.push(`${code[1]} enthaelt die Versionspruefung nicht`);
     }
   }
@@ -3184,7 +3184,7 @@ const FAQ_CLAIMS = [
       return !!list && ['/calendar', '/tasks', '/shopping', '/contacts', '/dashboard'].every((p) => list[1].includes(`'${p}'`));
     },
     what: 'Read-only-Cache der fuenf Module (public/sw.js API_CACHE_WHITELIST)' },
-  { where: 'long_a6', says: { en: /ticking something off while offline is refused with a note/, de: /Abhaken ohne Netz lehnt Yuvomi mit einem Hinweis ab/ },
+  { where: 'long_a6', says: { en: /ticking something off while offline is refused with a note/, de: /Abhaken ohne Netz lehnt Mochi mit einem Hinweis ab/ },
     holds: (s) => /err\?\.status === 0\) return 'common\.errorOfflineMutation'/.test(s.friendlyErrorModule),
     what: 'Offline-Hinweis bei Aenderungen (public/utils/friendly-error.js common.errorOfflineMutation)' },
   { where: 'long_a7', says: { en: /It is not a CalDAV server itself/, de: /Ein CalDAV-Server ist es selbst aber nicht/ },
@@ -3579,7 +3579,7 @@ test('die Guards aus (17) erkennen den Schaden, gegen den sie gebaut sind', () =
   assert.notEqual(noHide, html);
   assert.ok(hit(pngSrcFindings('index.html', noHide), /leere Kaesten/));
   // Motive: das Aufgaben-Telefon zurueck in den Hero, die Essenswoche zurueck in die Haushalt-Karte.
-  const dupTasks = html.replace('data-light="screenshots/shopping-light-mobile.png" data-dark="screenshots/shopping-dark-mobile.png" alt="Yuvomi shopping list on mobile" data-alt-t="alt_hero_m"', 'data-light="screenshots/tasks-light-mobile.png" data-dark="screenshots/tasks-dark-mobile.png" alt="Yuvomi tasks on mobile" data-alt-t="alt_hero_m"');
+  const dupTasks = html.replace('data-light="screenshots/shopping-light-mobile.png" data-dark="screenshots/shopping-dark-mobile.png" alt="Mochi shopping list on mobile" data-alt-t="alt_hero_m"', 'data-light="screenshots/tasks-light-mobile.png" data-dark="screenshots/tasks-dark-mobile.png" alt="Mochi tasks on mobile" data-alt-t="alt_hero_m"');
   assert.notEqual(dupTasks, html);
   assert.ok(hit(motifFindings(dupTasks), /Motiv tasks steht zweimal/));
   const dupMeals = html.replace('data-light="screenshots/recipes-light-mobile.png" data-dark="screenshots/recipes-dark-mobile.png"', 'data-light="screenshots/meals-light-mobile.png" data-dark="screenshots/meals-dark-mobile.png"');
@@ -3739,7 +3739,7 @@ test('der Rahmen-Guard erkennt den Schaden, gegen den er gebaut ist', () => {
   const hit = (list, re) => list.some((l) => re.test(l));
   const swap = (page, from, to) => pages.map(([p, h]) => [p, p === page ? h.replace(from, to) : h]);
   // install.html verliert den GitHub-Knopf: Geruest weicht ab.
-  const noGh = swap('install.html', /\s*<a href="https:\/\/github\.com\/ulsklyc\/yuvomi" class="nav-btn nav-gh"[\s\S]*?<\/a>/, '');
+  const noGh = swap('install.html', /\s*<a href="https:\/\/github\.com\/markplayer\/mochi" class="nav-btn nav-gh"[\s\S]*?<\/a>/, '');
   assert.notDeepEqual(noGh, pages);
   assert.ok(hit(siteShellFindings(noGh, css, js), /install\.html: Kopfleiste weicht ab|install\.html: Kopfleiste weicht vom Geruest/));
   // Die alte Fusszeile der Rechtsseiten.

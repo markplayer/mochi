@@ -54,7 +54,7 @@ export function isOidcEnabled() {
 /**
  * Darf eine SSO-Anmeldung ein noch unbekanntes Konto ANLEGEN? (#654)
  *
- * Wer Yuvomi an einen IdP haengt, den er nicht nur fuer diesen Haushalt
+ * Wer Mochi an einen IdP haengt, den er nicht nur fuer diesen Haushalt
  * betreibt, teilt damit sein ganzes Verzeichnis: bisher bekam jeder, der sich
  * dort anmelden konnte, beim ersten Klick auf „Mit SSO anmelden" ungefragt ein
  * Konto im Familienplaner. Ein Verzeichnis ist aber eine Liste von Menschen,
@@ -189,7 +189,7 @@ export async function getConfig() {
   return _config;
 }
 
-/** Die beiden Wege, auf denen sich Yuvomi am Token-Endpunkt ausweist (#2144). */
+/** Die beiden Wege, auf denen sich Mochi am Token-Endpunkt ausweist (#2144). */
 export const TOKEN_AUTH_METHODS = Object.freeze(['client_secret_basic', 'client_secret_post']);
 
 /**

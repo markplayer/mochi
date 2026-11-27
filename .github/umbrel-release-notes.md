@@ -11,4 +11,4 @@ Creating a recipe through an AI assistant connected over MCP works again, and re
 
 No database migration and no action is needed. As always, a backup before updating is a good idea.
 
-Full release notes are available at https://github.com/ulsklyc/yuvomi/releases/tag/v2.81.0
+Full release notes are available at https://github.com/markplayer/mochi/releases/tag/v2.81.0

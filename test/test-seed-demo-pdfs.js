@@ -174,7 +174,7 @@ for (const locale of ['en', 'de']) {
       const flat = loaded.text.replace(/\s+/g, ' ');
       assert.ok(flat.includes(doc.name), `${label}: Titel "${doc.name}" steht auf der Seite, gelesen: ${flat}`);
       assert.ok(flat.includes(doc.description), `${label}: Beschreibung "${doc.description}" steht auf der Seite`);
-      assert.ok(flat.includes('Yuvomi'), `${label}: Fusszeile nennt Yuvomi`);
+      assert.ok(flat.includes('Mochi'), `${label}: Fusszeile nennt Mochi`);
     }
   });
 }

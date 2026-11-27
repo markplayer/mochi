@@ -1,5 +1,5 @@
 // --------------------------------------------------------
-// UIDs der Objekte, die Yuvomi selbst auf einem CalDAV-Server anlegt.
+// UIDs der Objekte, die Mochi selbst auf einem CalDAV-Server anlegt.
 //
 // EINE Quelle für Erzeugen und Erkennen. Vorher stand das Muster an sechs
 // Stellen von Hand (zwei Upload-Wege, zwei ICS-Builder, eine SQL-Bedingung,
@@ -26,7 +26,7 @@
 // eindeutig "das ist unseres".
 //
 // BESTAND BLEIBT: eine schon gespiegelte Zeile behält die UID, unter der sie
-// auf dem Server liegt. Nichts wird umbenannt. Wo ERKANNT wird ("hat Yuvomi
+// auf dem Server liegt. Nichts wird umbenannt. Wo ERKANNT wird ("hat Mochi
 // das hochgeladen?"), gelten beide Muster. Wo ÜBERNOMMEN wird ("das ist der
 // Upload dieser lokalen Zeile"), gilt nur das neue Muster mit der eigenen
 // Kennung - eine alte UID kann von einer früheren Installation stammen.
@@ -99,7 +99,7 @@ export function legacyOwnUid(kind, id) {
 }
 
 /**
- * Zerlegt eine von Yuvomi vergebene UID.
+ * Zerlegt eine von Mochi vergebene UID.
  * @returns {{kind: string, id: number, installation: string|null}|null}
  *          `installation: null` heisst altes Muster
  */
@@ -115,7 +115,7 @@ export function parseOwnUid(uid) {
 }
 
 /**
- * Hat Yuvomi diese Zeile selbst hochgeladen? Erkennen, nicht Übernehmen: beide
+ * Hat Mochi diese Zeile selbst hochgeladen? Erkennen, nicht Übernehmen: beide
  * Muster gelten, jede Installationskennung.
  */
 export function isOwnUidOfRow(uid, kind, id) {
@@ -138,7 +138,7 @@ export function ownUploadRowId(uid, kind, database) {
 }
 
 /**
- * SQL: trägt `column` eine UID, unter der Yuvomi die Zeile `idColumn` selbst
+ * SQL: trägt `column` eine UID, unter der Mochi die Zeile `idColumn` selbst
  * als Termin hochgeladen hat? Beide Muster.
  */
 export function sqlIsOwnEventUidOfRow(column, idColumn) {
@@ -148,7 +148,7 @@ export function sqlIsOwnEventUidOfRow(column, idColumn) {
 }
 
 /**
- * SQL: sieht `column` nach einem von Yuvomi hochgeladenen Termin aus, gleich
+ * SQL: sieht `column` nach einem von Mochi hochgeladenen Termin aus, gleich
  * welcher Zeile? Ein `::`-Suffix für Einzelvorkommen darf folgen. `_` ist in
  * LIKE ein Platzhalter; in den Mustern steht keiner.
  */

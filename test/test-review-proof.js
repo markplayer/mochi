@@ -393,7 +393,7 @@ const stromMit = (befehl, inhalt, { fehler = false } = {}) => [
 test('ein Postbefehl OHNE Adresse im Ergebnis ist kein Beleg (#1085)', () => {
   for (const [befehl, inhalt] of [
     ['gh pr comment --help', 'Add a comment to a pull request\n\nUSAGE\n  gh pr comment ...'],
-    ['gh pr comment 1085 --repo ulsklyc/yuvomi --delete-last --yes', 'Deleted comment.']
+    ['gh pr comment 1085 --repo markplayer/mochi --delete-last --yes', 'Deleted comment.']
   ]) {
     const gepostet = zaehleBelege(stromMit(befehl, inhalt), wieGesehen(ABBRUCH_LAUF), seit(ABBRUCH_LAUF));
     assert.deepEqual(gepostet, NICHTS, `${befehl}: endet mit 0, legt aber nichts an`);
@@ -425,7 +425,7 @@ test('eine FREMDE, ALTE Adresse im Ergebnis ist kein Beleg (#1085, zweite Runde)
     "gh pr comment 1085 --body x --help && gh pr view 1085 --jq '.comments[-1].url'",
     "gh pr comment 1085 --body x --help || gh pr view 1085 --jq '.comments[-1].url'"
   ];
-  const alt = 'https://github.com/ulsklyc/yuvomi/pull/1066#issuecomment-5596556584';
+  const alt = 'https://github.com/markplayer/mochi/pull/1066#issuecomment-5596556584';
   assert.ok(wieGesehen(ABBRUCH_LAUF).some((a) => a.anker === 'issuecomment-5596556584' && a.zeit < seit(ABBRUCH_LAUF)),
     'die Adresse gehoert zu einer Aeusserung, die VOR diesem Lauf entstand');
   for (const befehl of ketten) {
@@ -470,8 +470,8 @@ test('die Adresse zaehlt auch aus einer JSON-Antwort', () => {
   // `gh api .../comments` gibt ein Objekt zurueck, keine nackte Adresse. Die
   // Adresse ist die echte Inline-Anmerkung aus Lauf 34315259346 (05:41:30Z).
   const strom = stromMit(
-    'gh api repos/ulsklyc/yuvomi/pulls/1066/comments -f body=x',
-    { html_url: 'https://github.com/ulsklyc/yuvomi/pull/1066#discussion_r3965014733' }
+    'gh api repos/markplayer/mochi/pulls/1066/comments -f body=x',
+    { html_url: 'https://github.com/markplayer/mochi/pull/1066#discussion_r3965014733' }
   );
   assert.deepEqual(
     zaehleBelege(strom, wieGesehen(ECHTE_REVIEW), seit(ECHTE_REVIEW)),
@@ -543,7 +543,7 @@ test('ein GESCHEITERTER Postbefehl rettet die Abbruchbehauptung nicht', () => {
   const fehlschlaege = [
     fixture.strom.post_gescheitert,
     stromMit('gh pr comment 1066 --body x',
-      'https://github.com/ulsklyc/yuvomi/pull/1066#issuecomment-5596556584', { fehler: true })
+      'https://github.com/markplayer/mochi/pull/1066#issuecomment-5596556584', { fehler: true })
   ];
   for (const strom of fehlschlaege) {
     const gepostet = zaehleBelege(strom, wieGesehen(SAUBER), seit(SAUBER));
@@ -930,9 +930,9 @@ test('ein Lauf, der nur liest, bekommt nur Adressen zurueck, die es schon gab (#
 
   const alt = GESEHEN_1094
     .filter((a) => a.login.includes('claude') && a.zeit < SEIT_1094)
-    .map((a) => ({ html_url: `https://github.com/ulsklyc/yuvomi/pull/1094#${a.anker}` }));
+    .map((a) => ({ html_url: `https://github.com/markplayer/mochi/pull/1094#${a.anker}` }));
   assert.equal(alt.length, 4, 'zwei Reviews und zwei Inline-Anmerkungen von claude lagen vor dem Lauf');
-  const lesen = stromMit('gh api repos/ulsklyc/yuvomi/pulls/1094/reviews -XGET -f per_page=100', JSON.stringify(alt));
+  const lesen = stromMit('gh api repos/markplayer/mochi/pulls/1094/reviews -XGET -f per_page=100', JSON.stringify(alt));
   assert.deepEqual(zaehleBelege(lesen, GESEHEN_1094, SEIT_1094), { adressen: 4, erfolge: 0 });
 });
 
@@ -1060,16 +1060,16 @@ const PROBE_LISTE = [
   // waehrend des Laufs von einer fremden Stimme angelegt
   { login: 'chatgpt-codex-connector[bot]', zeit: '2026-09-10T08:05:00Z', commit: null, anker: 'issuecomment-300' }
 ];
-const url = (n) => `https://github.com/ulsklyc/yuvomi/pull/1096#issuecomment-${n}`;
+const url = (n) => `https://github.com/markplayer/mochi/pull/1096#issuecomment-${n}`;
 
 /** Jede Befehlsform, an der die Pruefung auf dem Befehlstext gescheitert ist. */
 const BEFEHLSFORMEN = [
   ['einfach quotierter Body mit Backticks (Codex P2, claude[bot])',
     "gh pr comment 1096 --body 'Please preserve `foo`.'"],
   ['quotierter Endpunkt mit Feld (Codex P2)',
-    'gh api "repos/ulsklyc/yuvomi/issues/1096/comments" -f body=hello'],
+    'gh api "repos/markplayer/mochi/issues/1096/comments" -f body=hello'],
   ['angeklebtes -XGET mit Feld (Codex P1, claude[bot])',
-    'gh api repos/ulsklyc/yuvomi/issues/1096/comments -XGET -f per_page=5'],
+    'gh api repos/markplayer/mochi/issues/1096/comments -XGET -f per_page=5'],
   ['unquotiertes Heredoc mit Substitution (claude[bot])',
     'gh pr comment 1096 --body "$(cat <<EOF\n$(echo ADRESSE >&2; true)\nEOF\n)" --help'],
   ['Kette mit --help (#1085)',

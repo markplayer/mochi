@@ -672,7 +672,7 @@ export const schemas = {
             {
               type: 'string',
               pattern: '^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(?::\\d{2}(?:\\.\\d+)?)?$',
-              description: 'Yuvomi local wall-clock value in the household time zone, without offset.',
+              description: 'Mochi local wall-clock value in the household time zone, without offset.',
             },
             {
               type: 'string',
@@ -693,7 +693,7 @@ export const schemas = {
             {
               type: 'string',
               pattern: '^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(?::\\d{2}(?:\\.\\d+)?)?$',
-              description: 'Yuvomi local wall-clock value in the household time zone. Seconds and fractional seconds are optional and are dropped; stored as YYYY-MM-DDTHH:MM.',
+              description: 'Mochi local wall-clock value in the household time zone. Seconds and fractional seconds are optional and are dropped; stored as YYYY-MM-DDTHH:MM.',
             },
             {
               type: 'string',
@@ -722,11 +722,11 @@ export const schemas = {
             },
             local_calendar_name: {
               type: ['string', 'null'],
-              description: 'Display name of the local Yuvomi calendar, read-only.',
+              description: 'Display name of the local Mochi calendar, read-only.',
             },
             local_calendar_color: {
               type: ['string', 'null'],
-              description: 'Colour of the local Yuvomi calendar, read-only. Used after event, assignee, and external source colours.',
+              description: 'Colour of the local Mochi calendar, read-only. Used after event, assignee, and external source colours.',
             },
             attachment_name: { type: ['string', 'null'], description: 'Null when the event has no attachment or the caller may not read its document (see attachment_document_id).' },
             attachment_mime: { type: ['string', 'null'], description: 'Null when the event has no attachment or the caller may not read its document (see attachment_document_id).' },
@@ -1407,7 +1407,7 @@ export const schemas = {
               properties: {
                 defaultLocale: { type: 'string', description: 'Fallback locale when the UI language is not shipped (default en).' },
                 availableLocales: { type: 'array', items: { type: 'string' }, description: 'Locale files present in the module.' },
-                coreLocales: { type: 'array', items: { type: 'string' }, description: 'All locales supported by Yuvomi core.' },
+                coreLocales: { type: 'array', items: { type: 'string' }, description: 'All locales supported by Mochi core.' },
               },
             },
             capabilities: { $ref: '#/components/schemas/ExtensionModuleCapabilities' },
@@ -1450,7 +1450,7 @@ export const schemas = {
               type: 'object',
               properties: {
                 writable: { type: 'boolean', description: 'False when the modules folder is read-only; installs then answer 503.' },
-                persistent: { type: ['boolean', 'null'], description: 'Best-effort guess whether the modules folder survives an update of the server. False when Yuvomi runs in a container and the folder is not on a volume or bind mount (installed modules would be lost with the next image update); null when it cannot be determined. The routes still answer when false; the Settings page then shows the manual way, like for a read-only folder.' },
+                persistent: { type: ['boolean', 'null'], description: 'Best-effort guess whether the modules folder survives an update of the server. False when Mochi runs in a container and the folder is not on a volume or bind mount (installed modules would be lost with the next image update); null when it cannot be determined. The routes still answer when false; the Settings page then shows the manual way, like for a read-only folder.' },
                 webInstall: { type: 'boolean', description: 'Whether the operator switched installing from Settings on (`MODULES_ALLOW_WEB_INSTALL=true`). False by default; the install and delete routes then answer 403 `module_web_install_disabled`.' },
                 maxZipMb: { type: 'integer', description: 'Archive size limit in MB.' },
               },

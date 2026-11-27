@@ -1471,7 +1471,7 @@ test('Wartendes Löschen, die Quelle ist unverändert: der Auftrag trägt ihren 
   assert.equal(eventTombstones().length, 0);
 });
 
-test('Wartendes Löschen ohne bekannten Stand (Löschen in Yuvomi): gilt weiter dem Termin, wie er dann ist', async () => {
+test('Wartendes Löschen ohne bekannten Stand (Löschen in Mochi): gilt weiter dem Termin, wie er dann ist', async () => {
   reset();
   const uid = 'back-6@test';
   const cal = calendar('family', 'Familie');
@@ -1498,7 +1498,7 @@ test('Wartendes Löschen, dann löscht der Nutzer den Termin: auch der inzwische
   assert.ok(eventTombstones()[0].etag, 'der Auftrag für die Quelle ist nicht bedingt - der Fall misst nichts');
 
   // Der Rest im alten Kalender wird woanders bearbeitet; danach löscht der
-  // Nutzer den Termin in Yuvomi. Die Löschroute merkt für den Kalender der
+  // Nutzer den Termin in Mochi. Die Löschroute merkt für den Kalender der
   // Zeile vor (das Ziel) - wie sie es tut: vormerken, dann die Zeile löschen.
   dav.putObject(source.url, `${uid}.ics`, vevent(uid, 'Woanders bearbeitet'));
   assert.equal(queueEventDeletion(event(id)), true);

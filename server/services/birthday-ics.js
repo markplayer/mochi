@@ -7,7 +7,7 @@ import { resolveHouseholdFormats, translate } from '../utils/i18n.js';
 export function buildBirthdayFeed(database, now = new Date()) {
   const { locale } = resolveHouseholdFormats(database);
   const stamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Yuvomi//Birthdays//EN',
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mochi//Birthdays//EN',
     'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     `X-WR-CALNAME:${escapeICSText(translate(locale, 'nav.birthdays'))}`];
   for (const birthday of database.prepare('SELECT id, name, birth_date, name_day FROM birthdays ORDER BY id').all()) {

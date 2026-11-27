@@ -1,17 +1,17 @@
 /**
  * Test: das Serienende aus dem Formular endet bei jedem Anbieter an demselben
- * Vorkommen wie in Yuvomi (#1974, Rest nach #1975).
+ * Vorkommen wie in Mochi (#1974, Rest nach #1975).
  *
  * DER WEG, DER GEMESSEN WIRD. Das Formular (`public/rrule-ui.js`) baut die
- * Regel, die Zeile wird so expandiert, wie Yuvomi sie zeigt, und dieselbe Zeile
+ * Regel, die Zeile wird so expandiert, wie Mochi sie zeigt, und dieselbe Zeile
  * geht ueber jeden ausgehenden Weg hinaus: Google, CalDAV-Neuanlage,
  * CalDAV-Aenderung, iCloud-Neuanlage und der ICS-Feed. Aus jedem gebauten
  * Objekt wird die Vorkommensmenge des Empfaengers nachgerechnet - Wanduhrzeit in
  * der gesendeten Zone, jedes Vorkommen bis einschliesslich UNTIL (RFC 5545) -
- * und mit Yuvomis Expansion verglichen.
+ * und mit Mochis Expansion verglichen.
  *
  * Bis hierher schrieb das Formular `UNTIL=<datum>T235959Z`, das Ende des
- * UTC-Tags. Yuvomi liest an einer zonenlosen Serie nur den Tag; die Empfaenger
+ * UTC-Tags. Mochi liest an einer zonenlosen Serie nur den Tag; die Empfaenger
  * lesen den Zeitpunkt. Oestlich von UTC (Berlin, 00:30) zeigten sie damit ein
  * Vorkommen mehr, westlich (Los Angeles, 23:30) eines weniger.
  *
@@ -142,7 +142,7 @@ function lineOf(ics, name) {
   return vevent.split(/\r?\n/).find((l) => l.startsWith(`${name}:`) || l.startsWith(`${name};`));
 }
 
-/** Yuvomis Vorkommen derselben Zeile, als Tage. */
+/** Mochis Vorkommen derselben Zeile, als Tage. */
 function yuvomiDays(event) {
   return expandRecurringEvents([{ id: 1, ...event }], '2020-01-01', '2036-12-31')
     .map((occ) => String(occ.start_datetime).slice(0, 10));
@@ -175,7 +175,7 @@ const TIMES = ['00:30', '12:00', '23:30'];
 
 for (const zone of ZONES) {
   for (const time of TIMES) {
-    test(`${zone}, taeglich ${time}, Ende am 10.10. im Formular: jeder Anbieter endet am selben Vorkommen wie Yuvomi`, () => {
+    test(`${zone}, taeglich ${time}, Ende am 10.10. im Formular: jeder Anbieter endet am selben Vorkommen wie Mochi`, () => {
       setHousehold(zone);
       const rule = buildRRule({ freq: 'DAILY', interval: 1, byday: [], until: '2035-10-10' });
       const event = {
@@ -184,7 +184,7 @@ for (const zone of ZONES) {
         recurrence_rule: rule,
       };
       const yuvomi = yuvomiDays(event);
-      assert.equal(yuvomi.at(-1), '2035-10-10', 'Vorbedingung: Yuvomi endet am eingegebenen Tag');
+      assert.equal(yuvomi.at(-1), '2035-10-10', 'Vorbedingung: Mochi endet am eingegebenen Tag');
       for (const [weg, days] of Object.entries(providerDays(event, zone))) {
         assert.deepEqual(days, yuvomi, `${weg}: ${rule}`);
       }
@@ -210,7 +210,7 @@ test('ganztaegig, Ende am 10.10. im Formular: jeder Anbieter endet am 10.10., UN
 
 test('eine Serie mit eigener Zone und Zeitpunkt-Start: das Formularende ist der Ortstag dieser Zone', () => {
   // Eingelesene Serie aus Los Angeles (23:30 Ortszeit = 06:30Z am Folgetag),
-  // im Formular mit neuem Ende versehen. Yuvomi expandiert sie in ihrer Zone.
+  // im Formular mit neuem Ende versehen. Mochi expandiert sie in ihrer Zone.
   setHousehold('Europe/Berlin');
   const rule = buildRRule({ freq: 'DAILY', interval: 1, byday: [], until: '2035-10-10' });
   const event = {
@@ -219,7 +219,7 @@ test('eine Serie mit eigener Zone und Zeitpunkt-Start: das Formularende ist der 
   };
   const occ = expandRecurringEvents([{ id: 1, ...event }], '2020-01-01', '2036-12-31');
   const lastLocal = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date(occ.at(-1).start_datetime));
-  assert.equal(lastLocal, '2035-10-10', 'Yuvomi endet am 10.10. Ortszeit');
+  assert.equal(lastLocal, '2035-10-10', 'Mochi endet am 10.10. Ortszeit');
   const fields = icsFieldsForEvent(event, 'Europe/Berlin').fields;
   const days = icsDays(`DTSTART${fields.DTSTART.params}:${fields.DTSTART.value}`, fields.RRULE);
   assert.equal(days.at(-1), '2035-10-10', `CalDAV: ${fields.RRULE}`);
@@ -299,7 +299,7 @@ test('Rueckweg: ein Ende vor der Startzeit am Endtag zeigt den Vortag (Schnitt "
 
 test('Rueckweg: eine zonenlose Serie liest wie der Server nur den Tag', () => {
   // Bestandsregeln aus dem Formular (`T235959Z`) an einer Serie ohne Zone:
-  // Yuvomi expandiert sie am Tag, also zeigt das Formular den Tag.
+  // Mochi expandiert sie am Tag, also zeigt das Formular den Tag.
   for (const opts of [{}, { seriesZone: null, seriesStart: '2035-10-01T00:30' }]) {
     assert.equal(parseRRule('FREQ=DAILY;UNTIL=20351010T235959Z', opts).until, '2035-10-10');
     assert.equal(parseRRule('FREQ=DAILY;UNTIL=20351010', opts).until, '2035-10-10');
@@ -318,7 +318,7 @@ test('(b) ein UNTIL mit Uhrzeit ohne Zone geht als Ortszeit der Serie zu Google,
   const body = google.localEventToGoogle(event, {}, 'America/Los_Angeles');
   assert.equal(body.recurrence[0], 'RRULE:FREQ=DAILY;UNTIL=20351010T213000Z');
   const yuvomi = expandRecurringEvents([{ id: 1, ...event }], '2020-01-01', '2036-12-31');
-  assert.equal(yuvomi.length, 10, 'Vorbedingung: Yuvomi zaehlt den 10.10. mit');
+  assert.equal(yuvomi.length, 10, 'Vorbedingung: Mochi zaehlt den 10.10. mit');
   assert.equal(googleDays({ ...body, start: { dateTime: '2035-10-01T14:30:00', timeZone: 'America/Los_Angeles' } }).length, 10);
 });
 
@@ -352,7 +352,7 @@ function googleCount(body) {
 
 test('Review 1: ein Datums-UNTIL einer Serie mit eigener Zone endet bei Google am Ortstag DIESER Zone', () => {
   // Haushalt Berlin, Serie aus Los Angeles: Google bekommt timeZone Berlin,
-  // Yuvomi expandiert in Los Angeles.
+  // Mochi expandiert in Los Angeles.
   setHousehold('Europe/Berlin');
   const event = {
     title: 'LA', all_day: 0, tzid: 'America/Los_Angeles',
@@ -360,7 +360,7 @@ test('Review 1: ein Datums-UNTIL einer Serie mit eigener Zone endet bei Google a
     recurrence_rule: 'FREQ=DAILY;UNTIL=20351010',
   };
   const yuvomi = expandRecurringEvents([{ id: 1, ...event }], '2020-01-01', '2036-12-31');
-  assert.equal(yuvomi.length, 10, 'Vorbedingung: Yuvomi zeigt 1. bis 10.10. Ortszeit');
+  assert.equal(yuvomi.length, 10, 'Vorbedingung: Mochi zeigt 1. bis 10.10. Ortszeit');
   const body = google.localEventToGoogle(event, {}, google.outboundTimeZone(null));
   assert.equal(body.start.timeZone, 'Europe/Berlin');
   assert.equal(googleCount(body), 10, body.recurrence[0]);
@@ -403,7 +403,7 @@ test('Review 3: der Kalender reicht Zone und Start der Serie an Formular und Det
   }
 });
 
-test('Review 4: eine Ortszeit ohne Zone an einer Serie ohne Zone endet bei Google wie in Yuvomi am Tag', () => {
+test('Review 4: eine Ortszeit ohne Zone an einer Serie ohne Zone endet bei Google wie in Mochi am Tag', () => {
   setHousehold('Europe/Berlin');
   const event = {
     title: 'Floating', all_day: 0, tzid: null,
@@ -411,7 +411,7 @@ test('Review 4: eine Ortszeit ohne Zone an einer Serie ohne Zone endet bei Googl
     recurrence_rule: 'FREQ=DAILY;UNTIL=20351010T120000',
   };
   const yuvomi = yuvomiDays(event);
-  assert.equal(yuvomi.length, 10, 'Vorbedingung: Yuvomi liest das Ende als Tag');
+  assert.equal(yuvomi.length, 10, 'Vorbedingung: Mochi liest das Ende als Tag');
   const body = google.localEventToGoogle(event, {}, 'Europe/Berlin');
   assert.deepEqual(googleDays(body), yuvomi, body.recurrence[0]);
 });

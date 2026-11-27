@@ -141,7 +141,7 @@ try {
     const pastRow = past.plans.find((p) => p.category === catB);
     assert.ok(pastRow, 'der Plan wird weiter ausgewiesen');
     assert.equal(pastRow.planned, 400, 'geplant ist eine Tatsache und bleibt');
-    assert.equal(pastRow.over, null, 'ueber das Damals urteilt Yuvomi nicht');
+    assert.equal(pastRow.over, null, 'ueber das Damals urteilt Mochi nicht');
   });
 
   await test('vergangener Monat: Planaenderung dreht kein altes Urteil mehr um', () => {

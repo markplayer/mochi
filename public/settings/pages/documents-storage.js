@@ -423,7 +423,7 @@ function buildDriveSetupHint() {
   });
   const link = document.createElement("a");
   link.href =
-    "https://github.com/ulsklyc/yuvomi/blob/main/docs/installation.md#google-drive-document-storage-optional";
+    "https://github.com/markplayer/mochi/blob/main/docs/installation.md#google-drive-document-storage-optional";
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   link.textContent = t("settings.documentStorageGoogleDriveSetupLink");

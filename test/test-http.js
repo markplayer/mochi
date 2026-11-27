@@ -298,7 +298,7 @@ test('resolveRedirect: fremde Protokolle und unlesbare Ziele werfen', () => {
 });
 
 test('headersForRedirect: Origin entscheidet ueber die Zugangsdaten', () => {
-  const headers = { Authorization: 'Basic x', Cookie: 'sid=1', 'User-Agent': 'Yuvomi' };
+  const headers = { Authorization: 'Basic x', Cookie: 'sid=1', 'User-Agent': 'Mochi' };
   const from = new URL('https://cal.example/a');
 
   // Gleicher Origin: unveraendert (dieselbe Referenz, kein Kopieraufwand).
@@ -307,7 +307,7 @@ test('headersForRedirect: Origin entscheidet ueber die Zugangsdaten', () => {
   // Anderer Port und anderes Schema sind eigene Origins, nicht nur ein anderer Host.
   for (const target of ['https://boese.example/', 'https://cal.example:8443/', 'http://cal.example/']) {
     const out = headersForRedirect(headers, from, new URL(target));
-    assert.deepEqual(out, { 'User-Agent': 'Yuvomi' }, `Zugangsdaten an ${target} durchgereicht`);
+    assert.deepEqual(out, { 'User-Agent': 'Mochi' }, `Zugangsdaten an ${target} durchgereicht`);
   }
 });
 

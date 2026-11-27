@@ -30,7 +30,7 @@ import { createDisclosure, createRetryState, createStatusSummary, settingRowHtml
 import { installErrorText } from '/settings/module-install-errors.js';
 
 const ACTIVE_MODULES_PATH = '/settings/modules/active';
-const MODULES_GUIDE_URL = 'https://github.com/ulsklyc/yuvomi/blob/main/MODULES.md';
+const MODULES_GUIDE_URL = 'https://github.com/markplayer/mochi/blob/main/MODULES.md';
 const DEFAULT_MAX_ZIP_MB = 20;
 
 // Die Abbildung reason -> Meldung liegt in /settings/module-install-errors.js,

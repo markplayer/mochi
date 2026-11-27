@@ -1,5 +1,5 @@
 {
-  "title": "Yuvomi Kurulumu",
+  "title": "Mochi Kurulumu",
   "common": {
     "continue": "Devam",
     "setUp": "Kuruldu",
@@ -21,10 +21,10 @@
   },
   "config": {
     "title": "Temel Yapılandırma",
-    "subtitle": "Yuvomi'a nasıl erişeceksiniz?",
+    "subtitle": "Mochi'a nasıl erişeceksiniz?",
     "existing": "Mevcut yapılandırma algılandı — kaydetmeden önce geçerli .env dosyanızın yedeği alınacak.",
     "hostLabel": "Alan adı veya IP adresi",
-    "hostHint": "Yuvomi'u tarayıcınızda açmak için kullanacağınız adres.",
+    "hostHint": "Mochi'u tarayıcınızda açmak için kullanacağınız adres.",
     "portLabel": "Bağlantı noktası",
     "tzLabel": "Saat dilimi",
     "tzHint": "Ev için varsayılan olarak kullanılır. Daha sonra uygulamada Ayarlar → Hesap → Görünüm altından değiştirebilirsiniz.",
@@ -67,7 +67,7 @@
   },
   "calendar": {
     "title": "Takvim Senkronizasyonu",
-    "subtitle": "Yuvomi’u Google Takvim, Outlook veya Apple iCloud’a bağlayın. Hepsi isteğe bağlı - yapılandırmak için genişletin.",
+    "subtitle": "Mochi’u Google Takvim, Outlook veya Apple iCloud’a bağlayın. Hepsi isteğe bağlı - yapılandırmak için genişletin.",
     "google": "Google Takvim",
     "googleHint": "{{link}} adresinde OAuth kimlik bilgileri oluşturun. Yönlendirme URI'si: {{redirect}}",
     "googleLink": "console.cloud.google.com",
@@ -88,7 +88,7 @@
     "outlookLink": "entra.microsoft.com",
     "outlookIdLabel": "İstemci kimliği",
     "outlookSecretLabel": "İstemci gizli anahtarı",
-    "outlookNote": "Tek yönlü gönderim: Yuvomi kaynak olmaya devam eder - Outlook’ta yapılan değişikliklerin üzerine yazılır. Aile hesapları daha sonra uygulama ayarlarından bağlanır."
+    "outlookNote": "Tek yönlü gönderim: Mochi kaynak olmaya devam eder - Outlook’ta yapılan değişikliklerin üzerine yazılır. Aile hesapları daha sonra uygulama ayarlarından bağlanır."
   },
   "review": {
     "title": "İnceleme",
@@ -134,8 +134,8 @@
     "moduleWebInstall": "Ayarlar'dan modül kurulumu"
   },
   "docker": {
-    "title": "Yuvomi başlatılıyor",
-    "navLabel": "Yuvomi'yi başlat",
+    "title": "Mochi başlatılıyor",
+    "navLabel": "Mochi'yi başlat",
     "subtitle": "İmaj indiriliyor ve Docker kapsayıcısı başlatılıyor.",
     "elapsed": "{{n}} sn geçti",
     "running": "Kapsayıcı sağlıklı ve çalışıyor",
@@ -156,14 +156,14 @@
     "stepBoot": "Kapsayıcıyı başlat",
     "stepHealth": "Sağlık denetimi",
     "stepFailed": "(başarısız)",
-    "doneTitle": "Yuvomi çalışıyor",
+    "doneTitle": "Mochi çalışıyor",
     "doneSubtitle": "Kapsayıcı sağlık denetimini geçti.",
     "doneIn": "{{n}} sn'de tamamlandı",
     "failedSubtitle": "Aşağıdaki günlük neyin ters gittiğini gösteriyor."
   },
   "admin": {
     "title": "Yönetici Hesabı Oluştur",
-    "subtitle": "İlk girişinizi ayarlayın. Bu hesap Yuvomi'a tam erişime sahiptir.",
+    "subtitle": "İlk girişinizi ayarlayın. Bu hesap Mochi'a tam erişime sahiptir.",
     "userLabel": "Kullanıcı adı",
     "userHint": "3-64 karakter: harfler, rakamlar, . - _",
     "nameLabel": "Görünen ad",
@@ -180,9 +180,9 @@
     "errCreate": "Yönetici hesabı oluşturulamadı."
   },
   "done": {
-    "title": "Yuvomi hazır!",
+    "title": "Mochi hazır!",
     "subtitle": "Aile planlayıcınız çalışıyor ve yönetici hesabınız ayarlandı.",
-    "open": "Yuvomi'u aç →",
+    "open": "Mochi'u aç →",
     "backupReminder": "Şimdi .env dosyanızı yedeklemeyi unutmayın — anahtarlarınızı içerir.",
     "download": ".env dosyasını indir",
     "savedTo": "Şuraya kaydedildi: {{path}}",
@@ -196,16 +196,16 @@
     "nextRegion": "Bölge ve dil",
     "nextRegionDesc": "Para birimini, tarih biçimini ve tatilleri yaşadığın yere göre ayarla.",
     "nextInstall": "Telefonlara kur",
-    "nextInstallDesc": "Yuvomi'yi telefonda aç ve ana ekrana ekle - çevrimdışı da çalışır.",
-    "subtitleExisting": "Yuvomi çalışıyor. Bu kurulumda zaten bir yönetici hesabı var - mevcut bilgilerinle oturum aç."
+    "nextInstallDesc": "Mochi'yi telefonda aç ve ana ekrana ekle - çevrimdışı da çalışır.",
+    "subtitleExisting": "Mochi çalışıyor. Bu kurulumda zaten bir yönetici hesabı var - mevcut bilgilerinle oturum aç."
   },
   "advanced": {
     "title": "Gelişmiş Ayarlar",
     "subtitle": "Çoklu oturum açma, ev ağına erişim ve birkaç ince ayar. Hepsi isteğe bağlı.",
-    "proxyLabel": "Yuvomi nasıl yayınlanıyor?",
+    "proxyLabel": "Mochi nasıl yayınlanıyor?",
     "proxyBehindHttps": "HTTPS'li bir ters proxy arkasında (Caddy, nginx, Traefik)",
     "proxyDirect": "localhost / HTTP üzerinden doğrudan erişim",
-    "proxyHint": "Yuvomi'yi http:// üzerinden açıyorsan \"Doğrudan erişim\" seç - aksi halde oturum açamazsın. HTTPS'li ters vekil sunucunun arkasındaysan ilk seçeneği seç.",
+    "proxyHint": "Mochi'yi http:// üzerinden açıyorsan \"Doğrudan erişim\" seç - aksi halde oturum açamazsın. HTTPS'li ters vekil sunucunun arkasındaysan ilk seçeneği seç.",
     "oidc": "Çoklu oturum açma (OIDC)",
     "oidcHint": "SSO'yu etkinleştirmek için dört alanı da doldurun ya da boş bırakın.",
     "oidcIssuerLabel": "Issuer URL'si",
@@ -270,29 +270,29 @@
     "oidcAllowSignup": "SSO girişlerinin yeni hesap oluşturmasına izin ver",
     "oidcAllowSignupHint": "Sağlayıcınız bu haneden daha fazla kişiye hizmet veriyorsa bunu kapatın. Mevcut hesaplar giriş yapmaya ve eşleşmeye devam eder.",
     "baseUrlLabel": "Herkese açık adres",
-    "baseUrlHint": "Ailenin Yuvomi'yi açtığı adres - kapsayıcının konağı ve bağlantı noktası değil. Parola sıfırlama ve davet bağlantıları için kullanılır.",
+    "baseUrlHint": "Ailenin Mochi'yi açtığı adres - kapsayıcının konağı ve bağlantı noktası değil. Parola sıfırlama ve davet bağlantıları için kullanılır.",
     "syncIntervalLabel": "Takvim eşitleme aralığı (dakika)",
-    "syncIntervalHint": "Yuvomi'nin takvimleri ve kişileri ne sıklıkla eşitleyeceği. Sağlayıcın hız sınırı uyguluyorsa artır.",
+    "syncIntervalHint": "Mochi'nin takvimleri ve kişileri ne sıklıkla eşitleyeceği. Sağlayıcın hız sınırı uyguluyorsa artır.",
     "errSyncInterval": "Dakika olarak pozitif bir tam sayı gir.",
     "sectionPrivateNetwork": "Ev ağına erişim",
-    "privateNetworkHint": "Yuvomi varsayılan olarak kendi ağındaki adreslere bağlantıları reddeder; bu, sunucunun iç servislere ulaşmaya kandırılmasına karşı korur. Evde gerçekten çalıştırdıklarını etkinleştir.",
+    "privateNetworkHint": "Mochi varsayılan olarak kendi ağındaki adreslere bağlantıları reddeder; bu, sunucunun iç servislere ulaşmaya kandırılmasına karşı korur. Evde gerçekten çalıştırdıklarını etkinleştir.",
     "authPasswordLogin": "Kullanıcı adı ve şifreyle girişi koru",
     "authPasswordLoginHint": "Kapatmak SSO'yu tek giriş yolu yapar: giriş formu ve şifre sıfırlama kaybolur. Sağlayıcıya erişilemez hale gelirse dönüş yolu .env dosyasını düzenlemek ve yeniden başlatmaktır.",
     "moduleWebInstall": "Modüllerin Ayarlar'dan kurulmasına izin ver",
     "moduleWebInstallHint": "Bir yöneticinin üçüncü taraf modülleri web arayüzünden (ZIP yükleme veya GitHub URL'si) dosya erişimi olmadan sunucuya koymasına izin verir. Kurulan modüller bir yönetici onaylayana kadar kapalı kalır. Kapalı: modüller modül klasörüne elle kopyalanır."
   },
   "welcome": {
-    "title": "Yuvomi'yi nasıl kurmak istersiniz?",
+    "title": "Mochi'yi nasıl kurmak istersiniz?",
     "subtitle": "Ardından özel aile planlayıcınız kendi sunucunuzda çalışır.",
     "simpleTitle": "Basit kurulum",
     "simpleBadge": "Önerilen",
-    "simpleDesc": "Teknik ayrıntıları sizin için biz hallederiz. Yuvomi’yi evde çalıştırmak için idealdir.",
+    "simpleDesc": "Teknik ayrıntıları sizin için biz hallederiz. Mochi’yi evde çalıştırmak için idealdir.",
     "simpleTime": "Yaklaşık 2 dakika",
     "advancedTitle": "Gelişmiş kurulum",
     "advancedDesc": "Tam kontrol: ters proxy, takvim senkronizasyonu, e-posta, tek oturum açma ve yedeklemeler.",
     "advancedTime": "Her seçenek, adım adım",
     "existingLocked": "Mevcut bir kurulum bulundu. Şu anki ayarlarının korunması için gelişmiş kurulumu kullan.",
-    "containerRunning": "Yuvomi şu anda çalışıyor. Kaydetmek kapsayıcıyı yeniden başlatır, bu yüzden kısa süre erişilemez olur."
+    "containerRunning": "Mochi şu anda çalışıyor. Kaydetmek kapsayıcıyı yeniden başlatır, bu yüzden kısa süre erişilemez olur."
   },
   "simple": {
     "title": "Hazır",
@@ -305,7 +305,7 @@
     "itemBackupsDesc": "Her gece yerel bir yedek saklanır.",
     "backupReminder": "Kurulumdan sonra oluşturulan .env dosyasını yedekleyin — tek şifreleme anahtarlarınızı içerir.",
     "switchAdvanced": "Daha fazla seçenek mi lazım? Gelişmiş kuruluma geçin",
-    "start": "Yuvomi’yi kur ve başlat"
+    "start": "Mochi’yi kur ve başlat"
   },
   "email": {
     "title": "E-posta ve parola sıfırlama",

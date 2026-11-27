@@ -1,5 +1,5 @@
 {
-  "title": "Yuvomi 設定",
+  "title": "Mochi 設定",
   "common": {
     "continue": "繼續",
     "setUp": "已設定",
@@ -21,10 +21,10 @@
   },
   "config": {
     "title": "基本設定",
-    "subtitle": "您會如何連線到 Yuvomi？",
+    "subtitle": "您會如何連線到 Mochi？",
     "existing": "偵測到現有設定 - 儲存前會備份您目前的 .env 檔案。",
     "hostLabel": "網域或 IP 位址",
-    "hostHint": "您在瀏覽器中開啟 Yuvomi 時使用的位址。",
+    "hostHint": "您在瀏覽器中開啟 Mochi 時使用的位址。",
     "portLabel": "連接埠",
     "tzLabel": "時區",
     "tzHint": "作為家庭的預設值。之後可在應用程式的 設定 → 帳戶 → 外觀 中變更。",
@@ -67,7 +67,7 @@
   },
   "calendar": {
     "title": "日曆同步",
-    "subtitle": "將 Yuvomi 連接到 Google 日曆、Outlook 或 Apple iCloud。皆為選填 - 展開即可設定。",
+    "subtitle": "將 Mochi 連接到 Google 日曆、Outlook 或 Apple iCloud。皆為選填 - 展開即可設定。",
     "google": "Google 日曆",
     "googleHint": "在 {{link}} 建立 OAuth 憑證。重新導向 URI：{{redirect}}",
     "googleLink": "console.cloud.google.com",
@@ -88,7 +88,7 @@
     "outlookLink": "entra.microsoft.com",
     "outlookIdLabel": "用戶端 ID",
     "outlookSecretLabel": "用戶端密鑰",
-    "outlookNote": "單向推送：Yuvomi 維持為資料來源，在 Outlook 中所做的變更會被覆寫。家庭帳戶稍後在應用程式設定中連接。"
+    "outlookNote": "單向推送：Mochi 維持為資料來源，在 Outlook 中所做的變更會被覆寫。家庭帳戶稍後在應用程式設定中連接。"
   },
   "review": {
     "title": "檢查",
@@ -134,8 +134,8 @@
     "moduleWebInstall": "從設定中安裝模組"
   },
   "docker": {
-    "title": "正在啟動 Yuvomi",
-    "navLabel": "啟動 Yuvomi",
+    "title": "正在啟動 Mochi",
+    "navLabel": "啟動 Mochi",
     "subtitle": "正在拉取映像檔並啟動 Docker 容器。",
     "elapsed": "已經過 {{n}} 秒",
     "running": "容器運作正常",
@@ -156,14 +156,14 @@
     "stepBoot": "啟動容器",
     "stepHealth": "健康檢查",
     "stepFailed": "（失敗）",
-    "doneTitle": "Yuvomi 正在運作",
+    "doneTitle": "Mochi 正在運作",
     "doneSubtitle": "容器已通過健康檢查。",
     "doneIn": "已完成，耗時 {{n}} 秒",
     "failedSubtitle": "下方日誌顯示了出錯原因。"
   },
   "admin": {
     "title": "建立管理員帳戶",
-    "subtitle": "設定您的第一次登入。此帳戶擁有 Yuvomi 的完整存取權限。",
+    "subtitle": "設定您的第一次登入。此帳戶擁有 Mochi 的完整存取權限。",
     "userLabel": "使用者名稱",
     "userHint": "3-64 個字元：字母、數字、. - _",
     "nameLabel": "顯示名稱",
@@ -180,9 +180,9 @@
     "errCreate": "無法建立管理員帳戶。"
   },
   "done": {
-    "title": "Yuvomi 已就緒！",
+    "title": "Mochi 已就緒！",
     "subtitle": "您的家庭計畫工具已經在運作，管理員帳戶也設定完成。",
-    "open": "開啟 Yuvomi →",
+    "open": "開啟 Mochi →",
     "backupReminder": "記得現在就備份您的 .env 檔案 - 裡面存著您的金鑰。",
     "download": "下載 .env 檔案",
     "savedTo": "已儲存到 {{path}}",
@@ -196,16 +196,16 @@
     "nextRegion": "地區與語言",
     "nextRegionDesc": "依所在地設定貨幣、日期格式和假日。",
     "nextInstall": "安裝到手機上",
-    "nextInstallDesc": "在手機上開啟 Yuvomi 並加入主畫面，離線也能使用。",
-    "subtitleExisting": "Yuvomi 正在運作。此安裝已有管理員帳戶，請使用您現有的登入資訊登入。"
+    "nextInstallDesc": "在手機上開啟 Mochi 並加入主畫面，離線也能使用。",
+    "subtitleExisting": "Mochi 正在運作。此安裝已有管理員帳戶，請使用您現有的登入資訊登入。"
   },
   "advanced": {
     "title": "進階設定",
     "subtitle": "單一登入、存取家庭網路，以及幾項細節設定。全部選填。",
-    "proxyLabel": "Yuvomi 如何對外提供服務？",
+    "proxyLabel": "Mochi 如何對外提供服務？",
     "proxyBehindHttps": "位於具有 HTTPS 的反向代理之後（Caddy、nginx、Traefik）",
     "proxyDirect": "透過 localhost / HTTP 直接連線",
-    "proxyHint": "如果您透過 http:// 開啟 Yuvomi，請選擇「直接連線」，否則將無法登入。若位於具有 HTTPS 的反向代理之後，請選擇第一項。",
+    "proxyHint": "如果您透過 http:// 開啟 Mochi，請選擇「直接連線」，否則將無法登入。若位於具有 HTTPS 的反向代理之後，請選擇第一項。",
     "oidc": "單一登入 (OIDC)",
     "oidcHint": "填寫全部四個欄位以啟用 SSO，或全部留空。",
     "oidcIssuerLabel": "Issuer 網址",
@@ -270,29 +270,29 @@
     "oidcAllowSignup": "允許 SSO 登入建立新帳戶",
     "oidcAllowSignupHint": "如果您的身分提供者服務的不只這個家庭，請關閉此項。已有的帳戶仍可登入，也仍會被關聯。",
     "baseUrlLabel": "公開位址",
-    "baseUrlHint": "家人開啟 Yuvomi 時使用的位址，而不是容器的主機和連接埠。用於密碼重設和邀請連結。",
+    "baseUrlHint": "家人開啟 Mochi 時使用的位址，而不是容器的主機和連接埠。用於密碼重設和邀請連結。",
     "syncIntervalLabel": "日曆同步間隔（分鐘）",
-    "syncIntervalHint": "Yuvomi 同步日曆和聯絡人的頻率。如果服務供應商限制請求頻率，請調高此值。",
+    "syncIntervalHint": "Mochi 同步日曆和聯絡人的頻率。如果服務供應商限制請求頻率，請調高此值。",
     "errSyncInterval": "請輸入以分鐘為單位的正整數。",
     "sectionPrivateNetwork": "存取您的家庭網路",
-    "privateNetworkHint": "Yuvomi 預設會拒絕連線到您自己網路上的位址，這可以防止伺服器被誘導存取內部服務。請只啟用您家中確實在執行的服務。",
+    "privateNetworkHint": "Mochi 預設會拒絕連線到您自己網路上的位址，這可以防止伺服器被誘導存取內部服務。請只啟用您家中確實在執行的服務。",
     "authPasswordLogin": "保留使用者名稱和密碼登入",
     "authPasswordLoginHint": "關閉後 SSO 將成為唯一的入口：登入表單和密碼重設都會消失。若身分提供者無法連線，恢復的方法是修改 .env 檔案並重新啟動。",
     "moduleWebInstall": "允許從設定中安裝模組",
     "moduleWebInstallHint": "允許管理員透過網頁介面（上傳 ZIP 或 GitHub 網址）將第三方模組放到伺服器上，無需存取檔案。已安裝的模組在管理員核准前保持關閉。關閉時：模組需手動複製到模組資料夾。"
   },
   "welcome": {
-    "title": "您想如何設定 Yuvomi？",
+    "title": "您想如何設定 Mochi？",
     "subtitle": "完成後，您的私人家庭計畫工具將在您自己的伺服器上運作。",
     "simpleTitle": "簡易設定",
     "simpleBadge": "推薦",
-    "simpleDesc": "技術細節由我們替您處理。非常適合在家中執行 Yuvomi。",
+    "simpleDesc": "技術細節由我們替您處理。非常適合在家中執行 Mochi。",
     "simpleTime": "約 2 分鐘",
     "advancedTitle": "進階設定",
     "advancedDesc": "完整掌控：反向代理、日曆同步、電子郵件、單一登入和備份。",
     "advancedTime": "每個選項，逐步進行",
     "existingLocked": "偵測到已有的安裝。請使用進階設定，以保留您目前的設定。",
-    "containerRunning": "Yuvomi 正在運作。儲存會重新啟動容器，因此它會短暫無法連線。"
+    "containerRunning": "Mochi 正在運作。儲存會重新啟動容器，因此它會短暫無法連線。"
   },
   "simple": {
     "title": "一切就緒",
@@ -305,7 +305,7 @@
     "itemBackupsDesc": "每晚都會保留一份本機備份。",
     "backupReminder": "設定完成後，請備份產生的 .env 檔案 - 裡面存著您唯一的加密金鑰。",
     "switchAdvanced": "需要更多選項？切換到進階設定",
-    "start": "設定並啟動 Yuvomi"
+    "start": "設定並啟動 Mochi"
   },
   "email": {
     "title": "電子郵件與密碼重設",

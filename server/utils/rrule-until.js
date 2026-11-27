@@ -5,7 +5,7 @@
  *        einen Zeitpunkt verlangt.
  * Abhaengigkeiten: server/utils/timezone.js
  *
- * EIN REINES DATUM IST DIE KANONISCHE FORM (#1974). Yuvomi liest
+ * EIN REINES DATUM IST DIE KANONISCHE FORM (#1974). Mochi liest
  * `UNTIL=20351010` als Tag: das letzte Vorkommen ist das am 10. Oktober, in der
  * Zone, in der die Serie expandiert wird. So schreibt es das Formular
  * (`public/rrule-ui.js`), so schreibt es der Serienschnitt

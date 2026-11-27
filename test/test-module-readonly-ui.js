@@ -2265,7 +2265,7 @@ test('Kontakt-Detailansicht mit `contacts: read`: kein Bearbeiten, kein Loeschen
 // -------------------------------------------------------------------------
 
 /** Setzt Stellen an `window.yuvomi` fuer die Dauer von `fn` und raeumt sie wieder ab. */
-function mitYuvomi(felder, fn) {
+function mitMochi(felder, fn) {
   const yuvomi = globalThis.window.yuvomi;
   const vorher = Object.fromEntries(Object.keys(felder).map((k) => [k, yuvomi[k]]));
   Object.assign(yuvomi, felder);
@@ -2280,7 +2280,7 @@ function mitYuvomi(felder, fn) {
 /** Die Argumente des EINEN Toasts, den `fn` zeigt. */
 function toastVon(fn) {
   const toasts = [];
-  mitYuvomi({
+  mitMochi({
     showToast: (message, type, duration, action) => toasts.push({ message, type, duration, action }),
   }, fn);
   assert.equal(toasts.length, 1, 'genau ein Toast - sonst misst der Test den falschen');
@@ -2322,7 +2322,7 @@ test('Import-Toast: ein abgeschaltetes Geburtstagsmodul ist dieselbe Sackgasse',
   // Der Router leitet ein haushaltweit abgeschaltetes Modul genauso auf `/`
   // um wie ein gesperrtes - das Flag bliebe liegen wie bei `calendar: none`.
   const toast = withAccess({ contacts: 'write', calendar: 'write' }, () => (
-    mitYuvomi({ isModuleDisabled: (modul) => modul === 'birthdays' }, () => (
+    mitMochi({ isModuleDisabled: (modul) => modul === 'birthdays' }, () => (
       toastVon(() => contacts.showImportResult(importErgebnis()))
     ))
   ));
@@ -2345,7 +2345,7 @@ test('Der Sprung selbst: ohne `calendar: write` kein Flag und keine Navigation',
   });
   const wege = [];
   try {
-    mitYuvomi({ navigate: (pfad) => wege.push(pfad) }, () => {
+    mitMochi({ navigate: (pfad) => wege.push(pfad) }, () => {
       for (const calendar of ['none', 'read']) {
         withAccess({ contacts: 'write', calendar }, () => contacts.openBirthdayImport());
         assert.equal(flags.size, 0,

@@ -1,4 +1,4 @@
-# Yuvomi CLI-Installer - Norsk bokmål (nb)
+# Mochi CLI-Installer - Norsk bokmål (nb)
 # Auto-generiert (Schlüssel identisch zu allen Locales). en = Fallback, de = Referenz.
 # Wird von install.sh gesourct; setzt die englische Basis pro Schlüssel außer Kraft.
 # Punkt-Schlüssel → Variablen mit Unterstrich (MSG_<bereich>_<name>).
@@ -84,7 +84,7 @@ MSG_admin_password="Passord (minst 8 tegn):"
 MSG_admin_confirm="Bekreft passord:"
 MSG_admin_mismatch="Passordene samsvarer ikke, prøv igjen."
 MSG_admin_created="Administratorkonto opprettet!"
-MSG_admin_ready="  Yuvomi er klar!"
+MSG_admin_ready="  Mochi er klar!"
 MSG_admin_open="  Åpne: %s"
 MSG_admin_exists="Det finnes allerede en administratorkonto."
 MSG_admin_failed="Kunne ikke opprette administrator (HTTP %s): %s"

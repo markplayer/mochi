@@ -1,12 +1,12 @@
 {
   "type": 3,
-  "title": "Yuvomi",
-  "description": "Self-hosted family planner: tasks, shared calendar with CalDAV/CardDAV, shopping, meals, budget, notes, contacts and health in one installable PWA on a single SQLite database. Source: https://github.com/ulsklyc/yuvomi",
+  "title": "Mochi",
+  "description": "Self-hosted family planner: tasks, shared calendar with CalDAV/CardDAV, shopping, meals, budget, notes, contacts and health in one installable PWA on a single SQLite database. Source: https://github.com/markplayer/mochi",
   "categories": ["Productivity"],
   "platform": "linux",
-  "logo": "https://raw.githubusercontent.com/ulsklyc/yuvomi/main/public/icons/icon-512.png",
+  "logo": "https://raw.githubusercontent.com/markplayer/mochi/main/public/icons/icon-512.png",
   "repository": {
-    "url": "https://github.com/ulsklyc/yuvomi",
+    "url": "https://github.com/markplayer/mochi",
     "stackfile": "docs/docker-compose.portainer.yml"
   },
   "env": [
@@ -31,5 +31,5 @@
       "description": "The address your household uses, e.g. https://yuvomi.example.com. Without it, password reset mails are never sent."
     }
   ],
-  "note": "Set the <b>session secret</b> and the <b>database encryption key</b> before you deploy, and keep a copy of the key. Then open port 3000 (or the one you chose) and create your admin account. Behind an HTTPS reverse proxy, also set SESSION_SECURE=true. All other settings are listed in <a href=\"https://github.com/ulsklyc/yuvomi/blob/main/.env.example\" target=\"_blank\">.env.example</a>."
+  "note": "Set the <b>session secret</b> and the <b>database encryption key</b> before you deploy, and keep a copy of the key. Then open port 3000 (or the one you chose) and create your admin account. Behind an HTTPS reverse proxy, also set SESSION_SECURE=true. All other settings are listed in <a href=\"https://github.com/markplayer/mochi/blob/main/.env.example\" target=\"_blank\">.env.example</a>."
 }

@@ -311,7 +311,7 @@ test('gotify provider maps reminder payload to Gotify request', async () => {
       config: { baseUrl: 'https://gotify.example.test', priority: 5 },
       secrets: { appToken: 'secret-token' },
     },
-    payload: { title: 'Yuvomi', body: 'Müll rausbringen', url: '/reminders' },
+    payload: { title: 'Mochi', body: 'Müll rausbringen', url: '/reminders' },
     fetchImpl: async (url, options) => {
       calls.push({ url, options });
       return { ok: true, status: 200, json: async () => ({ id: 7 }) };
@@ -320,7 +320,7 @@ test('gotify provider maps reminder payload to Gotify request', async () => {
   assert.equal(result.ok, true);
   assert.equal(calls[0].url, 'https://gotify.example.test/message?token=secret-token');
   assert.equal(calls[0].options.method, 'POST');
-  assert.equal(calls[0].options.body.get('title'), 'Yuvomi');
+  assert.equal(calls[0].options.body.get('title'), 'Mochi');
   assert.equal(calls[0].options.body.get('message'), 'Müll rausbringen');
   assert.equal(calls[0].options.body.get('priority'), '5');
   assert.match(calls[0].options.body.get('extras'), /client::notification/);
@@ -334,7 +334,7 @@ test('ntfy provider maps reminder payload with bearer auth', async () => {
       config: { baseUrl: 'https://ntfy.example.test', topic: 'family-reminders', priority: 'default', authType: 'token' },
       secrets: { token: 'token-value' },
     },
-    payload: { title: 'Yuvomi', body: 'Müll rausbringen', url: '/reminders' },
+    payload: { title: 'Mochi', body: 'Müll rausbringen', url: '/reminders' },
     fetchImpl: async (url, options) => {
       calls.push({ url, options });
       return { ok: true, status: 200, text: async () => 'ok' };
@@ -342,7 +342,7 @@ test('ntfy provider maps reminder payload with bearer auth', async () => {
   });
   assert.equal(calls[0].url, 'https://ntfy.example.test/family-reminders');
   assert.equal(calls[0].options.method, 'POST');
-  assert.equal(calls[0].options.headers.Title, 'Yuvomi');
+  assert.equal(calls[0].options.headers.Title, 'Mochi');
   assert.equal(calls[0].options.headers.Priority, 'default');
   assert.equal(calls[0].options.headers.Click, '/reminders');
   assert.equal(calls[0].options.headers.Authorization, 'Bearer token-value');
@@ -357,7 +357,7 @@ test('webhook provider posts a JSON notification with optional bearer auth', asy
       config: { baseUrl: 'https://hooks.example.test/yuvomi' },
       secrets: { token: 'hook-secret' },
     },
-    payload: { title: 'Yuvomi', body: 'Task', url: '/reminders', tag: 'reminder-1', priority: 'default' },
+    payload: { title: 'Mochi', body: 'Task', url: '/reminders', tag: 'reminder-1', priority: 'default' },
     fetchImpl: async (url, options) => {
       calls.push({ url, options });
       return { ok: true, status: 204 };
@@ -384,13 +384,13 @@ test('webhook payload template shapes the body for services with their own schem
       },
       secrets: {},
     },
-    payload: { title: 'Yuvomi', body: 'Müll rausbringen', url: '/tasks', tag: 'reminder-1' },
+    payload: { title: 'Mochi', body: 'Müll rausbringen', url: '/tasks', tag: 'reminder-1' },
     fetchImpl: async (url, options) => { calls.push({ url, options }); return { ok: true, status: 204 }; },
   });
 
   // Discord verlangt `content`; der Standardbody kaeme als 400 zurueck.
   assert.deepEqual(JSON.parse(calls[0].options.body), {
-    content: 'Yuvomi - Müll rausbringen',
+    content: 'Mochi - Müll rausbringen',
     url: '/tasks',
   });
 });
@@ -415,12 +415,12 @@ test('webhook template escapes values instead of breaking the JSON around them (
   });
 });
 
-test('webhook without a template keeps sending the Yuvomi-shaped body (#692)', async () => {
+test('webhook without a template keeps sending the Mochi-shaped body (#692)', async () => {
   const { webhookProvider } = await import('../server/services/notification-providers/webhook.js');
   const calls = [];
   await webhookProvider.send({
     channel: { config: { baseUrl: 'https://hooks.test/x', payloadTemplate: '' }, secrets: {} },
-    payload: { title: 'Yuvomi', body: 'Task' },
+    payload: { title: 'Mochi', body: 'Task' },
     fetchImpl: async (url, options) => { calls.push({ url, options }); return { ok: true, status: 204 }; },
   });
 
@@ -611,14 +611,14 @@ test('guardedFetch verbindet nur ueber den SSRF-Lookup - ein privates Ziel bleib
 
     await withPrivateNetworkAllowed(async () => {
       const params = new URLSearchParams();
-      params.set('title', 'Yuvomi');
+      params.set('title', 'Mochi');
       const res = await guardedFetch(`${base}/message`, { method: 'POST', body: params });
       assert.equal(res.ok, true);
       assert.equal(res.status, 200);
       assert.deepEqual(await res.json(), { id: 42 });
       assert.equal(hits.length, 1);
       assert.match(hits[0].type, /application\/x-www-form-urlencoded/);
-      assert.equal(hits[0].body, 'title=Yuvomi');
+      assert.equal(hits[0].body, 'title=Mochi');
     });
   } finally {
     await close();
@@ -636,7 +636,7 @@ test('ohne fetchImpl senden alle drei Provider ueber guardedFetch (die Voreinste
     res.writeHead(200, { 'content-type': 'application/json' });
     res.end('{"id":1}');
   });
-  const payload = { title: 'Yuvomi', body: 'Test', url: '/reminders', tag: 't', priority: 'default' };
+  const payload = { title: 'Mochi', body: 'Test', url: '/reminders', tag: 't', priority: 'default' };
   try {
     delete process.env.NOTIFICATION_ALLOW_PRIVATE_NETWORK;
     await assert.rejects(() => gotifyProvider.send({ channel: { config: { baseUrl: base }, secrets: { appToken: 'x' } }, payload }), /private IP/i);
@@ -670,7 +670,7 @@ test('providers throw sanitized HTTP errors', async () => {
       config: { baseUrl: 'https://gotify.example.test', priority: 5 },
       secrets: { appToken: 'secret-token' },
     },
-    payload: { title: 'Yuvomi', body: 'Body', url: '/reminders' },
+    payload: { title: 'Mochi', body: 'Body', url: '/reminders' },
     fetchImpl: async () => ({ ok: false, status: 403 }),
   }), (err) => {
     assert.match(err.message, /authentication/i);
@@ -1218,7 +1218,7 @@ test('admin notification routes manage channels and test sends', async () => {
   const testSend = await call(makeApp(), 'POST', `/notifications/channels/${created.json.data.id}/test`, {});
   assert.equal(testSend.status, 200);
   assert.equal(sent.length, 1);
-  assert.match(sent[0].body, /Yuvomi/);
+  assert.match(sent[0].body, /Mochi/);
 
   const deleted = await call(makeApp(), 'DELETE', `/notifications/channels/${created.json.data.id}`);
   assert.equal(deleted.status, 200);
@@ -1414,8 +1414,8 @@ test('der Betreff nennt Herkunft UND Sache - im Posteingang ist nur er sichtbar 
   await send({ title: 'Kalender', body: 'Zahnarzt' });
   assert.equal(mailer.sent.at(-1).subject, 'Kalender: Zahnarzt');
   // Gleicher Titel und Body: nicht doppeln.
-  await send({ title: 'Yuvomi', body: 'Yuvomi' });
-  assert.equal(mailer.sent.at(-1).subject, 'Yuvomi');
+  await send({ title: 'Mochi', body: 'Mochi' });
+  assert.equal(mailer.sent.at(-1).subject, 'Mochi');
   // Ein Zeilenumbruch im Titel darf keinen weiteren Header oeffnen.
   await send({ title: 'Aufgaben', body: 'Milch\nBcc: fremd@example.org' });
   assert.doesNotMatch(mailer.sent.at(-1).subject, /[\r\n]/, 'der Betreff bleibt einzeilig');

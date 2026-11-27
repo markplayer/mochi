@@ -1,5 +1,5 @@
 /**
- * Test: Wie sich Yuvomi am Token-Endpunkt ausweist (#2144)
+ * Test: Wie sich Mochi am Token-Endpunkt ausweist (#2144)
  * Zweck: Gitea lehnte den Code-Tausch mit `invalid_client` ab und nannte die
  *        Client-ID mit `%2D` statt `-`. `ClientSecretBasic` aus
  *        `openid-client`/`oauth4webapi` kodiert ID und Secret vor dem Base64
