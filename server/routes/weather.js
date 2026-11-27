@@ -304,7 +304,7 @@ export function buildRouter({ cfgGet: cfgGetFn = cfgGet, fetchFn = null, logger 
         data = {
           provider: 'open-meteo',
           // Ohne Ortsnamen kein Ersatz aus den Koordinaten: das waere die
-          // Wohnposition auf jeder Kachel (markplayer/mochi-home-assistant#4).
+          // Wohnposition auf jeder Kachel (ulsklyc/yuvomi-home-assistant#4).
           city: city || null,
           units,
           current: {

@@ -172,15 +172,15 @@ unter *Voraussetzungen, Netzwerk und eure Daten*.
 diese bestehenden Einträge liefern das ursprüngliche Yuvomi. Mochi aus diesem Fork lokal bauen.
 
 **In Home Assistant** auf Home Assistant OS: das Repository
-[markplayer/mochi-home-assistant](https://github.com/markplayer/mochi-home-assistant) unter Einstellungen → Apps
-hinzufügen und Mochi als App installieren ([Schritte](https://yuvomi.cloud/install.html#homeassistant)).
+[ulsklyc/yuvomi-home-assistant](https://github.com/ulsklyc/yuvomi-home-assistant) unter Einstellungen → Apps
+hinzufügen und das ursprüngliche Yuvomi als App installieren ([Schritte](https://yuvomi.cloud/install.html#homeassistant)).
 
-**Auf YunoHost** ab 12.1.17: `sudo yunohost app install https://github.com/markplayer/mochi_ynh`
-installiert das [YunoHost-Paket](https://github.com/markplayer/mochi_ynh), das noch nicht im Katalog
+**Auf YunoHost** ab 12.1.17: `sudo yunohost app install https://github.com/ulsklyc/yuvomi_ynh`
+installiert das [YunoHost-Paket](https://github.com/ulsklyc/yuvomi_ynh), das noch nicht im Katalog
 steht ([Schritte](https://yuvomi.cloud/install.html#yunohost)).
 
 **Auf Proxmox** richtet ein [Community-Helferskript](https://community-scripts.org/scripts/yuvomi)
-mit einem Befehl einen Debian-LXC mit Mochi ein ([Schritte](https://yuvomi.cloud/install.html#proxmox)).
+mit einem Befehl einen Debian-LXC mit das ursprüngliche Yuvomi ein ([Schritte](https://yuvomi.cloud/install.html#proxmox)).
 
 **Mit Docker**: diesen Fork aus dem vollständigen Repository lokal bauen. Der Build-Workflow unterstützt amd64 und arm64 (Raspberry Pi 4/5); ein fertiges Mochi-Image wurde hier nicht veröffentlicht.
 

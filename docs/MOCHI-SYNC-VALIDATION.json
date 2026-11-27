@@ -1,0 +1,341 @@
+{
+  "date_utc": "2026-11-27",
+  "previous_version": "2.81.0",
+  "version": "2.96.0",
+  "upstream_repository": "https://github.com/ulsklyc/yuvomi",
+  "upstream_commit": "115f0d21e662dbd8d0f78e2f1959c4eb77af2668",
+  "upstream_commits_integrated": 367,
+  "original_branding_checkpoint": "e8141967c",
+  "backup_branch": "mochi/branding-baseline",
+  "runtime_review": {
+    "existing_runtime_files_reviewed": 161,
+    "new_runtime_files": [
+      "server/db/mochi-migrations.ts"
+    ],
+    "nonbranding_residuals": {},
+    "explicit_runtime_hooks": [
+      "fork upgrade import/call",
+      "frontend window.mochi alias"
+    ]
+  },
+  "upstream_migration_files_changed": false,
+  "fork_upgrade_tracking": "sync_config: mochi:migration:branding:v1; no upstream version consumed",
+  "focused_suites": [
+    {
+      "step": "npm run test:mochi-branding",
+      "passed": true
+    },
+    {
+      "step": "npm run test:pwa-manifest",
+      "passed": true
+    },
+    {
+      "step": "npm run test:i18n",
+      "passed": true
+    },
+    {
+      "step": "npm run test:i18n-translated",
+      "passed": true
+    },
+    {
+      "step": "npm run test:installer-i18n",
+      "passed": true
+    },
+    {
+      "step": "npm run test:installer-cli-i18n",
+      "passed": true
+    },
+    {
+      "step": "npm run test:installer-static",
+      "passed": true
+    },
+    {
+      "step": "npm run test:auth-pages-ui",
+      "passed": true
+    },
+    {
+      "step": "npm run test:notifications",
+      "passed": true
+    },
+    {
+      "step": "npm run test:email",
+      "passed": true
+    },
+    {
+      "step": "npm run test:totp",
+      "passed": true
+    },
+    {
+      "step": "npm run test:preferences-routes",
+      "passed": true
+    },
+    {
+      "step": "npm run test:calendar-local-calendars",
+      "passed": true
+    },
+    {
+      "step": "npm run test:changelog",
+      "passed": true
+    },
+    {
+      "step": "npm run test:mcp",
+      "passed": true
+    },
+    {
+      "step": "npm run test:readme-consistency",
+      "passed": true
+    },
+    {
+      "step": "npm run test:docs-landing",
+      "passed": true
+    },
+    {
+      "step": "npm run test:docker-publish",
+      "passed": true
+    },
+    {
+      "step": "npm run test:weather",
+      "passed": true
+    },
+    {
+      "step": "npm run test:setup",
+      "passed": true
+    },
+    {
+      "step": "npm run test:validate-auth",
+      "passed": true
+    },
+    {
+      "step": "npm run test:google-drive-storage",
+      "passed": true
+    },
+    {
+      "step": "npm run test:ics-export",
+      "passed": true
+    },
+    {
+      "step": "npm run test:backup-scheduler",
+      "passed": true
+    },
+    {
+      "step": "npm run test:backup-webdav",
+      "passed": true
+    }
+  ],
+  "completed_unique_local_registry_steps": 126,
+  "completed_local_steps": [
+    "node test/test-dashboard.js",
+    "node test/test-db.js",
+    "node test/test-multi-assignment.js",
+    "node test/test-shopping.js",
+    "node test/test-tasks.js",
+    "npm run test:after-response-jobs",
+    "npm run test:allow-scripts-pins",
+    "npm run test:auth-pages-ui",
+    "npm run test:auto-secrets",
+    "npm run test:backup-scheduler",
+    "npm run test:backup-webdav",
+    "npm run test:calendar-local-calendars",
+    "npm run test:changelog",
+    "npm run test:cookie-secure-flag",
+    "npm run test:dashboard-clarity",
+    "npm run test:dashboard-permissions",
+    "npm run test:dashboard-rewards",
+    "npm run test:dashboard-split-balance",
+    "npm run test:db-encryption",
+    "npm run test:db-isolation",
+    "npm run test:db-newer-schema",
+    "npm run test:device-pairing",
+    "npm run test:docker-publish",
+    "npm run test:docs-landing",
+    "npm run test:email",
+    "npm run test:error-handler",
+    "npm run test:file-secrets",
+    "npm run test:google-drive-storage",
+    "npm run test:graceful-shutdown",
+    "npm run test:i18n",
+    "npm run test:i18n-translated",
+    "npm run test:ics-export",
+    "npm run test:installer-cli-i18n",
+    "npm run test:installer-i18n",
+    "npm run test:installer-static",
+    "npm run test:instance-lock",
+    "npm run test:kanban-columns",
+    "npm run test:last-admin-race",
+    "npm run test:lint-baseline",
+    "npm run test:live-feed",
+    "npm run test:mcp",
+    "npm run test:meals",
+    "npm run test:meals-cook",
+    "npm run test:meals-routes",
+    "npm run test:migrate-tolerance",
+    "npm run test:migrations-append-only",
+    "npm run test:mochi-branding",
+    "npm run test:module-gate-path-case",
+    "npm run test:module-registry-parity",
+    "npm run test:node-runtime",
+    "npm run test:notifications",
+    "npm run test:pantry-expiry-reminders",
+    "npm run test:pantry-ownership-migration",
+    "npm run test:pantry-reminders-migration",
+    "npm run test:pantry-routes",
+    "npm run test:pantry-status",
+    "npm run test:pantry-ux",
+    "npm run test:preferences-routes",
+    "npm run test:pwa-manifest",
+    "npm run test:readiness",
+    "npm run test:readme-consistency",
+    "npm run test:recipe-pantry-match",
+    "npm run test:recipes-errors",
+    "npm run test:recipes-routes",
+    "npm run test:recurrence",
+    "npm run test:rename-migration",
+    "npm run test:restore-gate-routes",
+    "npm run test:restore-rekey",
+    "npm run test:restore-server",
+    "npm run test:restore-swap",
+    "npm run test:reward-icon-null-migration",
+    "npm run test:reward-money",
+    "npm run test:reward-money-accounts",
+    "npm run test:rewards",
+    "npm run test:rewards-late-decay",
+    "npm run test:rewards-late-decay-routes",
+    "npm run test:rewards-late-decay-ui",
+    "npm run test:rewards-ledger-visibility",
+    "npm run test:rewards-routes",
+    "npm run test:rewards-ui",
+    "npm run test:schema-baseline",
+    "npm run test:schema-reconcile",
+    "npm run test:screensaver",
+    "npm run test:screensaver-device",
+    "npm run test:screensaver-idle",
+    "npm run test:server-digits",
+    "npm run test:session-role-freshness",
+    "npm run test:session-secret-guard",
+    "npm run test:session-sliding",
+    "npm run test:setup",
+    "npm run test:shopping-gone-reload",
+    "npm run test:shopping-move",
+    "npm run test:shopping-move-carry",
+    "npm run test:shopping-move-ui",
+    "npm run test:shopping-order-migration",
+    "npm run test:shopping-routes",
+    "npm run test:shopping-send",
+    "npm run test:shopping-ux",
+    "npm run test:shopping-versions",
+    "npm run test:sign-out-other-sessions",
+    "npm run test:signed-in-devices",
+    "npm run test:sql-in-list",
+    "npm run test:suite-chain",
+    "npm run test:sync-calendar-move-assignment",
+    "npm run test:sync-default-assignee",
+    "npm run test:sync-default-assignees",
+    "npm run test:system-diagnostics",
+    "npm run test:table-ownership",
+    "npm run test:task-default-points",
+    "npm run test:task-filters",
+    "npm run test:task-groups",
+    "npm run test:task-lock",
+    "npm run test:task-scope",
+    "npm run test:tasks-bulk-archive",
+    "npm run test:tasks-recurrence",
+    "npm run test:tasks-reorder",
+    "npm run test:tasks-reorder-ui",
+    "npm run test:tasks-routes",
+    "npm run test:text-reader-inventory",
+    "npm run test:totp",
+    "npm run test:tsc-baseline",
+    "npm run test:upload-limit",
+    "npm run test:validate-auth",
+    "npm run test:visibility",
+    "npm run test:weather",
+    "npm run test:with-tx"
+  ],
+  "exhaustive_registry_completed_locally": false,
+  "upstream_release_ci": [
+    {
+      "name": "Restore drill / Restore every corpus database",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/ulsklyc/yuvomi/actions/runs/45781239273/job/139776944024"
+    },
+    {
+      "name": "Tests (Node.js 26.x)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/ulsklyc/yuvomi/actions/runs/45781239273/job/139776943883"
+    },
+    {
+      "name": "Tests (Node.js 24.x)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/ulsklyc/yuvomi/actions/runs/45781239273/job/139776943878"
+    },
+    {
+      "name": "Lint (Node.js 24.x)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/ulsklyc/yuvomi/actions/runs/45781239273/job/139776943830"
+    },
+    {
+      "name": "Typecheck (Node.js 24.x)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/ulsklyc/yuvomi/actions/runs/45781239273/job/139776943413"
+    }
+  ],
+  "fork_tests": 7,
+  "suite_registry_guard_tests": 12,
+  "text_reader_inventory_guard_tests": 27,
+  "schema_baseline_tests": 22,
+  "runtime_gate_tests": 17,
+  "runtime_dependencies_loaded": 17,
+  "build": {
+    "passed": true,
+    "modules": 298,
+    "bundler": "Rolldown1.2.18 WASI fallback",
+    "native_rolldown_on_DEV1": "SIGILL before app code; not validated as a native build",
+    "runtime_app_deployed": false
+  },
+  "startup": {
+    "health": 200,
+    "manifest": "Mochi",
+    "api_name": "Mochi",
+    "html_title": "Mochi",
+    "offline_title": "Mochi",
+    "bind": "loopback only",
+    "database": "memory"
+  },
+  "lint": {
+    "passed_against_upstream_baseline": true,
+    "current_keys": 542,
+    "current_findings": 1336,
+    "baseline_keys": 545,
+    "baseline_findings": 1349
+  },
+  "typechecks": {
+    "new_modules_strict_passed": true,
+    "new_test_owned_diagnostics": 0,
+    "public_baseline": {
+      "diagnostics": 17174,
+      "keys": 1355,
+      "increases": {}
+    },
+    "whole_repository_completed_locally": false,
+    "reason": "Full native compiler was stopped under DEV1 memory pressure; upstream release full typecheck succeeded."
+  },
+  "known_failures_fixed": [
+    "schema generator preserves original baseline header",
+    "obsolete experimental-sqlite flag removed",
+    "fileURLToPath used for Windows portability",
+    "new suite documented and registered in text-reader inventory"
+  ],
+  "runtime_compatibility": [
+    "database and cookie names",
+    "browser preferences",
+    "Drive folder",
+    "calendar UIDs and tokens",
+    "existing extension aliases"
+  ],
+  "other_OTSim_services_modified": false
+}

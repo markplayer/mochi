@@ -200,7 +200,7 @@ test('Open-Meteo via env: provider + city + cloud-sun icon + wmo desc + forecast
   } finally { await close(); }
 });
 
-// markplayer/mochi-home-assistant#4: ohne Ortsnamen stand im Feld `city` der
+// ulsklyc/yuvomi-home-assistant#4: ohne Ortsnamen stand im Feld `city` der
 // Koordinaten-String in voller Genauigkeit (`lat, lon`) - die Wohnposition auf
 // jeder Kachel, die jemand sieht. Ohne Namen ist `city` jetzt `null`.
 test('Open-Meteo without a city name: city is null, never the coordinates', async () => {

@@ -161,7 +161,7 @@ test('POST /setup before the first account: wrong types are a 400 for the field,
 });
 
 test('POST /setup: the form-encoded body of the YunoHost package creates the admin (201)', async () => {
-  // scripts/install of markplayer/mochi_ynh: curl --data-urlencode username= display_name= password= [timezone=]
+  // scripts/install of ulsklyc/yuvomi_ynh: curl --data-urlencode username= display_name= password= [timezone=]
   const res = await call('POST', '/setup', {
     form: { username: 'ynhadmin', display_name: 'YNH Admin', password: 'p@ss w0rd/ä&=', timezone: 'Etc/UTC', extra_field: 'ignored' },
   });

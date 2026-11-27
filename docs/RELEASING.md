@@ -30,11 +30,11 @@ A release is a tag `vX.Y.Z` on this repository. Everything downstream hangs on t
   the workflow token fires no `published` run of its own, so that job starts this one explicitly.
 - TrueNAS picks up the new image tag on its own; the Unraid template points at `latest`.
 - Three packages live in repositories of their own and follow the release without a trigger
-  from here. The Home Assistant app (`markplayer/mochi-home-assistant`) builds on the image: a
+  from here. The Home Assistant app (`ulsklyc/yuvomi-home-assistant`) builds on the image: a
   Renovate pull request moves its `FROM` tag once the image exists, and after the merge that
-  repository builds its own per-architecture images. The YunoHost package (`markplayer/mochi_ynh`)
+  repository builds its own per-architecture images. The YunoHost package (`ulsklyc/yuvomi_ynh`)
   opens a daily bump pull request with the asset URL and its checksum, taken only after
-  `gh attestation verify` passed. The iOS app (`markplayer/mochi-ios`) reads the OpenAPI document
+  `gh attestation verify` passed. The iOS app (`ulsklyc/yuvomi-ios`) reads the OpenAPI document
   of the newest release once a day, from the tag's source tree: it loads `server/openapi.js`
   with nothing installed, so that file and what it imports must not need `node_modules`.
 
@@ -168,7 +168,7 @@ the last tag is an interface release.
     gh attestation verify yuvomi-X.Y.Z-dist.tar.gz -R markplayer/mochi
     ```
 
-    YunoHost's daily bump PR (`markplayer/mochi_ynh`) and the Proxmox script pick the asset up from
+    YunoHost's daily bump PR (`ulsklyc/yuvomi_ynh`) and the Proxmox script pick the asset up from
     there. The asset job also starts `corpus.yml`, which attaches `yuvomi-X.Y.Z-corpus.db` (plus
     `.sha256`) when the release changes the database schema or is a foundation release; check it
     with `gh run list --repo markplayer/mochi --workflow=corpus.yml --limit 1`. A red run does not

@@ -313,7 +313,7 @@
     "test:health-prevention-interval": "node --loader ./test/test-browser-loader.mjs --test test/test-health-prevention-interval.js",
     "test:health-nutrition": "node --loader ./test/test-browser-loader.mjs --test test/test-health-nutrition.js",
     "test:health-errors": "node --loader ./test/test-browser-loader.mjs --test test/test-health-errors.js",
-    "test:mochi-branding": "node --experimental-sqlite --test test/test-mochi-branding.js",
+    "test:mochi-branding": "node --test test/test-mochi-branding.js",
     "test:pwa-manifest": "node --test test/test-pwa-manifest.js",
     "test:settings-admin-gate": "node --test test/test-settings-admin-gate.js",
     "test:settings-navigation": "node --loader ./test/test-browser-loader.mjs --test test/test-settings-navigation.js",

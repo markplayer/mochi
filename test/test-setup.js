@@ -129,7 +129,7 @@ test('GET /settings: no trailing-slash redirect despite public/settings/ directo
 });
 
 test('POST /api/v1/auth/setup: 201 creates first admin from a form-encoded body', async () => {
-  // So ruft das YunoHost-Paket die Route (`markplayer/mochi_ynh`, scripts/install:
+  // So ruft das YunoHost-Paket die Route (`ulsklyc/yuvomi_ynh`, scripts/install:
   // `curl --data-urlencode username=... display_name=... password=... timezone=...`),
   // und ein 4xx dort laesst die Einrichtungsseite offen im Netz stehen. Den
   // JSON-Rumpf des Web-Installers haelt test:setup-language. Ein Body-Parser,

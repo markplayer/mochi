@@ -26,6 +26,8 @@ interface YuvomiApi {
 }
 
 interface Window {
+  /** Mochi alias; extensions using the established aliases remain compatible. */
+  mochi: YuvomiApi;
   /** Definition: public/router.js, Abschnitt "Globale Exporte". */
   yuvomi: YuvomiApi;
   /** Legacy-Alias fuer Drittanbieter-Module (public/router.js). */

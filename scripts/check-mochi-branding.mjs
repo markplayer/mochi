@@ -1,7 +1,7 @@
 /** Flag newly introduced upstream branding in maintained application/installer sources. */
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, realpathSync } from 'node:fs';
 import { dirname, extname, join, relative, resolve } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 
 /** @typedef {{ file: string, line: number, text: string }} BrandingFinding */
 
@@ -35,7 +35,13 @@ export function checkBranding(root) {
   return results;
 }
 
-if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+function startedAsProgram() {
+  if (!process.argv[1]) return false;
+  try { return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)); }
+  catch { return false; }
+}
+
+if (startedAsProgram()) {
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
   const findings = checkBranding(root);
   for (const finding of findings) console.error(`${finding.file}:${finding.line}: upstream branding: ${finding.text}`);

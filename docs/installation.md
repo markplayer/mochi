@@ -560,11 +560,11 @@ Mochi is in the community catalog [Lissy93/portainer-templates](https://github.c
 
 ### Option H - Home Assistant (App)
 
-No terminal required. The app from [markplayer/mochi-home-assistant](https://github.com/markplayer/mochi-home-assistant) runs the published Mochi image next to Home Assistant. It needs Home Assistant OS or a Supervised installation on amd64 or aarch64 (for example a Raspberry Pi 4/5 or Home Assistant Green). This is Mochi itself, not an integration: it adds no entities to Home Assistant.
+No terminal required. The app from [ulsklyc/yuvomi-home-assistant](https://github.com/ulsklyc/yuvomi-home-assistant) runs the published Mochi image next to Home Assistant. It needs Home Assistant OS or a Supervised installation on amd64 or aarch64 (for example a Raspberry Pi 4/5 or Home Assistant Green). This is Mochi itself, not an integration: it adds no entities to Home Assistant.
 
 #### 1. Add the Repository
 
-In Home Assistant, go to **Settings → Apps → Install app**, open the menu at the top right, choose **Repositories** and add `https://github.com/markplayer/mochi-home-assistant`.
+In Home Assistant, go to **Settings → Apps → Install app**, open the menu at the top right, choose **Repositories** and add `https://github.com/ulsklyc/yuvomi-home-assistant`.
 
 #### 2. Install and Start
 
@@ -580,12 +580,12 @@ Further environment variables go under **Additional environment variables** on t
 
 ### Option I - YunoHost (Package)
 
-The package from [markplayer/mochi_ynh](https://github.com/markplayer/mochi_ynh) installs the official Mochi release unchanged, as a systemd service behind YunoHost's nginx, and puts it in every YunoHost backup. It needs YunoHost 12.1.17 or newer on amd64 or arm64. The package is not in the YunoHost catalog yet, so it is installed from its repository.
+The package from [ulsklyc/yuvomi_ynh](https://github.com/ulsklyc/yuvomi_ynh) installs the official Mochi release unchanged, as a systemd service behind YunoHost's nginx, and puts it in every YunoHost backup. It needs YunoHost 12.1.17 or newer on amd64 or arm64. The package is not in the YunoHost catalog yet, so it is installed from its repository.
 
 #### 1. Install the Package
 
 ```bash
-sudo yunohost app install https://github.com/markplayer/mochi_ynh
+sudo yunohost app install https://github.com/ulsklyc/yuvomi_ynh
 ```
 
 #### 2. Answer the Install Questions
@@ -594,7 +594,7 @@ Pick a domain or subdomain of its own, for example `family.example.com`: Mochi c
 
 #### 3. Open Mochi
 
-Open the domain and sign in with that account. The package generates `SESSION_SECRET` and `DB_ENCRYPTION_KEY` itself; encryption is always on and the key lives in the app settings, so every YunoHost backup carries it. To move by hand instead, `yunohost app setting yuvomi db_encryption_key` prints it. `.env` is rewritten from the app settings on every upgrade, so variables added there do not survive one. Admin notes are in the package's [doc/ADMIN.md](https://github.com/markplayer/mochi_ynh/blob/main/doc/ADMIN.md).
+Open the domain and sign in with that account. The package generates `SESSION_SECRET` and `DB_ENCRYPTION_KEY` itself; encryption is always on and the key lives in the app settings, so every YunoHost backup carries it. To move by hand instead, `yunohost app setting yuvomi db_encryption_key` prints it. `.env` is rewritten from the app settings on every upgrade, so variables added there do not survive one. Admin notes are in the package's [doc/ADMIN.md](https://github.com/ulsklyc/yuvomi_ynh/blob/main/doc/ADMIN.md).
 
 ---
 
