@@ -1,7 +1,9 @@
-<div align="center">
-  <img src="docs/logo.svg" alt="Yuvomi-Logo" width="92" />
+> **Mochi-Fork:** Dieses Repository ist [markplayer/mochi](https://github.com/markplayer/mochi), abgeleitet von [Yuvomi](https://github.com/ulsklyc/yuvomi). Für diese umbenannte Version dieses Repository klonen, `.env.example` nach `.env` kopieren, eindeutige Werte für `SESSION_SECRET` und `DB_ENCRYPTION_KEY` setzen (bestehenden Datenbankschlüssel beibehalten) und `docker compose up -d --build` ausführen. Compose baut `mochi:local`; neue Container-Images und App-Store-Einträge wurden hier nicht veröffentlicht. yuvomi.cloud, Community-Anleitungen und bestehende Screenshots gehören zum ursprünglichen Projekt. Datenbankdateien, Cookies, Browserspeicher und der Drive-Ordner `Yuvomi/Documents` behalten ihre bisherigen Namen.
 
-  <h1>Yuvomi</h1>
+<div align="center">
+  <img src="docs/logo.svg" alt="Mochi-Logo" width="92" />
+
+  <h1>Mochi</h1>
 
   <p><strong>Der selbst gehostete Familienplaner.<br>Ein Zuhause statt vieler Abos.</strong></p>
 
@@ -11,9 +13,9 @@
   </p>
 
   <p>
-    <a href="https://github.com/ulsklyc/yuvomi/releases"><img src="https://img.shields.io/github/v/release/ulsklyc/yuvomi?style=flat-square&color=6C3AED&label=release" alt="Neuestes Release"></a>
-    <a href="https://github.com/ulsklyc/yuvomi/stargazers"><img src="https://img.shields.io/github/stars/ulsklyc/yuvomi?style=flat-square&color=6C3AED&label=stars" alt="GitHub-Sterne"></a>
-    <a href="https://github.com/ulsklyc/yuvomi/pkgs/container/yuvomi"><img src="https://img.shields.io/badge/image-ghcr.io%2Fulsklyc%2Fyuvomi-6C3AED?style=flat-square" alt="Container-Image ghcr.io/ulsklyc/yuvomi"></a>
+    <a href="https://github.com/markplayer/mochi/releases"><img src="https://img.shields.io/github/v/release/markplayer/mochi?style=flat-square&color=6C3AED&label=release" alt="Neuestes Release"></a>
+    <a href="https://github.com/markplayer/mochi/stargazers"><img src="https://img.shields.io/github/stars/markplayer/mochi?style=flat-square&color=6C3AED&label=stars" alt="GitHub-Sterne"></a>
+    <a href="https://github.com/markplayer/mochi/pkgs/container/mochi"><img src="https://img.shields.io/badge/image-ghcr.io%2Fmarkplayer%2Fmochi-6C3AED?style=flat-square" alt="Container-Image ghcr.io/markplayer/mochi"></a>
     <a href="#installieren"><img src="https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-6C3AED?style=flat-square" alt="Läuft auf amd64 und arm64"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6C3AED?style=flat-square" alt="MIT-Lizenz"></a>
   </p>
@@ -32,19 +34,19 @@
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/screenshots/de/dashboard-dark-mobile.webp" width="200">
     <source media="(max-width: 600px)" srcset="docs/screenshots/de/dashboard-light-mobile.webp" width="200">
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/de/dashboard-dark-web.webp">
-    <img src="docs/screenshots/de/dashboard-light-web.webp" alt="Die Yuvomi-Übersicht: Termine, Aufgaben und Einkauf des Tages für die ganze Familie, darunter Familie, Geburtstage und Belohnungen" width="820">
+    <img src="docs/screenshots/de/dashboard-light-web.webp" alt="Die Mochi-Übersicht: Termine, Aufgaben und Einkauf des Tages für die ganze Familie, darunter Familie, Geburtstage und Belohnungen" width="820">
   </picture>
 </div>
 
 Die meisten Haushalte kleben ihren Alltag aus einem Dutzend Bezahl-Apps zusammen, jede mit eigenem
-Konto, eigenem Abo und einer eigenen Kopie eurer Daten auf fremden Servern. Yuvomi bringt das alles
+Konto, eigenem Abo und einer eigenen Kopie eurer Daten auf fremden Servern. Mochi bringt das alles
 an einen Ort, der euch gehört, als Container auf jedem Home-Server oder NAS.
 
 ---
 
 ## Viele Apps, ein Ort
 
-| Statt zu jonglieren mit… | bekommt ihr mit Yuvomi |
+| Statt zu jonglieren mit… | bekommt ihr mit Mochi |
 |---|---|
 | einer To-do- &amp; Aufgaben-App | **Aufgaben** - Kanban, Fristen, Wiederholungen, mehrere Zuständige |
 | einer Familienkalender-App | **Kalender** - Sync, Abos, Sichtbarkeit je Termin |
@@ -69,7 +71,7 @@ Das ist der Teil, den ein Ordner voller Einzel-Apps nicht kann:
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/screenshots/de/dashboard-wall-dark-web.webp" width="324">
     <source media="(max-width: 600px)" srcset="docs/screenshots/de/dashboard-wall-light-web.webp" width="324">
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/de/dashboard-wall-dark-web.webp">
-    <img src="docs/screenshots/de/dashboard-wall-light-web.webp" alt="Yuvomi im Wand-Modus auf einem Tablet im Querformat: die Uhrzeit in großer Schrift, Termine, Aufgaben und Einkauf des Tages, wer heute dran ist, das Wetter und Küchentimer auf Fingertipp" width="600">
+    <img src="docs/screenshots/de/dashboard-wall-light-web.webp" alt="Mochi im Wand-Modus auf einem Tablet im Querformat: die Uhrzeit in großer Schrift, Termine, Aufgaben und Einkauf des Tages, wer heute dran ist, das Wetter und Küchentimer auf Fingertipp" width="600">
   </picture>
   <picture>
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/screenshots/de/shopping-dark-mobile.webp" width="170">
@@ -86,7 +88,7 @@ Das ist der Teil, den ein Ordner voller Einzel-Apps nicht kann:
 **Von eurer Familie eingeladen?** Öffnet den Einladungslink, den euer Admin geschickt hat; er gilt
 sieben Tage. Wählt einen Benutzernamen, falls die Einladung keinen vorgibt, und euer eigenes
 Passwort (keins, wenn sich euer Haushalt per Single Sign-on anmeldet). Dann meldet euch an und holt
-Yuvomi auf den Startbildschirm: Installieren antippen, wenn die App es anbietet, oder auf iPhone
+Mochi auf den Startbildschirm: Installieren antippen, wenn die App es anbietet, oder auf iPhone
 und iPad Teilen und dann Zum Home-Bildschirm wählen.
 
 [Mehr auf yuvomi.cloud](https://yuvomi.cloud/#family)
@@ -138,7 +140,7 @@ einhängt - mit eigenen Dashboard-Widgets, Rechten und Übersetzungen -, steht i
 
 ## Bevor ihr euch festlegt
 
-**Was, wenn dieses Projekt aufhört?** Auf eurer Maschine ändert sich nichts. Yuvomi ist
+**Was, wenn dieses Projekt aufhört?** Auf eurer Maschine ändert sich nichts. Mochi ist
 MIT-lizenziert und selbstgehostet, und auf dem Weg steht kein Server von uns. Der Container, den ihr
 schon geholt habt, läuft weiter wie heute, mit uns oder ohne uns.
 
@@ -153,10 +155,10 @@ kommen per Einladungslink und wählen ihr Passwort selbst. Mit Single Sign-on ü
 lässt sich die Passwort-Anmeldung für den Haushalt abschalten, und ein verlorenes Handy meldet ihr
 von jedem eurer anderen Geräte aus ab.
 
-**Was kostet es?** Nichts. Yuvomi ist kostenlos und MIT-lizenziert. Ihr stellt den Server; es gibt
+**Was kostet es?** Nichts. Mochi ist kostenlos und MIT-lizenziert. Ihr stellt den Server; es gibt
 kein Abo, keinen Upsell und keine Bezahlstufe.
 
-**Telefoniert es nach Hause?** Von sich aus fragt Yuvomi nur bei GitHub, ob es eine neuere Version
+**Telefoniert es nach Hause?** Von sich aus fragt Mochi nur bei GitHub, ob es eine neuere Version
 gibt, und wer das blockiert, macht nichts kaputt. Alles andere wartet, bis ihr eine Funktion nutzt
 oder einschaltet, die es braucht; jede Verbindung steht im Abschnitt [Installieren](#installieren)
 unter *Voraussetzungen, Netzwerk und eure Daten*.
@@ -167,25 +169,24 @@ unter *Voraussetzungen, Netzwerk und eure Daten*.
 
 **Aus dem App-Store eures NAS** - [TrueNAS SCALE](https://yuvomi.cloud/install.html#truenas),
 [Umbrel](https://yuvomi.cloud/install.html#umbrel) oder [Unraid](https://yuvomi.cloud/install.html#unraid):
-im Katalog nach Yuvomi suchen und installieren, ganz ohne Terminal.
+diese bestehenden Einträge liefern das ursprüngliche Yuvomi. Mochi aus diesem Fork lokal bauen.
 
 **In Home Assistant** auf Home Assistant OS: das Repository
-[ulsklyc/yuvomi-home-assistant](https://github.com/ulsklyc/yuvomi-home-assistant) unter Einstellungen → Apps
-hinzufügen und Yuvomi als App installieren ([Schritte](https://yuvomi.cloud/install.html#homeassistant)).
+[markplayer/mochi-home-assistant](https://github.com/markplayer/mochi-home-assistant) unter Einstellungen → Apps
+hinzufügen und Mochi als App installieren ([Schritte](https://yuvomi.cloud/install.html#homeassistant)).
 
-**Auf YunoHost** ab 12.1.17: `sudo yunohost app install https://github.com/ulsklyc/yuvomi_ynh`
-installiert das [YunoHost-Paket](https://github.com/ulsklyc/yuvomi_ynh), das noch nicht im Katalog
+**Auf YunoHost** ab 12.1.17: `sudo yunohost app install https://github.com/markplayer/mochi_ynh`
+installiert das [YunoHost-Paket](https://github.com/markplayer/mochi_ynh), das noch nicht im Katalog
 steht ([Schritte](https://yuvomi.cloud/install.html#yunohost)).
 
 **Auf Proxmox** richtet ein [Community-Helferskript](https://community-scripts.org/scripts/yuvomi)
-mit einem Befehl einen Debian-LXC mit Yuvomi ein ([Schritte](https://yuvomi.cloud/install.html#proxmox)).
+mit einem Befehl einen Debian-LXC mit Mochi ein ([Schritte](https://yuvomi.cloud/install.html#proxmox)).
 
-**Mit Docker** auf jedem Server. Das Image `ghcr.io/ulsklyc/yuvomi:latest` ist rund 500 MB groß und
-läuft auf amd64 und arm64 (Raspberry Pi 4/5); Yuvomi braucht einen Port, standardmäßig 3000.
+**Mit Docker**: diesen Fork aus dem vollständigen Repository lokal bauen. Der Build-Workflow unterstützt amd64 und arm64 (Raspberry Pi 4/5); ein fertiges Mochi-Image wurde hier nicht veröffentlicht.
 
 ```bash
-curl -O https://raw.githubusercontent.com/ulsklyc/yuvomi/main/docker-compose.yml
-curl -O https://raw.githubusercontent.com/ulsklyc/yuvomi/main/.env.example
+git clone https://github.com/markplayer/mochi.git
+cd mochi
 cp .env.example .env
 openssl rand -hex 32   # SESSION_SECRET
 openssl rand -hex 32   # DB_ENCRYPTION_KEY
@@ -194,12 +195,12 @@ openssl rand -hex 32   # DB_ENCRYPTION_KEY
 > **Öffnet jetzt `.env` und ersetzt beide `REPLACE_WITH_…`-Platzhalter** durch die zwei Werte, in
 > dieser Reihenfolge, und schreibt den zweiten auf: er ist der Datenbankschlüssel, und ein
 > verlorener oder geänderter Schlüssel öffnet die Datenbank nie wieder, weder für euch noch für
-> uns. Bleibt ein Platzhalter stehen, startet Yuvomi nicht. Oder löscht beide Zeilen, dann erzeugt
-> Yuvomi sie beim ersten Start. Ohne Verschlüsselung: die Zeile `DB_ENCRYPTION_KEY` löschen und
+> uns. Bleibt ein Platzhalter stehen, startet Mochi nicht. Oder löscht beide Zeilen, dann erzeugt
+> Mochi sie beim ersten Start. Ohne Verschlüsselung: die Zeile `DB_ENCRYPTION_KEY` löschen und
 > `DB_ENCRYPTION_AUTO_KEY=false` setzen.
 
 ```bash
-docker compose up -d
+docker compose up -d --build
 ```
 
 Öffnet `http://localhost:3000` und legt euer Admin-Konto an. Podman, Proxmox, HTTPS, Backups und
@@ -215,19 +216,19 @@ und die [Installationsanleitung im Repository](docs/installation.md).
 - **Seite lädt nicht** - `docker compose logs` (unter Podman
   `podman compose -f podman-compose.yml logs`) nennt meist den Grund, und die
   [Fehlersuche](docs/installation.md#troubleshooting) deckt die häufigen Fälle ab.
-- **Proxmox** - das Community-Helferskript installiert Yuvomi ohne Docker; wer beim Docker-Setup
+- **Proxmox** - das Community-Helferskript installiert Mochi ohne Docker; wer beim Docker-Setup
   bleibt, fährt dieselben Schritte in einem kleinen Debian-LXC: siehe die
   [Proxmox-Anleitung auf yuvomi.cloud](https://yuvomi.cloud/install.html#proxmox).
 - **Schlüssel** - optional, aber ohne Weg zurück. Bleibt er leer, erzeugt eine neue Installation
   ihn beim ersten Start; ein Admin findet ihn unter Einstellungen → Haushalt → Backup und
   Wiederherstellung. Schreibt ihn in jedem Fall auf: ohne ihn lassen sich Backups nicht öffnen.
 - **Geführte Einrichtung** - ein lokalisierter Einrichtungsassistent im Browser. Er erkennt Docker
-  oder Podman, richtet Single Sign-on und geplante Backups ein, bereitet Yuvomi auf einen
+  oder Podman, richtet Single Sign-on und geplante Backups ein, bereitet Mochi auf einen
   HTTPS-Reverse-Proxy vor (das Zertifikat bleibt Sache des Proxys), startet dann den Container und
   legt euer Admin-Konto an.
 
   ```bash
-  git clone https://github.com/ulsklyc/yuvomi.git && cd yuvomi
+  git clone https://github.com/markplayer/mochi.git && cd mochi
   node tools/installer/install-server.js
   ```
 
@@ -259,23 +260,18 @@ und die [Installationsanleitung im Repository](docs/installation.md).
 
 > **Gesundheit ist kein Medizinprodukt.** Es werden keine diagnostischen Aussagen getroffen. Gesundheitsdaten sind sensibel - aktiviert die Datenbankverschlüsselung (`DB_ENCRYPTION_KEY`, SQLCipher).
 
-> **Externer Dokumentenspeicher braucht eine eigene Sicherung.** Datenbank-Backups enthalten Metadaten und Verknüpfungen, nicht die Dateien selbst, wenn sie in einem lokalen Ordner, auf WebDAV oder in Google Drive liegen; sichert das gewählte Ziel separat. Yuvomis Sichtbarkeitseinstellungen regeln nur den Zugriff über Yuvomi. Wer Zugriff auf den verbundenen Google-Drive-Ordner `Yuvomi/Documents` hat, sieht alle dort abgelegten Dateien.
+> **Externer Dokumentenspeicher braucht eine eigene Sicherung.** Datenbank-Backups enthalten Metadaten und Verknüpfungen, nicht die Dateien selbst, wenn sie in einem lokalen Ordner, auf WebDAV oder in Google Drive liegen; sichert das gewählte Ziel separat. Mochis Sichtbarkeitseinstellungen regeln nur den Zugriff über Mochi. Wer Zugriff auf den verbundenen Google-Drive-Ordner `Yuvomi/Documents` hat, sieht alle dort abgelegten Dateien.
 
-> **Selbst hosten im DSGVO-Kontext?** Wenn ihr Yuvomi in der EU oder im EWR betreibt und fremde Daten verarbeitet, lest vorher [Datenschutz für Selfhoster](docs/PRIVACY-FOR-SELFHOSTERS.md). Dort stehen Drittlandsbewertungen für jeden externen Dienst, Hinweise zur Auftragsverarbeitung, Empfehlungen zur Log-Aufbewahrung und eine Vorlage für das Verarbeitungsverzeichnis.
+> **Selbst hosten im DSGVO-Kontext?** Wenn ihr Mochi in der EU oder im EWR betreibt und fremde Daten verarbeitet, lest vorher [Datenschutz für Selfhoster](docs/PRIVACY-FOR-SELFHOSTERS.md). Dort stehen Drittlandsbewertungen für jeden externen Dienst, Hinweise zur Auftragsverarbeitung, Empfehlungen zur Log-Aufbewahrung und eine Vorlage für das Verarbeitungsverzeichnis.
 
 </details>
 
 <details>
-<summary>Kommt ihr von <b>Oikos</b> oder seht <code>oikos</code> in einem App-Store? Dieselbe App, umbenannt.</summary>
+<summary>Über den Mochi-Fork und Kompatibilität</summary>
 
-<br>
+Mochi ist ein Fork von [Yuvomi](https://github.com/ulsklyc/yuvomi), früher Oikos. Die ursprünglichen MIT-Copyright-Hinweise bleiben erhalten. Upstream-Repositories, Images, App-Store-Einträge und yuvomi.cloud bleiben unabhängig von diesem Fork und leiten nicht zu Mochi weiter.
 
-Yuvomi wurde von **Oikos** umbenannt, um einen Markenkonflikt mit einem unabhängigen Produkt zu vermeiden. Gleicher Code, gleiche Daten, gleicher Maintainer.
-
-- Alte Links (`github.com/ulsklyc/oikos`) leiten automatisch hierher weiter.
-- Das Docker-Image liegt jetzt unter `ghcr.io/ulsklyc/yuvomi`; das alte `ghcr.io/ulsklyc/oikos` funktioniert weiter, ihr könnt also in Ruhe umstellen.
-- Bestehende Daten und Einstellungen bleiben beim Update vollständig erhalten.
-- Manche Katalog-Slugs behalten den technischen Namen `oikos` (z. B. Unraid `oikos-…`), damit bestehende Installationen nahtlos aktualisieren. Sucht nach **Yuvomi**; ein Eintrag, der noch als *oikos* erscheint, ist dieselbe App.
+Diesen Fork lokal mit `docker compose up -d --build` bauen. Datenbankpfade, Cookies, Browsereinstellungen, Kalender-UIDs und der Drive-Ordner `Yuvomi/Documents` bleiben kompatibel. Die alten Standardnamen für App und lokalen Standardkalender werden einmalig zu Mochi; eigene Namen bleiben unverändert. Neue Image- und Katalog-Veröffentlichungen sind davon getrennt.
 
 </details>
 
@@ -287,7 +283,7 @@ Yuvomi wurde von **Oikos** umbenannt, um einen Markenkonflikt mit einem unabhän
 - **Fühlt sich an wie eine native App** - gebaut nach Apples Gestaltungsrichtlinien: Systemschrift, Kapsel-Knöpfe, gruppierte Listen und federnde Bewegung, mit in Hell und Dunkel geprüftem WCAG-AA-Kontrast.
 - **Privatsphäre zuerst** - vollständig selbstgehostet, optionale SQLCipher-AES-256-Datenbankverschlüsselung, keine Telemetrie.
 - **Anmeldung für einen ganzen Haushalt** - Zwei-Faktor-Anmeldung, Einladungslinks, optionaler Passwort-Reset per E-Mail und Single Sign-on mit jedem OIDC-Anbieter; siehe [wie sicher der Zugang von außen ist](#bevor-ihr-euch-festlegt).
-- **Eure Sprache, automatisch erkannt.** Eine eigene Haushaltseinstellung bestimmt die Sprache der Einträge, die Yuvomi selbst anlegt - so spricht ein exportierter Kalender die Sprache eures Haushalts statt Englisch.
+- **Eure Sprache, automatisch erkannt.** Eine eigene Haushaltseinstellung bestimmt die Sprache der Einträge, die Mochi selbst anlegt - so spricht ein exportierter Kalender die Sprache eures Haushalts statt Englisch.
 - **Technik** - Node.js und Express mit SQLite (SQLCipher), ein Container für Docker oder Podman, eine PWA auf jedem Handy.
 
 ---
@@ -307,7 +303,7 @@ zurückliegen; wo sie und die Quellen oben sich widersprechen, gelten die oben.
 
 <div align="center">
   <br>
-  <img src="docs/logo.svg" alt="Yuvomi-Logo" width="48" />
+  <img src="docs/logo.svg" alt="Mochi-Logo" width="48" />
   <p><strong>Ein Zuhause für euren Haushalt. Und es bleibt eures.</strong></p>
   <p>
     Einmal installiert. Kein Konto bei uns, kein Abo,<br>
@@ -316,7 +312,7 @@ zurückliegen; wo sie und die Quellen oben sich widersprechen, gelten die oben.
   <p>
     <a href="#installieren"><strong>→ Installieren</strong></a>&nbsp;&nbsp;·&nbsp;
     <a href="https://yuvomi.cloud/"><strong>Rundgang ansehen</strong></a>&nbsp;&nbsp;·&nbsp;
-    <a href="https://github.com/ulsklyc/yuvomi/discussions"><strong>Fragt nach</strong></a>
+    <a href="https://github.com/markplayer/mochi/discussions"><strong>Fragt nach</strong></a>
   </p>
   <br>
   <sub>MIT-lizenziert, siehe <a href="LICENSE">LICENSE</a>. Mehr auf <a href="https://yuvomi.cloud/">yuvomi.cloud</a>.</sub>

@@ -177,8 +177,8 @@ test('#1530 das CLI verweigert neben einem laufenden Server und laesst die Daten
   const run = runCli(SERVER_DB, backupPath);
 
   assert.equal(run.status, 1, `das CLI lief neben dem Server durch:\n${run.output}`);
-  assert.match(run.output, /Restore refused: A Yuvomi server is using/);
-  assert.match(run.output, /Stop Yuvomi first/);
+  assert.match(run.output, /Restore refused: A Mochi server is using/);
+  assert.match(run.output, /Stop Mochi first/);
   assert.equal(sha(SERVER_DB), before, 'die Datenbank wurde angefasst');
   assert.deepEqual(
     readdirSync(join(SERVER_DB, '..')).filter((n) => n.startsWith(`${SERVER_DB.split('/').pop()}.restore-tmp`)),

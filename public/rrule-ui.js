@@ -147,7 +147,7 @@ export function parseRRule(rule, series = {}) {
  *
  * UNTIL IST EIN REINES DATUM (#1974). Bis hierher stand `T235959Z` dahinter,
  * das Ende des UTC-Tags: eine Serie mit eigener Zone endete damit schon in
- * Yuvomi am falschen Vorkommen, und jeder Anbieter las den Zeitpunkt statt des
+ * Mochi am falschen Vorkommen, und jeder Anbieter las den Zeitpunkt statt des
  * Tags - oestlich von UTC ein Vorkommen mehr, westlich eines weniger. Das Datum
  * ist der Tag, den hier jemand eingetragen hat; in den Zeitpunkt, den ein
  * Empfaenger neben einem getimten DTSTART verlangt, rechnet es der Server erst

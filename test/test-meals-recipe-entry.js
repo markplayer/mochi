@@ -351,13 +351,13 @@ test('Verschieben: scheitert der Server, kehrt die Karte zurueck UND es gibt ein
   meals.state.meals = [meal];
   globalThis.__apiStub = { put: async () => { const err = new Error('boom'); err.data = { error: 'Nicht erlaubt' }; throw err; } };
   const toasts = [];
-  const prevYuvomi = globalThis.window.yuvomi;
-  globalThis.window.yuvomi = { ...prevYuvomi, showToast: (...args) => toasts.push(args) };
+  const prevMochi = globalThis.window.yuvomi;
+  globalThis.window.yuvomi = { ...prevMochi, showToast: (...args) => toasts.push(args) };
   let renders = 0;
   try {
     await meals.moveMeal(5, '2026-10-07', 'dinner', { rerender: () => { renders += 1; } });
   } finally {
-    globalThis.window.yuvomi = prevYuvomi;
+    globalThis.window.yuvomi = prevMochi;
     delete globalThis.__apiStub;
   }
   assert.deepEqual([meal.date, meal.meal_type], ['2026-10-05', 'lunch'], 'der Zustand steht wieder am Ursprung');
@@ -382,8 +382,8 @@ test('Verschieben: scheitern zwei Zuege derselben Karte, steht sie am letzten BE
   meals.state.meals = [meal];
   const { calls, put } = gatedPut();
   globalThis.__apiStub = { put };
-  const prevYuvomi = globalThis.window.yuvomi;
-  globalThis.window.yuvomi = { ...prevYuvomi, showToast: () => {} };
+  const prevMochi = globalThis.window.yuvomi;
+  globalThis.window.yuvomi = { ...prevMochi, showToast: () => {} };
   try {
     const first = meals.moveMeal(5, '2026-10-06', 'lunch', { rerender: () => {} });
     const second = meals.moveMeal(5, '2026-10-07', 'dinner', { rerender: () => {} });
@@ -399,7 +399,7 @@ test('Verschieben: scheitern zwei Zuege derselben Karte, steht sie am letzten BE
     await second;
     assert.deepEqual([meal.date, meal.meal_type], ['2026-10-05', 'lunch'], 'nicht das gescheiterte Ziel des ersten Zugs');
   } finally {
-    globalThis.window.yuvomi = prevYuvomi;
+    globalThis.window.yuvomi = prevMochi;
     delete globalThis.__apiStub;
   }
 });
@@ -409,8 +409,8 @@ test('Verschieben: gelingt der erste Zug und scheitert der zweite, bleibt das Zi
   meals.state.meals = [meal];
   const { calls, put } = gatedPut();
   globalThis.__apiStub = { put };
-  const prevYuvomi = globalThis.window.yuvomi;
-  globalThis.window.yuvomi = { ...prevYuvomi, showToast: () => {} };
+  const prevMochi = globalThis.window.yuvomi;
+  globalThis.window.yuvomi = { ...prevMochi, showToast: () => {} };
   try {
     const first = meals.moveMeal(5, '2026-10-06', 'lunch', { rerender: () => {} });
     const second = meals.moveMeal(5, '2026-10-07', 'dinner', { rerender: () => {} });
@@ -422,7 +422,7 @@ test('Verschieben: gelingt der erste Zug und scheitert der zweite, bleibt das Zi
     await second;
     assert.deepEqual([meal.date, meal.meal_type], ['2026-10-06', 'lunch'], 'dort steht sie auch auf dem Server');
   } finally {
-    globalThis.window.yuvomi = prevYuvomi;
+    globalThis.window.yuvomi = prevMochi;
     delete globalThis.__apiStub;
   }
 });

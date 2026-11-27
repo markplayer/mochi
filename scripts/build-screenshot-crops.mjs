@@ -1,5 +1,5 @@
 /**
- * Ausschnitte der Screenshots - Yuvomi
+ * Ausschnitte der Screenshots - Mochi
  *
  * Die Startseite (docs/index.html, Sektion "Alles greift ineinander") zeigt je
  * Verbindung zwei Ausschnitte aus Telefonaufnahmen: wo etwas passiert und wo

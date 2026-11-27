@@ -347,13 +347,13 @@ test('Leser: plainText und die Sprachbloecke (erfundene Faelle)', () => {
   assert.equal(plainText('<<b>x</b>'), 'x', 'ein verschachteltes < laesst kein Tag stehen');
   assert.equal(plainText('Text <ohne Ende'), 'Text', 'ein offenes Tag nimmt den Rest mit');
   const blocks = copyBlocks([
-    '<div class="copy" lang="de" data-title="T - Yuvomi" dir="ltr">',
+    '<div class="copy" lang="de" data-title="T - Mochi" dir="ltr">',
     '  <h1 data-key="a.title">Titel</h1> lose <p data-key="a.body">Satz <b>fett</b></p>',
     '</div>',
-    '<div class="copy" lang="en" data-title="E - Yuvomi"><h1 data-key="a.title">Title</h1></div>',
+    '<div class="copy" lang="en" data-title="E - Mochi"><h1 data-key="a.title">Title</h1></div>',
   ].join('\n'));
-  assert.deepEqual(blocks.de, { title: 'T - Yuvomi', keys: [{ key: 'a.title', text: 'Titel' }, { key: 'a.body', text: 'Satz fett' }], loose: 'lose' });
-  assert.deepEqual(blocks.en, { title: 'E - Yuvomi', keys: [{ key: 'a.title', text: 'Title' }], loose: '' });
+  assert.deepEqual(blocks.de, { title: 'T - Mochi', keys: [{ key: 'a.title', text: 'Titel' }, { key: 'a.body', text: 'Satz fett' }], loose: 'lose' });
+  assert.deepEqual(blocks.en, { title: 'E - Mochi', keys: [{ key: 'a.title', text: 'Title' }], loose: '' });
 });
 
 /** Was jede der beiden Seiten mindestens sagt: Titel, Satz, Aktion. @type {Record<string, string[]>} */
@@ -386,7 +386,7 @@ test('beide statischen Seiten sprechen de und en, und jeder Text ist ein Schlues
         assert.doesNotMatch(expected, /\{\{/, `${key} (${lang}): ein Platzhalter blieb offen`);
         assert.equal(text, expected, `${file} (${lang}): ${key} weicht von ${lang}.json ab`);
       }
-      assert.equal(title, `${valueOf(locales[lang], DOC_TITLE_KEY[file])} - Yuvomi`, `${file} (${lang}): data-title`);
+      assert.equal(title, `${valueOf(locales[lang], DOC_TITLE_KEY[file])} - Mochi`, `${file} (${lang}): data-title`);
     }
     // Der statische <title> ist der englische - der Rueckfall ohne Skript.
     assert.match(html, new RegExp(`<title>${blocks.en.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</title>`), `${file}: <title> ist die englische Fassung`);
@@ -447,11 +447,11 @@ test('das Stylesheet zeigt den Block der Seitensprache, Englisch sonst', () => {
  */
 function runTitle(lang) {
   const blocks = [
-    { lang: 'de', title: 'Browser zu alt - Yuvomi' },
-    { lang: 'en', title: 'Browser too old - Yuvomi' },
+    { lang: 'de', title: 'Browser zu alt - Mochi' },
+    { lang: 'en', title: 'Browser too old - Mochi' },
   ].map((b) => ({ getAttribute: (/** @type {string} */ name) => (name === 'lang' ? b.lang : name === 'data-title' ? b.title : null) }));
   const document = {
-    title: 'Browser too old - Yuvomi',
+    title: 'Browser too old - Mochi',
     documentElement: { lang },
     querySelectorAll: (/** @type {string} */ selector) => (selector === '.copy[data-title]' ? blocks : []),
   };
@@ -460,12 +460,12 @@ function runTitle(lang) {
 }
 
 test('static-page-title.js als Programm: Deutsch fuer de und de-*, sonst Englisch', () => {
-  assert.equal(runTitle('de'), 'Browser zu alt - Yuvomi');
-  assert.equal(runTitle('de-AT'), 'Browser zu alt - Yuvomi');
-  assert.equal(runTitle('en'), 'Browser too old - Yuvomi');
-  assert.equal(runTitle('fr'), 'Browser too old - Yuvomi', 'jede andere Sprache bekommt den englischen Rueckfall');
-  assert.equal(runTitle(''), 'Browser too old - Yuvomi');
-  assert.equal(runTitle('dek'), 'Browser too old - Yuvomi', 'nur de als Sprach-Subtag');
+  assert.equal(runTitle('de'), 'Browser zu alt - Mochi');
+  assert.equal(runTitle('de-AT'), 'Browser zu alt - Mochi');
+  assert.equal(runTitle('en'), 'Browser too old - Mochi');
+  assert.equal(runTitle('fr'), 'Browser too old - Mochi', 'jede andere Sprache bekommt den englischen Rueckfall');
+  assert.equal(runTitle(''), 'Browser too old - Mochi');
+  assert.equal(runTitle('dek'), 'Browser too old - Mochi', 'nur de als Sprach-Subtag');
 });
 
 /* ──────────────────────────────────────────────────────────────────────────

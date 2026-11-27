@@ -1,6 +1,6 @@
 /**
  * Modul: Die Bildmarke (brand-mark)
- * Zweck: EINE Quelle fuer das Yuvomi-Zeichen in der App - die Kachel mit
+ * Zweck: EINE Quelle fuer das Mochi-Zeichen in der App - die Kachel mit
  *        Verlauf und den drei hellen, transluzenten Kreisen.
  * Abhaengigkeiten: keine
  *

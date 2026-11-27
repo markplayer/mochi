@@ -744,7 +744,7 @@ for (const name of Object.keys(PROVIDERS)) {
   });
 
   // ── Aus #1953 und #1957 ───────────────────────────────────────────────────
-  test(`${name} [${ZONE}] Sekunden im eingelesenen Start: Regel in Yuvomi geaendert, das Echo laesst die Zeile`, async () => {
+  test(`${name} [${ZONE}] Sekunden im eingelesenen Start: Regel in Mochi geaendert, das Echo laesst die Zeile`, async () => {
     const p = provider(name);
     p.seedForeign({ start: '2035-01-15T14:00:30', end: '2035-01-15T15:00:30', rrule: 'FREQ=MONTHLY' });
     await p.sync();

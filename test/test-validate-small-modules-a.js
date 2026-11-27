@@ -579,7 +579,7 @@ const FRONTEND_CALLS = [
   ['admin-permissions.js save member', 'PUT', '/api/v1/permissions', '/user/:userId', { params: { userId: '5' }, body: { modules: {}, widgets: {}, capabilities: {} } }],
   // public/settings/pages/admin-email.js through public/api.js
   ['admin-email.js load', 'GET', '/api/v1/email', '/config', {}],
-  ['admin-email.js save', 'PUT', '/api/v1/email', '/config', { body: { host: 'smtp.example', secure: 'starttls', user: 'me', fromAddress: 'yuvomi@nas', fromName: 'Yuvomi', port: 587, pass: 'secret' } }],
+  ['admin-email.js save', 'PUT', '/api/v1/email', '/config', { body: { host: 'smtp.example', secure: 'starttls', user: 'me', fromAddress: 'yuvomi@nas', fromName: 'Mochi', port: 587, pass: 'secret' } }],
   ['admin-email.js save all env-locked', 'PUT', '/api/v1/email', '/config', { body: {} }],
   ['admin-email.js test', 'POST', '/api/v1/email', '/test', { body: {} }],
   ['api.js test with recipient', 'POST', '/api/v1/email', '/test', { body: { to: 'me@example' } }],

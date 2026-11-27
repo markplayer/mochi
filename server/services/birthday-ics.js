@@ -4,7 +4,7 @@ import { escapeICSText, foldLine, emptyFeed, findUserIdByFeedToken as sharedFind
 import { eventTitle, nameDayEventTitle } from './birthdays.js';
 import { resolveHouseholdFormats, translate } from '../utils/i18n.js';
 
-const PRODID = '-//Yuvomi//Birthdays//EN';
+const PRODID = '-//Mochi//Birthdays//EN';
 
 export function buildBirthdayFeed(database, now = new Date()) {
   const { locale } = resolveHouseholdFormats(database);

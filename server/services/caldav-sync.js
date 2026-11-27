@@ -70,7 +70,7 @@ function buildCalDAVICS(event, householdZone = null) {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Yuvomi//CalDAV Sync//EN',
+    'PRODID:-//Mochi//CalDAV Sync//EN',
   ];
   // RFC 5545: ein TZID-Parameter braucht sein VTIMEZONE im selben VCALENDAR,
   // und zwar bevor es benutzt wird.
@@ -1278,7 +1278,7 @@ async function runSync({ createClient } = {}) {
   // Migration hat alle bearbeiteten Zeilen geschuetzt, weil sie eine
   // eingebrannte Farbe von einer bewusst gewaehlten nicht trennen konnte: sie
   // sah nur die Zeile. Der Sync sieht mehr. Seit #897/#899 schreibt der
-  // Ausgang eine in Yuvomi gewaehlte Farbe als COLOR-Zeile auf den Server, und
+  // Ausgang eine in Mochi gewaehlte Farbe als COLOR-Zeile auf den Server, und
   // der Inbound liest sie als Eigenfarbe - eine Farbe, die dem Termin wirklich
   // gehoert, steht also am VEVENT. Fehlt dort die COLOR-Zeile und ist der
   // gespeicherte Wert genau die Farbe eines Kalenders DIESES Kontos, bleibt als
@@ -1423,7 +1423,7 @@ async function runSync({ createClient } = {}) {
       const coloredUids = new Set();
       const changedIds = new Set();
 
-      // Inbound sync: CalDAV → Yuvomi
+      // Inbound sync: CalDAV → Mochi
       let accountEventCount = 0;
       let accountChangedCount = 0;
       let processedObjects = 0; // Zähler für den Event-Loop-Yield (#519)
@@ -1635,7 +1635,7 @@ async function runSync({ createClient } = {}) {
                 //
                 // DIE MARKE `series_authored` (#1935) faellt, wenn hier ein
                 // anderer Start oder eine andere Regel in die Zeile kommt, als
-                // dort stand - auch der ausgerichtete Start, den Yuvomi selbst
+                // dort stand - auch der ausgerichtete Start, den Mochi selbst
                 // hinaufgegeben hat (services/outbound-dtstart.js).
                 //
                 // AUSSER BEIM ECHO DES EIGENEN PUSHS (#1956,
@@ -1819,7 +1819,7 @@ async function runSync({ createClient } = {}) {
         log.error(`Outbound changes failed for account ${account.id}:`, err.message);
       }
 
-      // Outbound sync: Yuvomi → CalDAV (events with target_caldav_account_id)
+      // Outbound sync: Mochi → CalDAV (events with target_caldav_account_id)
       const uploaded = await uploadWaitingEvents(client, account, serverCalendars, { stop });
       accountEventCount   += uploaded;
       accountChangedCount += uploaded;

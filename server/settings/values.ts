@@ -48,7 +48,7 @@ export function parseMealTypeNames(raw: string | null): Record<string, string> {
 }
 
 export const DEFAULT_CURRENCY = 'EUR';
-export const DEFAULT_APP_NAME = 'Yuvomi';
+export const DEFAULT_APP_NAME = 'Mochi';
 
 export const VALID_DATE_FORMATS = ['mdy', 'dmy', 'ymd', 'mdy_dot', 'dmy_dot', 'dmy_slash', 'dmy_dash', 'ymd_dot', 'ymd_slash'];
 // The default follows the other European defaults (EUR, 24h) and the client's

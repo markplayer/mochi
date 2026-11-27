@@ -104,8 +104,8 @@ function undecryptableBackupError(handle: DbHandle, cause: unknown): ReasonedErr
       'Backup file could not be read: it has no plain SQLite header, so it is likely encrypted - '
       + 'and DB_ENCRYPTION_KEY is not set on this instance, so there is nothing to decrypt it with. '
       + 'A backup carries the encryption of the instance that wrote it: set DB_ENCRYPTION_KEY to '
-      + "that instance's key and restart Yuvomi, then restore again. If the file was never "
-      + 'encrypted, it is not a valid Yuvomi database.',
+      + "that instance's key and restart Mochi, then restore again. If the file was never "
+      + 'encrypted, it is not a valid Mochi database.',
       'own_key_missing',
       cause
     );
@@ -117,11 +117,11 @@ function undecryptableBackupError(handle: DbHandle, cause: unknown): ReasonedErr
     + 'line: `scripts/restore-backup.js <file> --backup-key-stdin`, with the key on stdin). It is used only for '
     + "this restore - the backup is re-encrypted with this instance's own key and the entered key "
     + 'is not stored. Do NOT just set DB_ENCRYPTION_KEY to that installation\'s key and restart: '
-    + "this instance's own database is encrypted with the key it has now, so after the swap Yuvomi "
+    + "this instance's own database is encrypted with the key it has now, so after the swap Mochi "
     + 'would not start at all and this dialog would be out of reach. The manual route, which '
-    + 'replaces the database file and sets the key together with Yuvomi stopped, is under '
+    + 'replaces the database file and sets the key together with Mochi stopped, is under '
     + '"CLI / Docker Compose restore" on this page. If both installations really do have the same '
-    + 'key, the file is not a Yuvomi database.',
+    + 'key, the file is not a Mochi database.',
     'backup_key_required',
     cause
   );
@@ -196,7 +196,7 @@ function unreadableBackupError(handle: DbHandle, encrypted: boolean, cause: unkn
     // Ohne Grund (#1909): die Ursache steht nur im Stack, und den schreibt die
     // Route nur fuer Fehler ohne `reason` ins Log - die Seite zeigt dazu den
     // allgemeinen Satz, der auf das Server-Log zeigt.
-    return new Error('Backup file is not a valid Yuvomi database.', { cause });
+    return new Error('Backup file is not a valid Mochi database.', { cause });
   }
   if (code === 'SQLITE_NOTADB') return undecryptableBackupError(handle, cause);
 
@@ -281,7 +281,7 @@ function assertBackupIntact(handle: DbHandle, candidate: SqliteDatabase, encrypt
 
 /**
  * Ein Backup pruefen, ohne es einzuspielen: dieselbe Validierung wie vor jedem
- * Restore (lesbar mit dem eigenen Schluessel, Integritaet, Yuvomi-Schema, keine
+ * Restore (lesbar mit dem eigenen Schluessel, Integritaet, Mochi-Schema, keine
  * neuere Version). Liefert die Schema-Version; wirft mit derselben Meldung wie
  * der Restore.
  */
@@ -381,16 +381,16 @@ export function validateBackupFile(handle: DbHandle, sourcePath: string): number
       WHERE type = 'table' AND name = 'schema_migrations'
     `).get();
     if (!row) {
-      throw restoreError('Backup file is not a valid Yuvomi database.', 'backup_not_yuvomi');
+      throw restoreError('Backup file is not a valid Mochi database.', 'backup_not_yuvomi');
     }
-    // Backup aus einer neueren Yuvomi-Version: ablehnen, bevor irgendetwas
+    // Backup aus einer neueren Mochi-Version: ablehnen, bevor irgendetwas
     // kopiert wird. Eingespielt liefe diese App stumm gegen ein Schema, das
     // sie nicht kennt; der richtige erste Schritt ist das Update.
     const unknown = unknownMigrationVersions(candidate);
     if (unknown.length > 0) {
       throw restoreError(
-        `Backup was written by a newer Yuvomi (schema v${unknown[unknown.length - 1]}; this ` +
-        `version knows up to v${latestKnownVersion()}). Update Yuvomi first, then restore.`,
+        `Backup was written by a newer Mochi (schema v${unknown[unknown.length - 1]}; this ` +
+        `version knows up to v${latestKnownVersion()}). Update Mochi first, then restore.`,
         'backup_newer_version'
       );
     }

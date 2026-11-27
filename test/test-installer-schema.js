@@ -170,7 +170,7 @@ const INTENTIONALLY_NOT_IN_INSTALLER = {
   // (#693) wird unter Einstellungen → Haushalt → Integrationen → Immich
   // verbunden, samt Verbindungstest und Vorschau. Ein API-Schlüssel im Wizard
   // hieße, ihn vor der ersten Anmeldung zu erfragen - und Immich läuft bei den
-  // meisten noch gar nicht, wenn Yuvomi installiert wird. Die Env-Variablen
+  // meisten noch gar nicht, wenn Mochi installiert wird. Die Env-Variablen
   // bleiben als zweiter Weg für Setups, die alles deklarativ halten.
   IMMICH_URL: 'In der App unter Haushalt → Integrationen → Immich einzurichten; Env ist der deklarative Zweitweg.',
   // Benachrichtigungskanaele entstehen in der App, lange nach der Installation.
@@ -1271,7 +1271,7 @@ test('das Portainer-App-Template fragt genau ab, was der verlinkte Stack braucht
   const template = JSON.parse(readFileSync(
     new URL('../deploy/portainer/portainer-template.json', import.meta.url), 'utf8'));
   assert.equal(template.type, 3, 'Das Template muss auf den Stack zeigen (type 3), kein eigener Container');
-  assert.equal(template.repository?.url, 'https://github.com/ulsklyc/yuvomi');
+  assert.equal(template.repository?.url, 'https://github.com/markplayer/mochi');
   const stack = readFileSync(new URL(`../${template.repository.stackfile}`, import.meta.url), 'utf8');
   const env = template.env ?? [];
 

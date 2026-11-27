@@ -1,11 +1,11 @@
-# Yuvomi with automatic HTTPS (Caddy example)
+# Mochi with automatic HTTPS (Caddy example)
 
 > **Example, not tested in CI.** Like `nginx.conf.example`, this directory is a
 > starting point you adapt to your own setup. The project's tests do not start it,
 > issue a certificate or check it against new Caddy releases. Dependabot keeps the
 > pinned Caddy image current.
 
-This optional Docker Compose deployment runs Yuvomi behind Caddy. Caddy obtains a
+This optional Docker Compose deployment runs Mochi behind Caddy. Caddy obtains a
 Let's Encrypt certificate, redirects HTTP to HTTPS and renews the certificate
 automatically. The application port is not published on the host.
 
@@ -29,7 +29,7 @@ With carrier-grade NAT or blocked inbound ports, use an existing HTTPS tunnel or
 a proxy configured for DNS-01 validation. DNS-01 also supports internal-only
 services with a real domain, without exposing the service to the internet.
 The stock Caddy image in this example does not include DNS provider plugins.
-Do not put a broad DNS management token into Yuvomi's `.env` for this example.
+Do not put a broad DNS management token into Mochi's `.env` for this example.
 
 ## Configure and start
 
@@ -95,7 +95,7 @@ keys. Keep it across container replacement and include it in protected backups.
 The `caddy_config` volume holds Caddy's saved configuration. `docker compose down`
 preserves these volumes; **`down -v` deletes them**. Do not repeatedly delete the
 certificate storage to retry issuance; that can consume Let's Encrypt rate limits.
-Yuvomi's database backups do not include Caddy's volumes or the database encryption
+Mochi's database backups do not include Caddy's volumes or the database encryption
 key. Certificate renewal is handled by the running proxy; no cron job is needed.
 
 References: [Caddy automatic HTTPS](https://caddyserver.com/docs/automatic-https),

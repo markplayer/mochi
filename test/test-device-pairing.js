@@ -280,7 +280,7 @@ test('ein Code, der keine Zeichenkette ist, weist das Dokument ab, ohne einen Co
   // Bis #2810 (Gruppe 12a) dieselbe Absage wie ein falscher Code
   // (`invalid_pairing_code`). Jetzt die Absage des Dokuments: die App schickt den
   // Code immer als Text, ein anderer Typ ist ein Fehler der App, kein Urteil ueber
-  // einen Code (YuvomiPairingRedeemer.swift liest nur `invalid_pairing_code`).
+  // einen Code (MochiPairingRedeemer.swift liest nur `invalid_pairing_code`).
   const { session } = await member();
   const { code: real } = await issue(session);
   for (const [code, rule] of [[undefined, 'required'], [null, 'type'], [42, 'type'], [{ toString: null }, 'type'], [['AAAAACCCCC'], 'type']]) {

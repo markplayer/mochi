@@ -17,7 +17,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
-const REPO = 'ulsklyc/yuvomi';
+const REPO = 'markplayer/mochi';
 const DOCS = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'docs');
 const HTML_FILES = [resolve(DOCS, 'index.html'), resolve(DOCS, 'install.html')];
 

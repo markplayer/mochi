@@ -263,7 +263,7 @@ test('a browser below the floor lands on /browser-too-old.html in its language, 
         .filter((el) => getComputedStyle(el).display !== 'none')
         .map((el) => ({ lang: el.getAttribute('lang'), title: el.querySelector('h1')?.textContent?.trim() })));
       assert.deepEqual(visible, [{ lang: shown, title: LOCALES[shown].browserTooOld.title }], `${locale}: sichtbar ist genau der Block der Seitensprache`);
-      assert.equal(await page.title(), `${LOCALES[shown].browserTooOld.pageTitle} - Yuvomi`, `${locale}: <title> in der Seitensprache`);
+      assert.equal(await page.title(), `${LOCALES[shown].browserTooOld.pageTitle} - Mochi`, `${locale}: <title> in der Seitensprache`);
       if (locale === 'de') {
         await page.evaluate(AXE_SOURCE);
         const violations = await page.evaluate(async () => {

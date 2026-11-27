@@ -126,12 +126,12 @@ db.prepare("INSERT INTO birthdays (name, birth_date, created_by) VALUES ('Feeds 
 
 /** Per feed: address, token column, module, file name of the answer. */
 const FEEDS = [
-  { feed: 'calendar', column: 'calendar_feed_token', module: 'calendar', file: 'yuvomi.ics' },
-  { feed: 'birthdays', column: 'birthday_feed_token', module: 'calendar', file: 'yuvomi-birthdays.ics' },
-  { feed: 'inventory-deadlines', column: 'inventory_deadlines_feed_token', module: 'inventory', file: 'yuvomi-inventory-deadlines.ics' },
-  { feed: 'cycle', column: 'cycle_feed_token', module: 'health', file: 'yuvomi-cycle.ics' },
-  { feed: 'schedule', column: 'schedule_feed_token', module: 'schedule', file: 'yuvomi-schedule.ics' },
-  { feed: 'waste', column: 'waste_feed_token', module: 'waste', file: 'yuvomi-waste.ics' },
+  { feed: 'calendar', column: 'calendar_feed_token', module: 'calendar', file: 'mochi.ics' },
+  { feed: 'birthdays', column: 'birthday_feed_token', module: 'calendar', file: 'mochi-birthdays.ics' },
+  { feed: 'inventory-deadlines', column: 'inventory_deadlines_feed_token', module: 'inventory', file: 'mochi-inventory-deadlines.ics' },
+  { feed: 'cycle', column: 'cycle_feed_token', module: 'health', file: 'mochi-cycle.ics' },
+  { feed: 'schedule', column: 'schedule_feed_token', module: 'schedule', file: 'mochi-schedule.ics' },
+  { feed: 'waste', column: 'waste_feed_token', module: 'waste', file: 'mochi-waste.ics' },
 ];
 const owner = insertUser();
 const denied = insertUser();
@@ -261,7 +261,7 @@ test('/api/v1/birthdays/feed: the three routes answer as before, anonymous 401',
   const read = await call(SERVER, '/api/v1/birthdays/feed?x=1&x=2', { token: MEMBER });
   assert.equal(read.text, JSON.stringify({ data: { token: data.token, url: data.url } }));
   // The token it handed out opens the feed.
-  assertCalendar(await call(FEEDS_BASE, `/feed/birthdays/${data.token}.ics`), 'yuvomi-birthdays.ics', 'regenerated token');
+  assertCalendar(await call(FEEDS_BASE, `/feed/birthdays/${data.token}.ics`), 'mochi-birthdays.ics', 'regenerated token');
 
   const cleared = await call(SERVER, '/api/v1/birthdays/feed', { method: 'DELETE', token: MEMBER });
   assert.equal(cleared.status, 200);

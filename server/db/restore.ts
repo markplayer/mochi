@@ -93,7 +93,7 @@ function foreignKeyReadError(cause: unknown, { keyProven = false }: { keyProven?
       'Backup file could not be decrypted with the backup key you entered. It has to be exactly '
       + 'the DB_ENCRYPTION_KEY of the installation that wrote this backup - every character counts, '
       + 'including spaces at either end. Nothing on this instance was changed. If the key is right, '
-      + 'the file is not a Yuvomi database or was cut short before it got here.',
+      + 'the file is not a Mochi database or was cut short before it got here.',
       'backup_key_wrong',
       cause
     );
@@ -151,7 +151,7 @@ async function rekeyForeignBackup(handle: DbHandle, sourcePath: string, oldKey: 
       'A backup key was given, but DB_ENCRYPTION_KEY is not set on this instance. A restore with a '
       + "backup key re-encrypts the backup with this instance's own key; without one it would have "
       + 'to be stored decrypted, and this restore refuses that. Set DB_ENCRYPTION_KEY on this '
-      + 'instance (for example to a value from `openssl rand -hex 32`) and restart Yuvomi - its '
+      + 'instance (for example to a value from `openssl rand -hex 32`) and restart Mochi - its '
       + 'current database is encrypted with it on that start - then restore again with the backup '
       + 'key. Nothing on this instance was changed.',
       'own_key_missing'
@@ -257,7 +257,7 @@ async function waitForQuietOrGiveUp(handle: DbHandle): Promise<void> {
   if (quiet) return;
   const seconds = Math.round(restoreWaitTimeoutMs() / 1000);
   throw restoreError(
-    `Yuvomi is still busy: a sync, a backup or a request had not finished after ${seconds} seconds, `
+    `Mochi is still busy: a sync, a backup or a request had not finished after ${seconds} seconds, `
     + 'so the restore did not start. Nothing on this instance was changed. Try again in a moment.',
     'restore_busy'
   );
@@ -326,7 +326,7 @@ async function restoreFromFileUnlocked(handle: DbHandle, sourcePath: string, { b
       `Backup file ${sourcePath} is the active database itself (DB_PATH). Restoring it onto itself `
       + 'would drop the changes that are still only in its write-ahead log. Nothing on this instance '
       + 'was changed. Restore a backup file instead - download one under Settings, Backup, or copy '
-      + 'the database file while Yuvomi is stopped.'
+      + 'the database file while Mochi is stopped.'
     );
   }
   const oldKey = backupKeyBytes(backupKey);
@@ -514,8 +514,8 @@ async function adoptDatabaseAttributes(handle: DbHandle, filePath: string): Prom
         throw new Error(
           `Could not give ${filePath} the owner of the current database (uid ${previous.uid}, gid `
           + `${previous.gid}; it belongs to uid ${staged.uid}, gid ${staged.gid}): ${(err as { code?: unknown } | null)?.code ?? err}. `
-          + 'Yuvomi would not be able to write the restored database. Nothing on this instance was '
-          + 'changed. Run the restore as the user Yuvomi runs as, or as root.',
+          + 'Mochi would not be able to write the restored database. Nothing on this instance was '
+          + 'changed. Run the restore as the user Mochi runs as, or as root.',
           { cause: err }
         );
       }
@@ -833,8 +833,8 @@ function rollbackFailedError(handle: DbHandle, restoreErr: Error, rollbackErr: E
   ];
   if (swapped && !rolledBack && rollbackPath) {
     lines.push(
-      `The database from before the restore is kept at ${rollbackPath}. Stop Yuvomi, move that file `
-      + `to ${handle.dbPath} (and delete ${handle.dbPath}-wal and ${handle.dbPath}-shm if they exist), then start Yuvomi again.`
+      `The database from before the restore is kept at ${rollbackPath}. Stop Mochi, move that file `
+      + `to ${handle.dbPath} (and delete ${handle.dbPath}-wal and ${handle.dbPath}-shm if they exist), then start Mochi again.`
     );
   } else if (swapped && !rolledBack) {
     lines.push(
@@ -842,9 +842,9 @@ function rollbackFailedError(handle: DbHandle, restoreErr: Error, rollbackErr: E
       + `Delete ${handle.dbPath} (with ${handle.dbPath}-wal and ${handle.dbPath}-shm) to start as a fresh instance, or restore another backup.`
     );
   } else if (rolledBack) {
-    lines.push(`The database from before the restore is back at ${handle.dbPath}, but it could not be opened again. Restart Yuvomi.`);
+    lines.push(`The database from before the restore is back at ${handle.dbPath}, but it could not be opened again. Restart Mochi.`);
   } else {
-    lines.push(`The restore never replaced ${handle.dbPath}; the database there is the one from before, but it could not be opened again. Restart Yuvomi.`);
+    lines.push(`The restore never replaced ${handle.dbPath}; the database there is the one from before, but it could not be opened again. Restart Mochi.`);
   }
   return new Error(lines.join(' '), { cause: restoreErr });
 }

@@ -63,7 +63,7 @@ function buildVEvent(occurrence, dtstamp, locale) {
   return lines.map(foldLine);
 }
 
-const PRODID = '-//Yuvomi//Waste Collection Feed//DE';
+const PRODID = '-//Mochi//Waste Collection Feed//DE';
 
 /**
  * @param {object} conn

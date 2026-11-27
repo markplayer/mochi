@@ -1,6 +1,6 @@
 /**
  * Modul: Install-Hinweis - wann er zaehlt (R24, Critique G6 P2-1)
- * Zweck: Der Hinweis "Yuvomi installieren" wartet auf zwei Klicks
+ * Zweck: Der Hinweis "Mochi installieren" wartet auf zwei Klicks
  *        (INTERACTION_THRESHOLD). Die zwei "Weiter" des Rundgangs waren genau
  *        diese zwei, und der Hinweis sprang mitten in Schritt 3 ueber die
  *        Kapsel, die der Schritt erklaert. Klicks im Rundgang

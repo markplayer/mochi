@@ -1,4 +1,4 @@
-# Yuvomi CLI-Installer - 繁體中文 (zh-Hant)
+# Mochi CLI-Installer - 繁體中文 (zh-Hant)
 # Auto-generiert (Schlüssel identisch zu allen Locales). en = Fallback, de = Referenz.
 # Wird von install.sh gesourct; setzt die englische Basis pro Schlüssel außer Kraft.
 # Punkt-Schlüssel → Variablen mit Unterstrich (MSG_<bereich>_<name>).
@@ -84,7 +84,7 @@ MSG_admin_password="密碼（至少 8 個字元）："
 MSG_admin_confirm="確認密碼："
 MSG_admin_mismatch="兩次輸入的密碼不一致，請重試。"
 MSG_admin_created="管理員帳戶已建立！"
-MSG_admin_ready="  Yuvomi 已就緒！"
+MSG_admin_ready="  Mochi 已就緒！"
 MSG_admin_open="  開啟：%s"
 MSG_admin_exists="管理員帳戶已存在。"
 MSG_admin_failed="建立管理員失敗（HTTP %s）：%s"

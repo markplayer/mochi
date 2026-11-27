@@ -1,7 +1,7 @@
 /**
  * Modul: Feed-Abos (persoenlich)
  * Zweck: Die schreibgeschuetzten ICS-Feeds, mit denen eine Person
- *        Yuvomi-Daten in ihrem eigenen Kalenderprogramm abonniert - der
+ *        Mochi-Daten in ihrem eigenen Kalenderprogramm abonniert - der
  *        Haushaltskalender, Geburtstage, Inventar-Fristen, Zyklus, Schichtplan
  *        und Abholungen. Geburtstage haben ein eigenes Token und werden
  *        unabhaengig von ihren Erinnerungen exportiert.

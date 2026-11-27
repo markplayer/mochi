@@ -1,6 +1,6 @@
 /**
  * Modul: Outlook Calendar Push (Microsoft Graph)
- * Zweck: One-Way-Push Yuvomi → Outlook.com für persönliche Microsoft-Konten
+ * Zweck: One-Way-Push Mochi → Outlook.com für persönliche Microsoft-Konten
  *        (M365 Family / outlook.com). Multi-Account wie caldav_accounts.
  * Abhängigkeiten: server/db.js, server/services/recurrence.js (kein SDK, plain fetch)
  *
@@ -31,7 +31,7 @@ const GRAPH_BASE = 'https://graph.microsoft.com/v1.0';
 // User.Read wird für GET /me (Anzeigename + E-Mail der Konto-Zeile) benötigt.
 const SCOPES = 'offline_access Calendars.ReadWrite User.Read';
 
-// Die Zone, in der Yuvomi seine zonenlosen Wanduhrzeiten meint. Bis v2.27.0 stand
+// Die Zone, in der Mochi seine zonenlosen Wanduhrzeiten meint. Bis v2.27.0 stand
 // hier fest 'Europe/Berlin' - als "Parität mit dem Google-Outbound" begründet,
 // obwohl der schon damals die Zone des Zielkalenders nahm und nur als RÜCKFALL
 // auf `TZ` ging. Ein Haushalt in Toronto schickte seine Termine damit sechs
@@ -526,7 +526,7 @@ function setCalendarEnabled(accountId, calendarId, enabled) {
 const GRAPH_DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
 
 /**
- * Yuvomi-RRULE-Subset → Graph-recurrence ({pattern, range}).
+ * Mochi-RRULE-Subset → Graph-recurrence ({pattern, range}).
  * MONTHLY mit BYDAY degradiert bewusst zum absoluten Monatstag (PoC-Grenze).
  * @param {string} rrule - RRULE-Body (mit oder ohne "RRULE:"-Prefix)
  * @param {string} startDate - 'YYYY-MM-DD' (DTSTART-Datum)
@@ -584,7 +584,7 @@ function rruleToGraphRecurrence(rrule, startDate, tz = outlookTimeZone()) {
   return { pattern, range };
 }
 
-// Yuvomi speichert inklusive Ganztags-Enden; Graph verlangt exklusiv
+// Mochi speichert inklusive Ganztags-Enden; Graph verlangt exklusiv
 // (Mitternacht-zu-Mitternacht) — +1 Tag (Muster google-calendar.js).
 function allDayEndToExclusive(dateStr) {
   if (!dateStr) return null;
@@ -751,8 +751,8 @@ async function fetchRemoteEventStates(calendarId, accessToken, fetchImpl = fetch
  * Pusht je Konto die Kandidatenmenge (Auto-Sync + explizite Ziele) in die
  * Zielkalender, löscht Remote-Events, deren lokales Event aus der Menge
  * gefallen ist (gelöscht, Sichtbarkeit verloren, Auto-Sync deaktiviert), und
- * setzt in Outlook veränderte oder gelöschte Termine auf den Yuvomi-Stand
- * zurück (changeKey-Reconciliation - Yuvomi ist Source of Truth).
+ * setzt in Outlook veränderte oder gelöschte Termine auf den Mochi-Stand
+ * zurück (changeKey-Reconciliation - Mochi ist Source of Truth).
  * Kein Inbound. Konto-Fehler brechen nur das jeweilige Konto ab.
  * @param {{fetchImpl?: typeof fetch}} [options] - fetch injizierbar (Tests)
  */
@@ -824,7 +824,7 @@ async function runOutlookSync({ fetchImpl = fetch } = {}) {
       // Drift-Erkennung: je verlinktem Kalender EINMAL id+changeKey listen
       // (eine kleine Anfrage pro Kalender und Lauf). Fehlt ein Event remote,
       // wurde es in Outlook gelöscht; weicht der changeKey ab, wurde es dort
-      // verändert - beides setzt der Push unten auf den Yuvomi-Stand zurück.
+      // verändert - beides setzt der Push unten auf den Mochi-Stand zurück.
       // ------------------------------------------------
       const remoteStates = new Map();
       for (const calId of new Set(linkRows.map((l) => l.outlook_calendar_id))) {
@@ -950,7 +950,7 @@ async function runOutlookSync({ fetchImpl = fetch } = {}) {
             if (!res.ok && res.status !== 404) throw new Error(`HTTP ${res.status} on delete`);
             if (await createRemote(event.id, calendarId, payload, hash)) updated++;
           } else if (remoteMissing) {
-            // In Outlook von Hand gelöscht → Yuvomi ist Source of Truth: neu anlegen.
+            // In Outlook von Hand gelöscht → Mochi ist Source of Truth: neu anlegen.
             if (await createRemote(event.id, calendarId, payload, hash)) updated++;
           } else if (link.content_hash !== hash || remoteDrifted) {
             let written;

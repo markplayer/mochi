@@ -62,7 +62,7 @@ function promptPassword(question) {
 }
 
 async function main() {
-  console.log('\n=== Yuvomi Setup ===\n');
+  console.log('\n=== Mochi Setup ===\n');
 
   // Prüfen ob bereits Admin vorhanden
   const existingAdmin = db.get()
@@ -129,7 +129,7 @@ async function main() {
     console.log(`  Display name: ${displayName}`);
     console.log(`  Role:         Admin`);
     console.log(`${'─'.repeat(40)}`);
-    console.log(`\n🌐 Yuvomi is available at:\n`);
+    console.log(`\n🌐 Mochi is available at:\n`);
     console.log(`   Local:     http://localhost:${port}`);
     if (host) {
       console.log(`   Network:   http://${host}:${port}`);

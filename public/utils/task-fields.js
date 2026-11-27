@@ -112,7 +112,7 @@ export function canEditTaskDefinition(task, parent = null, viewer = {}) {
  * Wird diese Aufgabe nur in einer anderen App abgehakt? (#2506, #2515)
  *
  * Spiegelt die Serverregel (`continuesForeignSeries`): eine Serie aus iOS
- * Erinnerungen oder Tasks.org fuehrt Yuvomi weiter, wenn ihre Regel abbildbar
+ * Erinnerungen oder Tasks.org fuehrt Mochi weiter, wenn ihre Regel abbildbar
  * war (der Abruf hat sie dann als Serie eingelesen) und sie hier noch eine
  * Serie mit Faelligkeit ist. Sonst antwortet das Abhaken mit
  * `task_foreign_series`, und die Oberflaeche sagt das, bevor jemand es
@@ -126,7 +126,7 @@ export function repeatsElsewhere(task) {
 
 /**
  * Dieselbe Frage wie `foreignRuleFitsDue` im Server: eine Monatsserie am 29.
- * bis 31. und eine Jahresserie am 29. Februar klemmt Yuvomi, RFC 5545 nicht;
+ * bis 31. und eine Jahresserie am 29. Februar klemmt Mochi, RFC 5545 nicht;
  * ein Ende gilt nur als reines Datum an einer Serie ohne Uhrzeit.
  */
 function foreignRuleFitsDue(rule, dueDate, dueTime = null) {

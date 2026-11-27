@@ -1,4 +1,4 @@
-# Releasing Yuvomi
+# Releasing Mochi
 
 This is the public version of the release procedure. It exists for two readers: a contributor who
 wants to know what happens between "merged" and "the image updated on my NAS", and whoever cuts the
@@ -9,7 +9,7 @@ first release of a fork under the clause in [CONTRIBUTING.md](../CONTRIBUTING.md
 A release is a tag `vX.Y.Z` on this repository. Everything downstream hangs on that tag:
 
 - `docker-publish.yml` runs on every `v*` tag, from any branch, and pushes the multi-arch image
-  to `ghcr.io/ulsklyc/yuvomi` and to the legacy mirror `ghcr.io/ulsklyc/oikos` (the mirror must
+  to `ghcr.io/markplayer/mochi` and to the legacy mirror `ghcr.io/ulsklyc/oikos` (the mirror must
   stay: installations from before the rename pull it and are updated through it).
 - `release-assets.yml` is started by hand right after the GitHub release was created as a
   **draft** (GitHub runs no workflow for a draft's `created` event, so there is no automatic
@@ -30,11 +30,11 @@ A release is a tag `vX.Y.Z` on this repository. Everything downstream hangs on t
   the workflow token fires no `published` run of its own, so that job starts this one explicitly.
 - TrueNAS picks up the new image tag on its own; the Unraid template points at `latest`.
 - Three packages live in repositories of their own and follow the release without a trigger
-  from here. The Home Assistant app (`ulsklyc/yuvomi-home-assistant`) builds on the image: a
+  from here. The Home Assistant app (`markplayer/mochi-home-assistant`) builds on the image: a
   Renovate pull request moves its `FROM` tag once the image exists, and after the merge that
-  repository builds its own per-architecture images. The YunoHost package (`ulsklyc/yuvomi_ynh`)
+  repository builds its own per-architecture images. The YunoHost package (`markplayer/mochi_ynh`)
   opens a daily bump pull request with the asset URL and its checksum, taken only after
-  `gh attestation verify` passed. The iOS app (`ulsklyc/yuvomi-ios`) reads the OpenAPI document
+  `gh attestation verify` passed. The iOS app (`markplayer/mochi-ios`) reads the OpenAPI document
   of the newest release once a day, from the tag's source tree: it loads `server/openapi.js`
   with nothing installed, so that file and what it imports must not need `node_modules`.
 
@@ -137,9 +137,9 @@ the last tag is an interface release.
     it:
 
     ```bash
-    gh release create vX.Y.Z --repo ulsklyc/yuvomi --title "vX.Y.Z" --notes-file <file> --draft
-    gh release view vX.Y.Z --repo ulsklyc/yuvomi --json body --jq .body
-    gh workflow run release-assets.yml --repo ulsklyc/yuvomi --ref vX.Y.Z -f tag=vX.Y.Z
+    gh release create vX.Y.Z --repo markplayer/mochi --title "vX.Y.Z" --notes-file <file> --draft
+    gh release view vX.Y.Z --repo markplayer/mochi --json body --jq .body
+    gh workflow run release-assets.yml --repo markplayer/mochi --ref vX.Y.Z -f tag=vX.Y.Z
     ```
 
     The job runs **at the tag** (`--ref vX.Y.Z`), not at `main`, and refuses any other ref: the
@@ -150,9 +150,9 @@ the last tag is an interface release.
     Wait for the job and check that the release came out of draft with both files on it:
 
     ```bash
-    gh run list --repo ulsklyc/yuvomi --workflow=release-assets.yml --limit 1
-    gh run watch <run-id> --repo ulsklyc/yuvomi --exit-status
-    gh release view vX.Y.Z --repo ulsklyc/yuvomi --json assets,isDraft
+    gh run list --repo markplayer/mochi --workflow=release-assets.yml --limit 1
+    gh run watch <run-id> --repo markplayer/mochi --exit-status
+    gh release view vX.Y.Z --repo markplayer/mochi --json assets,isDraft
     ```
 
     Expected: `isDraft: false`, assets `yuvomi-X.Y.Z-dist.tar.gz` and `SHA256SUMS`. A release that
@@ -163,15 +163,15 @@ the last tag is an interface release.
     from an empty directory:
 
     ```bash
-    gh release download vX.Y.Z --repo ulsklyc/yuvomi --pattern 'yuvomi-*-dist.tar.gz' --pattern SHA256SUMS
+    gh release download vX.Y.Z --repo markplayer/mochi --pattern 'yuvomi-*-dist.tar.gz' --pattern SHA256SUMS
     sha256sum -c SHA256SUMS
-    gh attestation verify yuvomi-X.Y.Z-dist.tar.gz -R ulsklyc/yuvomi
+    gh attestation verify yuvomi-X.Y.Z-dist.tar.gz -R markplayer/mochi
     ```
 
-    YunoHost's daily bump PR (`ulsklyc/yuvomi_ynh`) and the Proxmox script pick the asset up from
+    YunoHost's daily bump PR (`markplayer/mochi_ynh`) and the Proxmox script pick the asset up from
     there. The asset job also starts `corpus.yml`, which attaches `yuvomi-X.Y.Z-corpus.db` (plus
     `.sha256`) when the release changes the database schema or is a foundation release; check it
-    with `gh run list --repo ulsklyc/yuvomi --workflow=corpus.yml --limit 1`. A red run does not
+    with `gh run list --repo markplayer/mochi --workflow=corpus.yml --limit 1`. A red run does not
     touch the release; the restore drill names the missing database. Then look the Umbrel PR up rather than
     assuming a number - the workflow renames the open PR if there is one and opens a new one only
     once the previous one was merged:

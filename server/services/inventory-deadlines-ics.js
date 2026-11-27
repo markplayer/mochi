@@ -72,7 +72,7 @@ function buildTrackedDateVEvent(row, dtstamp, locale) {
   return lines.map(foldLine);
 }
 
-const PRODID = '-//Yuvomi//Inventory Deadlines Feed//DE';
+const PRODID = '-//Mochi//Inventory Deadlines Feed//DE';
 
 function buildInventoryDeadlinesFeed(conn, now = new Date()) {
   const rows = conn.prepare(`

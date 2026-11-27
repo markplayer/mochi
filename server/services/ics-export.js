@@ -259,7 +259,7 @@ function buildVEvent(
   }
   if (ev.all_day) {
     lines.push(`DTSTART;VALUE=DATE:${formatDate(dtstart)}`);
-    // DTEND ist exklusiv: Yuvomi speichert das letzte sichtbare Datum → +1 Tag.
+    // DTEND ist exklusiv: Mochi speichert das letzte sichtbare Datum → +1 Tag.
     const endKey = dtende || dtstart;
     lines.push(`DTEND;VALUE=DATE:${addDaysDateKey(endKey, 1)}`);
   } else if (usesTzid(ev)) {
@@ -290,7 +290,7 @@ function buildVEvent(
   lines.push(`SUMMARY:${escapeICSText(summary)}`);
   if (ev.description) lines.push(`DESCRIPTION:${escapeICSText(ev.description)}`);
   if (ev.location) lines.push(`LOCATION:${escapeICSText(ev.location)}`);
-  // Vom Anbieter abgesagt (#2499): der Abonnent erfaehrt es wie Yuvomi.
+  // Vom Anbieter abgesagt (#2499): der Abonnent erfaehrt es wie Mochi.
   if (ev.provider_status === 'CANCELLED') lines.push('STATUS:CANCELLED');
   // rruleLine statt Handarbeit: eine eingelesene Serie bringt ihr `RRULE:` schon
   // mit, ein blindes Praefix erzeugte `RRULE:RRULE:FREQ=...` und liess strikte
@@ -318,7 +318,7 @@ function buildVEvent(
   return lines.map(foldLine);
 }
 
-const CALENDAR_FEED_PRODID = '-//Yuvomi//Calendar Feed//DE';
+const CALENDAR_FEED_PRODID = '-//Mochi//Calendar Feed//DE';
 
 function buildFeed(conn, userId, now = new Date(), tz = householdTimeZone(conn), options = {}) {
   const windowStart = new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000)
@@ -328,7 +328,7 @@ function buildFeed(conn, userId, now = new Date(), tz = householdTimeZone(conn),
     ? `AND ${localCalendarIdSql()} = ? AND ${visibleWhere('events', 'e', 'NULL')}`
     : '';
   const calendarFilterParams = options.localCalendarId ? [options.localCalendarId] : [];
-  const calendarName = options.calendarName || 'Yuvomi';
+  const calendarName = options.calendarName || 'Mochi';
 
   // Not the visibility rule of GET /api/v1/calendar: this feed only drops other
   // members' unshared ICS subscriptions (icsSubscriptionVisibleWhere() below)
@@ -507,7 +507,7 @@ function emptyFeed({ prodId, calendarName, timeZone = null }) {
 
 /** The personal feed of `buildFeed()` without its events (#2615). */
 function buildEmptyFeed(conn, tz = householdTimeZone(conn)) {
-  return emptyFeed({ prodId: CALENDAR_FEED_PRODID, calendarName: 'Yuvomi', timeZone: resolveFeedZone(tz) });
+  return emptyFeed({ prodId: CALENDAR_FEED_PRODID, calendarName: 'Mochi', timeZone: resolveFeedZone(tz) });
 }
 
 function buildCalendarFeed(conn, calendarId, now = new Date(), tz = householdTimeZone(conn)) {

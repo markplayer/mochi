@@ -343,7 +343,7 @@ function deactivate(database, userId) {
   //     `endPairingCodes()` - das Geheimnis hat nur das Geraet.
   //   - Zugangsdaten des HAUSHALTS zu fremden Diensten (CalDAV/CardDAV, DMS,
   //     Outlook, Rezept-Anbieter, Haushaltskanaele): sie oeffnen nichts in
-  //     Yuvomi und gehoeren nicht dem Konto. Das Outlook-Konto verliert unten
+  //     Mochi und gehoeren nicht dem Konto. Das Outlook-Konto verliert unten
   //     seinen Eigentuemer.
   // `npm run test:user-traces-guard` haelt die Liste der Spalten fest, die ein
   // Geheimnis tragen: eine neue ist rot, bis hier steht, was mit ihr geschieht.

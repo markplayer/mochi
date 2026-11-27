@@ -16,13 +16,13 @@ import { compareVersions, isNewerVersion, displayVersion, releasesNewForMe, chan
 test('parseReleaseBody keeps release sections and removes GitHub noise', () => {
   const sections = __test.parseReleaseBody(`
 ## Added
-- New dashboard changelog modal ([#455](https://github.com/ulsklyc/yuvomi/pull/455))
+- New dashboard changelog modal ([#455](https://github.com/markplayer/mochi/pull/455))
 - Internal commit 9f4a12bc should not leak
 
 ## Fixed
 - Better widget sizing
 
-Full Changelog: https://github.com/ulsklyc/yuvomi/compare/v1.0.0...v1.1.0
+Full Changelog: https://github.com/markplayer/mochi/compare/v1.0.0...v1.1.0
 Assets
 `);
 
@@ -80,7 +80,7 @@ test('parseReleaseBody haelt einen Vorspann zusammen, der in der Quelle umbricht
   // landete in der Begruendung ("... on iPhone and" / "iPad). Until now ...").
   const sections = __test.parseReleaseBody(`
 ### Foundation
-- **Yuvomi now needs Chrome and Edge 105, Firefox 115 or Safari 15.4 (iOS 15.4 on iPhone and
+- **Mochi now needs Chrome and Edge 105, Firefox 115 or Safari 15.4 (iOS 15.4 on iPhone and
   iPad).** Until now it still started down to Chrome 87, Firefox 79 and Safari 14.1 (iOS 14.5);
   on Chrome 87 to 98 it no longer does.
 - **A lead on one line.** With a reason that
@@ -93,7 +93,7 @@ test('parseReleaseBody haelt einen Vorspann zusammen, der in der Quelle umbricht
 `);
 
   const [wrapped, single, three, open] = sections[0].entries;
-  assert.equal(wrapped.lead, 'Yuvomi now needs Chrome and Edge 105, Firefox 115 or Safari 15.4 (iOS 15.4 on iPhone and iPad).');
+  assert.equal(wrapped.lead, 'Mochi now needs Chrome and Edge 105, Firefox 115 or Safari 15.4 (iOS 15.4 on iPhone and iPad).');
   assert.equal(wrapped.detail, 'Until now it still started down to Chrome 87, Firefox 79 and Safari 14.1 (iOS 14.5); on Chrome 87 to 98 it no longer does.');
   // Der Normalfall bleibt, wie er war: Fortsetzungszeilen gehoeren zur Begruendung.
   assert.deepEqual(single, { lead: 'A lead on one line.', detail: 'With a reason that wraps.' });
@@ -159,7 +159,7 @@ test('changelog router fetches and sanitizes GitHub release JSON', async () => {
     appVersion: '1.2.1',
     now: () => 1000,
     fetchFn: async (url, options) => {
-      assert.match(url, /api\.github\.com\/repos\/ulsklyc\/yuvomi\/releases/);
+      assert.match(url, /api\.github\.com\/repos\/markplayer\/mochi\/releases/);
       assert.equal(options.headers.Accept, 'application/vnd.github+json');
       return {
         ok: true,
@@ -167,7 +167,7 @@ test('changelog router fetches and sanitizes GitHub release JSON', async () => {
           {
             tag_name: 'v1.2.1',
             body: '## Added\n- Live changelog\n\nFull Changelog: https://example.test',
-            html_url: 'https://github.com/ulsklyc/yuvomi/releases/tag/v1.2.1',
+            html_url: 'https://github.com/markplayer/mochi/releases/tag/v1.2.1',
           },
         ],
       };

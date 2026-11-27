@@ -1077,7 +1077,7 @@ const EXPECTED = {
   'bk download': {"status":200,"body":"<SQLite format 3>"},
   'bk download member': {"status":403,"body":{"error":"Admin access required.","code":403,"reason":"admin_required"}},
   'bk restore empty': {"status":400,"body":{"error":"Backup file is required.","code":400,"reason":"backup_file_empty"}},
-  'bk restore garbage': {"status":400,"body":{"error":"Backup file could not be read: it has no plain SQLite header, so it is likely encrypted - and DB_ENCRYPTION_KEY is not set on this instance, so there is nothing to decrypt it with. A backup carries the encryption of the instance that wrote it: set DB_ENCRYPTION_KEY to that instance's key and restart Yuvomi, then restore again. If the file was never encrypted, it is not a valid Yuvomi database.","code":400,"reason":"own_key_missing"}},
+  'bk restore garbage': {"status":400,"body":{"error":"Backup file could not be read: it has no plain SQLite header, so it is likely encrypted - and DB_ENCRYPTION_KEY is not set on this instance, so there is nothing to decrypt it with. A backup carries the encryption of the instance that wrote it: set DB_ENCRYPTION_KEY to that instance's key and restart Mochi, then restore again. If the file was never encrypted, it is not a valid Mochi database.","code":400,"reason":"own_key_missing"}},
   'bk restore bad key': {"status":400,"body":{"error":"X-Backup-Key must be the backup key encoded as base64 (UTF-8 bytes).","code":400,"reason":"backup_key_invalid"}},
   'bk restore member': {"status":403,"body":{"error":"Admin access required.","code":403,"reason":"admin_required"}},
   'bk trigger': {"status":200,"body":{"data":{"timestamp":"2026-11-18T12:00:00.000Z","file":"yuvomi-backup-2026-11-18T12-00-00-000Z.db","success":true}}},

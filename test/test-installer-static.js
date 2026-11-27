@@ -148,7 +148,7 @@ test('Einstellungs-Pfade in Hinweisen, Fallbacks und README gibt es in der App',
   const { SUPPORTED_LOCALES } = await import('../tools/installer/i18n-mini.js');
   const readJson = rel => JSON.parse(readFileSync(new URL(rel, import.meta.url), 'utf8'));
   const lookup = (obj, key) => key.split('.').reduce((o, k) => o?.[k], obj);
-  // Ein Pfeil ZWISCHEN zwei Woertern; "Yuvomi oeffnen →" am Ende ist keiner.
+  // Ein Pfeil ZWISCHEN zwei Woertern; "Mochi oeffnen →" am Ende ist keiner.
   const ARROW = /(?<=\S)\s[→←]\s(?=\S)/g;
   const hasArrow = text => (text.match(ARROW)?.length ?? 0) > 0;
 

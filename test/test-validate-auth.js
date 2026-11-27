@@ -161,7 +161,7 @@ test('POST /setup before the first account: wrong types are a 400 for the field,
 });
 
 test('POST /setup: the form-encoded body of the YunoHost package creates the admin (201)', async () => {
-  // scripts/install of ulsklyc/yuvomi_ynh: curl --data-urlencode username= display_name= password= [timezone=]
+  // scripts/install of markplayer/mochi_ynh: curl --data-urlencode username= display_name= password= [timezone=]
   const res = await call('POST', '/setup', {
     form: { username: 'ynhadmin', display_name: 'YNH Admin', password: 'p@ss w0rd/ä&=', timezone: 'Etc/UTC', extra_field: 'ignored' },
   });
@@ -382,7 +382,7 @@ test('devices: the iOS app adds, lists and signs out a device; pairing from the 
   const pair = await call('POST', '/devices/pair', { session, json: { server: origin } });
   assert.equal(pair.status, 201, JSON.stringify(pair.body));
   refused(await call('POST', '/devices/pair', { session, json: { server: 5 } }), 'body/server', 'type');
-  // YuvomiPairingRedeemer.swift: a wrong code keeps its reason, a body that is no text the schema's.
+  // MochiPairingRedeemer.swift: a wrong code keeps its reason, a body that is no text the schema's.
   const wrongCode = await call('POST', '/devices/pair/redeem', { json: { code: 'WRONG-CODE', ...IOS_DEVICE } });
   assert.equal(wrongCode.status, 400);
   assert.equal(wrongCode.body.reason, 'invalid_pairing_code');

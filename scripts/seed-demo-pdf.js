@@ -161,7 +161,7 @@ export function buildDemoPdf({ title, subtitle = '', lines = [], footer = '' } =
       stream,
       Buffer.from('endstream', 'latin1'),
     ]),
-    Buffer.from(`<< /Title ${pdfTextString(title)} /Producer ${pdfTextString('Yuvomi demo seed')} >>`, 'latin1'),
+    Buffer.from(`<< /Title ${pdfTextString(title)} /Producer ${pdfTextString('Mochi demo seed')} >>`, 'latin1'),
   ];
 
   // ── Datei: Kopf, Objekte, xref, Trailer ───────────────────────────────────

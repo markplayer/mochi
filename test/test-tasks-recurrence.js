@@ -1092,7 +1092,7 @@ test('PUT und PATCH fragen dieselbe Regel: die Route formuliert sie nicht ein zw
 // Fremde Serie (#2506, #2515): abhaken nur in der besitzenden App
 // --------------------------------------------------------
 // Eine Serie aus iOS Erinnerungen oder Tasks.org fuehrt ihre Regel dort
-// (`external_rrule`). Haekte Yuvomi sie ab, ginge COMPLETED auf den Master,
+// (`external_rrule`). Haekte Mochi sie ab, ginge COMPLETED auf den Master,
 // und die andere App beendete die ganze Serie. Beide Schreibwege sagen 409.
 
 function insertForeignSeries(title) {
@@ -1147,7 +1147,7 @@ test('Ist das Konto geloescht, gehoert die Serie keiner anderen App mehr: Abhake
 });
 
 // Eine abbildbare fremde Regel (#2506, PR 2) liest der Inbound als Serie ein:
-// dann fuehrt Yuvomi sie weiter, und das Abhaken geht. Gesperrt bleibt sie,
+// dann fuehrt Mochi sie weiter, und das Abhaken geht. Gesperrt bleibt sie,
 // sobald sie hier keine Serie mehr ist - auch im selben PUT, der abhakt.
 function insertMappedForeignSeries(title) {
   return insertTask({

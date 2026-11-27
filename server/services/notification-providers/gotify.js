@@ -1,6 +1,6 @@
 /**
  * Modul: Gotify Notification Provider
- * Zweck: Yuvomi Reminder-Payloads an Gotify senden.
+ * Zweck: Mochi Reminder-Payloads an Gotify senden.
  */
 
 import { guardedFetch } from './guarded-fetch.js';

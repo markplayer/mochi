@@ -744,7 +744,7 @@ test('der Inline-Fallback stimmt Wert fuer Wert mit tokens.css ueberein', () => 
  *
  * Der Erweitert-Schritt trug 18 Entscheidungspunkte auf einem Bildschirm, der
  * zweitgroesste 12 (Critique 2026-08-15). Er ist entlang einer Frage geteilt
- * worden - wo liegen Daten (Speicher) gegen womit verbindet sich Yuvomi
+ * worden - wo liegen Daten (Speicher) gegen womit verbindet sich Mochi
  * (Erweitert).
  *
  * Gezaehlt werden ENTSCHEIDUNGSPUNKTE, nicht Eingabefelder: ein Akkordeon-Kopf
@@ -896,7 +896,7 @@ test('Buttons stehen auf 48px, und .open-link gleicht .btn-primary', () => {
 /* Der Abschluss: der Erfolg fuehrt, die Schluesseldatei ist eine Checkzeile
  * (Re-Critique 2026-10-29, Entscheidung D). Vorher stand die Bildmarke im
  * gruenen Ring UNTER derselben Marke im Kopf (zwei Logos), ein Warnbanner
- * fuehrte, und der Download stand als Primaerknopf ueber "Yuvomi oeffnen". */
+ * fuehrte, und der Download stand als Primaerknopf ueber "Mochi oeffnen". */
 test('der Abschluss: ein Erfolgszeichen, Open fuehrt, die Schluesseldatei hakt sich ab', () => {
   const done = html.slice(html.indexOf('<div class="step" id="step-done">'), html.indexOf('<div class="next-steps">'));
   assert.ok(done.length > 100, 'Abschluss-Schritt nicht gefunden');
@@ -907,8 +907,8 @@ test('der Abschluss: ein Erfolgszeichen, Open fuehrt, die Schluesseldatei hakt s
   // Reihenfolge: Checkzeile vor dem Oeffnen, der Download ist kein Primaerknopf.
   const row = done.indexOf('id="done-keyfile"');
   const open = done.indexOf('id="done-link"');
-  assert.ok(row !== -1 && open !== -1 && row < open, 'die Schluesselzeile steht nicht vor "Yuvomi oeffnen"');
-  assert.match(done, /<a id="done-link" class="open-link"/, '"Yuvomi oeffnen" ist nicht der Primaerknopf');
+  assert.ok(row !== -1 && open !== -1 && row < open, 'die Schluesselzeile steht nicht vor "Mochi oeffnen"');
+  assert.match(done, /<a id="done-link" class="open-link"/, '"Mochi oeffnen" ist nicht der Primaerknopf');
   assert.match(done, /<button type="button" class="btn btn-ghost btn-sm keyfile__action" id="done-download">/,
     'der Download ist wieder ein Primaerknopf statt der Aktion einer Zeile');
   // renderKeyFile wird AUSGEFUEHRT: offen gegen gesichert.

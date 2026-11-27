@@ -134,7 +134,7 @@ export async function render(container) {
   if (!preview?.valid) { dead(); return; }
   btn.disabled = false;
   // DIE EINLADUNG NENNT, WER EINLAEDT (Critique R24, G6-Zugang-P3-1): "Du
-  // wurdest zu Yuvomi eingeladen" sagte weder wer noch wohin - und trug den
+  // wurdest zu Mochi eingeladen" sagte weder wer noch wohin - und trug den
   // Produktnamen auch dort, wo ein Haushalt seinen eigenen Namen gesetzt hat.
   // Jetzt Person und Name der App, wie ihn die Marke darueber zeigt.
   if (preview.invited_by) {

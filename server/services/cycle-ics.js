@@ -65,7 +65,7 @@ function buildDayVEvent({ uid, date, summary }, dtstamp) {
   return buildSpanVEvent({ uid, start: date, end: date, summary }, dtstamp);
 }
 
-const PRODID = '-//Yuvomi//Cycle Feed//DE';
+const PRODID = '-//Mochi//Cycle Feed//DE';
 
 /**
  * Baut den VCALENDAR-Text für einen Nutzer: alle geloggten Perioden (echte

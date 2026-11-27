@@ -482,9 +482,9 @@ const LOCKED_ERROR = { error: 'This task is locked; only its creator and adminis
  *
  * iOS Erinnerungen und Tasks.org beenden eine Serie, sobald ihr Master
  * COMPLETED traegt - sie selbst ruecken beim Abhaken nur das naechste
- * Vorkommen nach. Eine Regel, die Yuvomi abbilden kann, liest der Inbound als
+ * Vorkommen nach. Eine Regel, die Mochi abbilden kann, liest der Inbound als
  * Serie ein, und das Abhaken folgt dann der besitzenden App
- * (`handOverForeignSeries`). Gesperrt bleibt nur, was Yuvomi nicht
+ * (`handOverForeignSeries`). Gesperrt bleibt nur, was Mochi nicht
  * weiterfuehrt (`continuesForeignSeries`): eine Regel ausserhalb der
  * Teilmenge, eine hier abgeschaltete Wiederholung, eine Serie ohne
  * Faelligkeit. 409 statt 403: es fehlt kein Recht, die Aufgabe steht nur
@@ -1849,7 +1849,7 @@ function discardRecurrenceFollowup(taskId) {
 
   // Haelt die Folgeinstanz den Master einer fremden Serie (#2506), geht er an
   // die wieder geoeffnete Zeile zurueck, statt geloescht zu werden: er ist das
-  // Objekt der anderen App, nicht eins, das Yuvomi angelegt hat.
+  // Objekt der anderen App, nicht eins, das Mochi angelegt hat.
   const origin = db.get().prepare('SELECT * FROM tasks WHERE id = ?').get(taskId);
   if (takeBackForeignSeries(origin, followup)) {
     // Vor dem DELETE: die Folgeinstanz nimmt ihre Unteraufgaben mit (CASCADE).

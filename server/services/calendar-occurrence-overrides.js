@@ -2352,7 +2352,7 @@ function shiftOwnedReminders(database, eventId, oldAnchor, newAnchor, tz) {
  * ein eingelesenes Einzelvorkommen ist eine eigene Zeile mit eigener ID.
  *
  * DER ZUSTELLSTAND FOLGT DEM DIALOG, NICHT DER SERIEN-ROUTE. Ein eingelesener
- * Termin wird in Yuvomi ueber den Einzeltermin-Weg verschoben, und dort schreibt
+ * Termin wird in Mochi ueber den Einzeltermin-Weg verschoben, und dort schreibt
  * der Dialog die Erinnerungen frisch (`PUT /reminders`), `fanOutEventReminders()`
  * behandelt eine andere Uhrzeit ebenso als neue Auskunft. Deshalb meldet sich
  * eine schon zugestellte oder weggeklickte Erinnerung wieder, wenn sie in die

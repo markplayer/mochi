@@ -1,4 +1,4 @@
-# Yuvomi - Umbrel App Store source
+# Mochi - Umbrel App Store source
 
 `umbrel-app.yml` und `docker-compose.yml` in diesem Ordner sind ein **wortgleicher
 Spiegel** des veröffentlichten Pakets in
@@ -7,7 +7,7 @@ Wortgleich ist Absicht: nur so zeigt ein `diff` gegen Upstream, was auseinanderl
 Prozesswissen und Begründungen stehen deshalb hier, nicht als Kommentar in den
 gespiegelten Dateien.
 
-Die Ersteinreichung `getumbrel/umbrel-apps#5732` ist **gemergt** - Yuvomi ist im
+Die Ersteinreichung `getumbrel/umbrel-apps#5732` ist **gemergt** - Mochi ist im
 offiziellen App Store. Die Bilder liegen separat in
 [`umbrel-apps-gallery`](https://github.com/getumbrel/umbrel-apps-gallery/tree/master/yuvomi)
 (`yuvomi/1.webp` … `5.webp` + `icon.svg`).
@@ -51,7 +51,7 @@ backwards" vergleicht beim `release`-Ereignis mit dem höchsten veröffentlichte
 stabilen Release und überspringt ältere Versionen. Manueller Fallback, auch für
 einen gewollten Rückschritt:
 `workflow_dispatch` (optionaler `version`-Input), oder Digest von Hand über
-`docker buildx imagetools inspect ghcr.io/ulsklyc/yuvomi:<version>` holen.
+`docker buildx imagetools inspect ghcr.io/markplayer/mochi:<version>` holen.
 
 **Drei Felder dieses Spiegels laufen zwangsläufig hinterher.** Der Workflow schreibt
 nur Upstream, nie diesen Ordner. `version`, das Image-Tag samt Digest und
@@ -65,7 +65,7 @@ dort war der Abstand zu Upstream am 2026-09-14 null.
 - **`app_proxy`** ist Pflicht. `APP_PORT: 3000` ist der Port im Container, das
   Manifest-Feld `port:` ist **8180** (extern; der Linter lehnt Kollisionen ab).
   `PROXY_AUTH_ADD` steht im veröffentlichten Paket **nicht** - Umbrels Proxy-Auth
-  ist also aktiv. Der frühere Hinweis, Yuvomis eigenes Login führe zu doppelter
+  ist also aktiv. Der frühere Hinweis, Mochis eigenes Login führe zu doppelter
   Anmeldung, gilt für den ausgelieferten Stand nicht mehr; entsprechend ist auch
   der unauthentifizierte Erstlauf-Endpunkt (`POST /api/v1/auth/setup`) nicht mehr
   offen im LAN erreichbar.
@@ -88,7 +88,7 @@ dort war der Abstand zu Upstream am 2026-09-14 null.
 - **`backupIgnore`** hält zwei Dinge aus Umbrels Backup heraus:
   `data/app/yuvomi.db.plaintext-backup*` (die Kopie, die die einmalige
   Verschlüsselungs-Migration unverschlüsselt zurücklässt) und `data/backups/*.db`
-  (Yuvomis eigene Dumps, die sonst doppelt gesichert würden).
+  (Mochis eigene Dumps, die sonst doppelt gesichert würden).
 - **Volumes** liegen unter `${APP_DATA_DIR}/data/app` → `/data` und
   `${APP_DATA_DIR}/data/backups` → `/backups`. Achtung: **nicht** `${APP_DATA_DIR}/data`
   direkt - die Pfade wurden nach der Ersteinreichung umgebaut. Eine Änderung daran
@@ -148,12 +148,12 @@ docker run -it --rm --name umbrel --pid=host -p 80:80 \
   --stop-timeout 60 docker.io/dockurr/umbrel
 ```
 
-Dann <http://localhost> öffnen, Onboarding abschließen und Yuvomi über einen
+Dann <http://localhost> öffnen, Onboarding abschließen und Mochi über einen
 temporären Community App Store einspielen:
 
 1. Öffentliches Wegwerf-Repo mit diesem Aufbau anlegen:
    ```
-   umbrel-app-store.yml       # id: yuvomi-test, name: Yuvomi Test
+   umbrel-app-store.yml       # id: yuvomi-test, name: Mochi Test
    yuvomi/umbrel-app.yml      # Kopie des Manifests aus diesem Ordner
    yuvomi/docker-compose.yml  # Kopie der Compose aus diesem Ordner
    ```

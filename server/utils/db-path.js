@@ -7,7 +7,7 @@
  *        `oikos.db` einen neuen Schlüssel, und db.js verschlüsselte sie danach
  *        still damit. Deshalb lesen beide hier.
  *
- * Yuvomi hieß früher „Oikos". Die DB-Datei lag standardmäßig unter `oikos.db`
+ * Mochi hieß früher „Oikos". Die DB-Datei lag standardmäßig unter `oikos.db`
  * (bzw. `/data/oikos.db` in allen ausgelieferten Docker-Templates). Damit
  * Bestands-Nutzer beim Update NICHTS von Hand ändern müssen, wird der
  * effektive Pfad abgeleitet:

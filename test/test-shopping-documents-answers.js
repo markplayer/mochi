@@ -227,7 +227,7 @@ class OAuthClient {
 /** @type {Map<string, Buffer>} */
 const driveContent = new Map();
 const driveFiles = {
-  async list() { return { data: { files: [{ id: 'folder-1', name: 'Yuvomi' }] } }; },
+  async list() { return { data: { files: [{ id: 'folder-1', name: 'Mochi' }] } }; },
   async create(/** @type {any} */ { media }) {
     if (drive.failFiles) throw Object.assign(new Error('quota'), { code: 403 });
     const chunks = [];

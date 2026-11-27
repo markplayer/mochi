@@ -1,7 +1,7 @@
 # Decisions made once
 
-[SCOPE.md](SCOPE.md) says what Yuvomi will not become. This page is for the other kind of
-answer: something Yuvomi does build, where the *shape* was argued out once in a thread and
+[SCOPE.md](SCOPE.md) says what Mochi will not become. This page is for the other kind of
+answer: something Mochi does build, where the *shape* was argued out once in a thread and
 would otherwise be argued again in the next one. Each entry states the rule in a sentence or
 two, the reason, where the rule lives in the code, and what would reopen it. The full
 reasoning stays where it was made - in the thread and in the CHANGELOG entry of the release
@@ -20,7 +20,7 @@ the direction those threads add up to is in [ROADMAP.md](ROADMAP.md).
 update.** It is granted per person, by an explicit and visible act, and the default is
 closed.
 
-Yuvomi is a household planner, not a company tool. The admin is usually a parent, and the
+Mochi is a household planner, not a company tool. The admin is usually a parent, and the
 other members are partners, teenagers and grandparents with a privacy of their own. Somebody
 who marked an entry private did so trusting that private means private. A right that reaches
 into existing private data cannot be inferred from a field people filled in for another
@@ -62,7 +62,7 @@ The same rule was reached four times, each time from a different module:
   that member's own click on a server whose operator opened the door.
 
 The task lock in v2.30.0 rests on the same reasoning from the other side: a family role says
-who somebody is, not what they may do, and Yuvomi had already replaced that inference with
+who somebody is, not what they may do, and Mochi had already replaced that inference with
 explicit grants once.
 
 ### Where the rule lives
@@ -234,7 +234,7 @@ The question arrives in different clothes: a pet that should be assignable (#846
 who has a schedule but will never log in (#787), a wall tablet that must not count as a family
 member (#913), a babysitter who is in the house for one evening (#777), and finally the
 question underneath all of them, whether being *visible as a person* is a property or a
-relationship (#1007). Yuvomi had already answered it twice in the code before anybody asked:
+relationship (#1007). Mochi had already answered it twice in the code before anybody asked:
 housekeeping staff are `users` rows filtered out of the member list, split-expense guests are
 `users` rows with `access_scope = 'split_guest'`. Two kinds of person without a normal login,
 each with its own side table and its own predicate. The decision is to say that out loud
@@ -386,7 +386,7 @@ into another module's page to get one.
 The rule was reached a fourth time in September 2026, from household chores. #736 asked for a
 cleaning plan for households without a cleaning helper, and @Kyrodan's daily routines, in the
 same thread and in his wall-display vision in #913, asked for chores that reset, credit the
-person who did them and stay out of the calendar. Yuvomi already had two answers to "do this
+person who did them and stay out of the calendar. Mochi already had two answers to "do this
 again some days after it was last done": the Housekeeping decay tasks (`frequency_days` counted
 from `last_completed`) and tasks with `recurrence_from_completion`. It is the same arithmetic,
 and only the task side carries assignees, points, a completion history and reminders. Growing
@@ -427,8 +427,8 @@ Housekeeping decay tasks people, points or a history of their own.
 ## 7. Data the household owns, not data we tend
 
 **A field or a row earns its place when it stays true without anybody tending it.** A fact the
-household states about its own things is that kind of data, and Yuvomi stores it. A catalogue of
-facts about the world, which somebody here would have to keep correct forever, is not, and Yuvomi
+household states about its own things is that kind of data, and Mochi stores it. A catalogue of
+facts about the world, which somebody here would have to keep correct forever, is not, and Mochi
 declines it even when the same screen would benefit from both.
 
 The rule was written down first as a refusal, in [SCOPE.md](SCOPE.md) against #714: a product
@@ -446,8 +446,8 @@ it is a statement about their own recipe and their own shelf, and it keeps being
 tending it. So the answer split along the line rather than along the feature, and stage one became
 reachable (#1314) while the catalogue stayed declined.
 
-That is what the rule is for. Both threads asked "may Yuvomi know what this ingredient is", and the
-answer is that Yuvomi may know what *you* said it is.
+That is what the rule is for. Both threads asked "may Mochi know what this ingredient is", and the
+answer is that Mochi may know what *you* said it is.
 
 ### Where the rule lives
 
@@ -479,7 +479,7 @@ arithmetic over ingredients would be the catalogue. Entry 8 records where that p
 
 ## 8. A number somebody typed, not a number somebody looked up
 
-**Nutrition enters Yuvomi as a figure a person states about their own recipe or their own meal.
+**Nutrition enters Mochi as a figure a person states about their own recipe or their own meal.
 Values per portion on a recipe, a daily target per person and a logged intake are the household's
 own data, and they are agreed and ticketed, not yet built. What stays declined is the step in
 between: turning "200 g flour"
@@ -560,7 +560,7 @@ copying them, which makes an edit today change what somebody ate last month.
 
 ## 9. A shipped name follows the reader until somebody renames it
 
-**What Yuvomi ships as a starting point - a category, a payment method, and with step 4 of #736 a
+**What Mochi ships as a starting point - a category, a payment method, and with step 4 of #736 a
 set of chores - carries a translation key and a name on its row. As long as nobody renames it,
 every reader sees it in their own language (`label_key ? t(label_key) : name`); a rename drops the
 translation key and makes the text the household's. A shipped chore also carries a fixed key
@@ -961,11 +961,11 @@ install record.
 > entry wanted still holds: comments stay in the repository, and a stack trace from a bug report
 > still points at a line in it, now through the map. The text below is kept as it was decided.
 
-**The files under `public/` keep their comments. The server removes them from Yuvomi's own
+**The files under `public/` keep their comments. The server removes them from Mochi's own
 JavaScript and CSS when it serves them, keeps the result in memory, and gives it the ETag of the
 bytes it sends. There is no build step, and line numbers stay where they are.**
 
-Yuvomi has no bundler on purpose, and its comments carry the reasons a reader needs: why a guard
+Mochi has no bundler on purpose, and its comments carry the reasons a reader needs: why a guard
 exists, which measurement a value came from, which issue a branch closes. They are also most of
 what goes over the wire. Measured on 2026-10-16 over `public/`: 59 % of the CSS and 41 % of the
 JavaScript are comments, and after Brotli the share is larger still, because German prose packs
@@ -1034,12 +1034,12 @@ then the number of real `!important` declarations in `public/styles/` may only g
 
 ## 15. No index of modules until a module can be held to what was reviewed
 
-**Yuvomi keeps no list of third-party modules, neither in this repository nor in the app.
+**Mochi keeps no list of third-party modules, neither in this repository nor in the app.
 Authors set the GitHub topic `yuvomi-module`, and [MODULES.md](../MODULES.md) points to that
 topic with the note that nothing found there is tested or recommended** (D#746, #1671; decided
 by Ulas on 2026-10-18).
 
-A list the maintainer keeps reads as a recommendation, and nothing in Yuvomi lets the maintainer give one.
+A list the maintainer keeps reads as a recommendation, and nothing in Mochi lets the maintainer give one.
 A module is same-origin script with the session of every member who opens it (entry 12): there
 is no permission model a manifest could declare and the server could enforce, and no sandbox.
 And what gets installed is a movable ref, a branch or a tag, not the commit somebody read, so
@@ -1356,7 +1356,7 @@ one place the code is written.
 
 ## 21. The Node floor follows the LTS calendar
 
-**Yuvomi runs on Node.js 24.12 or newer and on 26 (`engines.node` in `package.json`,
+**Mochi runs on Node.js 24.12 or newer and on 26 (`engines.node` in `package.json`,
 `^24.12.0 || >=26.0.0`); the container image stays on the older of the two supported lines, and
 the floor moves at most once a year, when the next even line is in active LTS and the older one
 is six months from its end. The floor is also what the test suite and the type checker run on, so
@@ -1400,7 +1400,7 @@ reopening: odd lines are never LTS and never supported here.
 
 ## 22. If ever hosted, then without the operator holding the key
 
-**Yuvomi is self-hosted and offers no hosting service. Should one ever exist, from the project
+**Mochi is self-hosted and offers no hosting service. Should one ever exist, from the project
 or from anyone else, it must work without the operator being able to read a household's data:
 the key stays with the household. Nothing is built for that today, and nothing may be built that
 rules it out: no shortcut across households, no server-side feature that needs the plaintext of
@@ -1409,7 +1409,7 @@ every household at once.**
 The question comes up in every second thread about adoption ("could you just host it?"), and
 the answer has always been the same for the same reason. A household planner holds a family's
 calendar, health notes, documents and money. Self-hosting is not a preference here but the
-mechanism that keeps the operator and the reader the same person. A hosted Yuvomi would separate
+mechanism that keeps the operator and the reader the same person. A hosted Mochi would separate
 them, and then the only acceptable design is one where the operator cannot read what they host.
 That is a hard design (search, reminders, feeds and the MCP interface all read data on the
 server), which is exactly why it is written down before anyone starts: it is a condition, not a
@@ -1419,7 +1419,7 @@ design would build on.
 
 ### How to sort the next case
 
-1. **A request to host Yuvomi, as a service or a demo with real households?** The answer is the
+1. **A request to host Mochi, as a service or a demo with real households?** The answer is the
    rule above: not without a design in which the operator holds no key. A public demo with seed
    data is not hosting.
 2. **A feature that reads across households on one server?** There is one household per

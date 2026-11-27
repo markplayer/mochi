@@ -125,7 +125,7 @@ async function getJson(path) {
 // Schluessel, gehoert keinem Kalender).
 // --------------------------------------------------------------------------
 const DEFAULT_LOCAL = db.prepare('SELECT id FROM local_calendars WHERE is_default = 1').get()?.id
-  ?? Number(db.prepare("INSERT INTO local_calendars (name, color, is_default, sort_order) VALUES ('Yuvomi', '#007AFF', 1, 0)").run().lastInsertRowid);
+  ?? Number(db.prepare("INSERT INTO local_calendars (name, color, is_default, sort_order) VALUES ('Mochi', '#007AFF', 1, 0)").run().lastInsertRowid);
 const ARBEIT = Number(db.prepare("INSERT INTO local_calendars (name, color, is_default, sort_order) VALUES ('Arbeit', '#FF9500', 0, 1)").run().lastInsertRowid);
 const SCHULE = Number(db.prepare("INSERT INTO external_calendars (source, external_id, name, color) VALUES ('caldav', 'https://dav.example/schule/', 'Schule', '#34C759')").run().lastInsertRowid);
 const FERIEN = Number(db.prepare("INSERT INTO ics_subscriptions (name, url, color, shared, created_by) VALUES ('Ferien', 'https://ics.example/ferien.ics', '#5856D6', 1, ?)").run(ADMIN).lastInsertRowid);
@@ -317,7 +317,7 @@ test('Kachel: Liste und "weitere"-Hinweis folgen der Auswahl', async () => {
 });
 
 const SOURCES = [
-  { key: 'local:1', name: 'Yuvomi' },
+  { key: 'local:1', name: 'Mochi' },
   { key: 'local:4', name: 'Arbeit & "Büro"' },
   { key: 'cal:9', name: 'Schule' },
   { key: 'sub:3', name: 'Ferien' },
@@ -363,7 +363,7 @@ const choices = (content) => [...content.matchAll(/<input type="checkbox" name="
 test('Dialog: jeder Kalender ist waehlbar, ohne Auswahl ist nichts angehakt', async () => {
   const { content } = await openCalendarDialog({}, { sources: SOURCES });
   assert.deepEqual(choices(content), [
-    { key: 'local:1', checked: false, name: 'Yuvomi' },
+    { key: 'local:1', checked: false, name: 'Mochi' },
     { key: 'local:4', checked: false, name: 'Arbeit &amp; &quot;Büro&quot;' },
     { key: 'cal:9', checked: false, name: 'Schule' },
     { key: 'sub:3', checked: false, name: 'Ferien' },

@@ -7629,7 +7629,7 @@ test('settings cutover: the access-redirected notice is consumed once on the acc
  *
  * Gemessener Anlass: die Titel standen in einer Map in `routeTitle()`. ROUTES
  * wuchs auf 20 Einträge, die Map kannte 13, und /forgot-password,
- * /reset-password und /join lieferten „Yuvomi · Yuvomi" - WCAG 2.4.2 ist Level
+ * /reset-password und /join lieferten „Mochi · Mochi" - WCAG 2.4.2 ist Level
  * A, und es traf die drei Wege, über die ein neues Familienmitglied hereinkommt
  * (Audit 2026-08-08, P1-2). Dieselbe Bauform - Liste neben der Wahrheit - hat
  * das Repo bei den Modulregistern schon einmal eingeholt.
@@ -9562,7 +9562,7 @@ function fillColors(token, map, scopedAccent) {
  * Genau die Flaechen, um die es geht: die, die zwischen den Themes die
  * TEXTPOLARITAET wechseln - im Light gesaettigt-dunkel (weiss traegt), im Dark
  * pastellig-hell (weiss traegt nicht). Das ist das Muster der gesamten
- * Yuvomi-Akzentpalette und der Grund, warum eine statische Textfarbe dort
+ * Mochi-Akzentpalette und der Grund, warum eine statische Textfarbe dort
  * zwangslaeufig in einem der beiden Themes falsch liegt.
  *
  * Ruhige Flaechen (Surfaces, Rahmen) kippen nicht: sie sind in beiden Themes
@@ -13405,7 +13405,7 @@ test('Der Sortiergriff nimmt sich die Geste aus der Wischbedienung', () => {
 
 test('Der Modulkopf trägt kein Glas, und das bleibt so', () => {
   // Eine BEGRÜNDETE Abweichung vom Kanon, und deshalb braucht sie einen Guard:
-  // die belegte Liquid-Glass-Linie führt Navigationsleisten transparent. Yuvomi
+  // die belegte Liquid-Glass-Linie führt Navigationsleisten transparent. Mochi
   // stellt den Kopf nahtlos und opak auf den Seitengrund, weil die
   // kollabierende Large-Title-Leiste davon lebt - Glas zeigte am Scroll-Anfang
   // eine Fläche, wo gerade keine sein soll. Dazu kommt der WebKit-Grund, der an
@@ -14791,7 +14791,7 @@ test('jeder Blur kommt aus der --blur-Skala', () => {
  *
  * DAS IST EINE REGEL UND KEINE LISTE, und zwar in beiden Richtungen: jede Regel,
  * die `backdrop-filter` schreibt, schreibt beide Schreibweisen; jede
- * `@supports`-Praeambel, die danach fragt, fragt nach beiden. Yuvomi ist eine
+ * `@supports`-Praeambel, die danach fragt, fragt nach beiden. Mochi ist eine
  * PWA fuer den Homescreen - iOS ist ihr Hauptgeraet, und ein Glas, das dort
  * einzweigig ausfaellt, faellt auf der wichtigsten Plattform aus.
  */
@@ -16542,7 +16542,7 @@ test('die Herkuenfte des Erinnerungs-Toasts sind die entity_type des Servers', (
   // Dieselbe Zuordnung noch einmal serverseitig: der Push-Titel nennt die
   // Herkunft, und der Server kann die Karte des Clients nicht lesen (Schicht-
   // grenze). Zwei Karten, EINE Liste von Herkuenften - laufen sie auseinander,
-  // zeigt der Toast ein Siegel und die Systembenachrichtigung „Yuvomi".
+  // zeigt der Toast ein Siegel und die Systembenachrichtigung „Mochi".
   const notifications = read('../server/services/notifications.js');
   const titleMap = notifications.match(/const REMINDER_ORIGINS\s*=\s*\{([\s\S]*?)\n\};/);
   assert.ok(titleMap, 'REMINDER_ORIGINS steht nicht mehr in server/services/notifications.js.');
@@ -16552,7 +16552,7 @@ test('die Herkuenfte des Erinnerungs-Toasts sind die entity_type des Servers', (
   assert.deepEqual(clientTypes, serverTypes,
     'Der Toast kennt andere Herkuenfte als der Server schreibt - die unbekannten fallen still auf die Glocke zurueck.');
   assert.deepEqual(titleTypes, serverTypes,
-    'Der Push-Titel kennt andere Herkuenfte als der Server schreibt - die unbekannten heissen wieder „Yuvomi".');
+    'Der Push-Titel kennt andere Herkuenfte als der Server schreibt - die unbekannten heissen wieder „Mochi".');
 
   // UND JEDE HERKUNFT TRAEGT AUCH IHR ZIEL (Critique 2026-08-10). Titel und
   // Ziel stehen bewusst in EINEM Eintrag, damit die zweite Antwort nicht von
@@ -23181,14 +23181,14 @@ test('Knopf-Zustaende setzen ihre Farben ueber button.<zustand>:is(:enabled, :di
 
 /* Zugangsdaten FREMDER Dienste (CalDAV, Apple, WebDAV, DMS, SMTP, Immich,
  * Gotify, ntfy, Webhook, Rezept-Anbieter, Backup-Schluessel) duerfen nie das
- * Yuvomi-Passwort angeboten bekommen. `current-password` meint das Passwort
+ * Mochi-Passwort angeboten bekommen. `current-password` meint das Passwort
  * DIESER Seite: der Passwortmanager fuellte es ein, und beim Speichern ging es
  * an den fremden Server. `autocomplete="off"` hilft dort nicht - viele Browser
  * ignorieren es an Passwortfeldern (MDN, "Turning off form autocompletion",
  * Codex-Review zu #2055). Der Hinweis, der das Einfuellen eines gespeicherten
  * Passworts verhindert, ist `new-password`; ein Benutzername-Feld eines fremden
  * Kontos traegt `off`, nie `username`. Die Anmeldewerte gehoeren nur dorthin,
- * wo es um ein Yuvomi-Konto geht: Anmeldung, eigenes Konto, neues
+ * wo es um ein Mochi-Konto geht: Anmeldung, eigenes Konto, neues
  * Familienmitglied, Gastkonto.
  */
 test('Zugangsdaten fremder Dienste bekommen kein Anmelde-Autofill', () => {

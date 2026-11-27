@@ -128,7 +128,7 @@ export const REASON_TEXT = Object.freeze({
   restore_busy: () => t('settings.backupRestoreErrorBusy'),
   // #1909: bis dahin nur als englischer Text des Servers.
   backup_file_empty: () => t('settings.backupRestoreErrorFileEmpty'),
-  backup_not_yuvomi: () => t('settings.backupRestoreErrorNotYuvomi'),
+  backup_not_yuvomi: () => t('settings.backupRestoreErrorNotMochi'),
   backup_newer_version: () => t('settings.backupRestoreErrorNewerVersion'),
 });
 
@@ -142,7 +142,7 @@ export const REASON_TEXT = Object.freeze({
  * NICHT angehaengt; sie steht im Server-Log, und die Texte sagen das.
  *
  * Ohne bekannten `reason` nie die Servermeldung (#1909): jeder Fall, dessen
- * naechsten Schritt die Seite nennen muss (leere Datei, keine Yuvomi-Datenbank,
+ * naechsten Schritt die Seite nennen muss (leere Datei, keine Mochi-Datenbank,
  * neuere Version), traegt seinen Grund. Der Rest geht durch errorSentence -
  * offline und Bremse haben dort ihren Satz -, sonst der allgemeine
  * Restore-Text, der auf das Server-Log zeigt.

@@ -268,7 +268,7 @@ test('UID: je Zeile fest, je Installation verschieden, beide Muster werden erkan
     assert.deepEqual(parseOwnUid(uid), { kind, id: 42, installation: inst });
     assert.deepEqual(parseOwnUid(legacyOwnUid(kind, 42)), { kind, id: 42, installation: null });
 
-    // Erkennen ("hat Yuvomi das hochgeladen?"): altes und neues Muster.
+    // Erkennen ("hat Mochi das hochgeladen?"): altes und neues Muster.
     assert.equal(isOwnUidOfRow(uid, kind, 42), true);
     assert.equal(isOwnUidOfRow(legacyOwnUid(kind, 42), kind, 42), true);
     assert.equal(isOwnUidOfRow(uid, kind, 43), false);
@@ -988,8 +988,8 @@ test('adoptOwnUpload (Einkauf): nur lokal, nur die zugeordnete Liste, nur die ei
     assert.deepEqual(snapshot('shopping_items', id), before, `${why} - und die Zeile wurde trotzdem angefasst`);
   };
 
-  refused('eine andere Yuvomi-Liste', uid, accountId, good[2], { listUrl: list, targetListId: unmapped });
-  refused('ohne zugeordnete Yuvomi-Liste', uid, accountId, good[2], { listUrl: list });
+  refused('eine andere Mochi-Liste', uid, accountId, good[2], { listUrl: list, targetListId: unmapped });
+  refused('ohne zugeordnete Mochi-Liste', uid, accountId, good[2], { listUrl: list });
   refused('das Objekt liegt nicht in der abgerufenen Liste', uid, accountId, `${otherList}${uid}.ics`, good[3]);
 
   db.prepare("UPDATE shopping_items SET external_source = 'caldav', external_uid = 'theirs@test' WHERE id = ?").run(id);
@@ -1865,7 +1865,7 @@ for (const [label, way] of Object.entries(WAYS)) {
     noBookkeepingLeft();
   });
 
-  // Wer in Yuvomi löscht, will den Eintrag fort haben, gleich in welchem Stand
+  // Wer in Mochi löscht, will den Eintrag fort haben, gleich in welchem Stand
   // er oben liegt - dieselbe Regel wie für jeden gespiegelten Eintrag (#1883:
   // der Auftrag der Löschroute trägt keine Bedingung). Blind ist das DELETE
   // trotzdem nicht: es geht erst nach einem Abruf hinaus, an das Objekt, das

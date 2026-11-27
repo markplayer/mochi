@@ -12,7 +12,7 @@ import { errorSentence, loadErrorSentence } from '/utils/friendly-error.js';
 import { dateTimeText } from '/utils/date-format.js';
 
 const APP_NAME_STORAGE_KEY = 'yuvomi-app-name';
-const DEFAULT_APP_NAME = 'Yuvomi';
+const DEFAULT_APP_NAME = 'Mochi';
 
 function safeStorageSet(key, value) {
   try {
@@ -373,7 +373,7 @@ function diagnosticsReport(d) {
     ['ready', ready],
     ['modules_installed', d.modules_installed],
   ];
-  return ['Yuvomi diagnostics', ...fields.map(([name, value]) => `${name}: ${value ?? null}`)].join('\n');
+  return ['Mochi diagnostics', ...fields.map(([name, value]) => `${name}: ${value ?? null}`)].join('\n');
 }
 
 /**

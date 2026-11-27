@@ -376,16 +376,16 @@ test('check-backup erzeugt nie etwas: kein .secrets, kein Schluessel, keine Date
 
 /**
  * Der Backup-Befehl, den Admin -> Backups und docs/installation.md zeigen
- * (`docker compose exec yuvomi node ...`), als `node ...`-Teil. Beide Stellen
+ * (`docker compose exec mochi node ...`), als `node ...`-Teil. Beide Stellen
  * muessen denselben Befehl zeigen; gelesen wird er aus der Quelle, nicht
  * abgeschrieben, sonst bliebe der Test gruen ueber einem kaputten Snippet.
  */
 function documentedBackupCommand() {
   const pick = (text, where) => {
     const line = text.split('\n')
-      .find((l) => l.startsWith('docker compose exec yuvomi node ') && l.includes('backupToFile'));
+      .find((l) => l.startsWith('docker compose exec mochi node ') && l.includes('backupToFile'));
     assert.ok(line, `${where}: kein Backup-Befehl gefunden`);
-    return line.replace('docker compose exec yuvomi ', '').replaceAll('&gt;', '>');
+    return line.replace('docker compose exec mochi ', '').replaceAll('&gt;', '>');
   };
   const ui = pick(readFileSync(join(ROOT, 'public/settings/pages/admin-backup.js'), 'utf8')
     .replace(/^.*<code>/gm, ''), 'admin-backup.js');

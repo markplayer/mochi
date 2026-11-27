@@ -523,7 +523,7 @@ async function loadAccounts(container, user) {
  *
  * Passwortfeld: autocomplete="new-password". Gefragt ist ein bestehendes
  * Passwort für einen FREMDEN Server - "current-password" bietet das
- * Yuvomi-Passwort an, und "off" ignorieren viele Browser an Passwortfeldern
+ * Mochi-Passwort an, und "off" ignorieren viele Browser an Passwortfeldern
  * (MDN). "new-password" ist der Hinweis, der kein gespeichertes Passwort
  * einfüllt; dass der Manager eines vorschlägt, ist der kleinere Schaden.
  *

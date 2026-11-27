@@ -32,7 +32,7 @@
 // Das Anlegen dagegen gibt es seit #695. Die alte Begründung ("ohne Zielwahl
 // gäbe es keine Liste, in die es gehörte") stimmte nicht mehr: die Zielwahl gibt
 // es seit v1.79.0 bei den Terminen (#620), und die Oberfläche versprach die
-// Rückrichtung die ganze Zeit über in beide Richtungen. Eine in Yuvomi angelegte
+// Rückrichtung die ganze Zeit über in beide Richtungen. Eine in Mochi angelegte
 // Aufgabe trägt jetzt ihr Ziel selbst (tasks.target_caldav_account_id +
 // target_caldav_list_url, Migration 136) und wird beim nächsten Lauf hochgeladen:
 //
@@ -107,7 +107,7 @@ export const MODULES = {
   tasks: {
     table: 'tasks',
     // Felder, die zum Server gespiegelt werden. Alles andere (Kategorie,
-    // Zuweisung, Punkte, Sichtbarkeit, Unteraufgaben) ist Yuvomi-intern und
+    // Zuweisung, Punkte, Sichtbarkeit, Unteraufgaben) ist Mochi-intern und
     // kennt in VTODO keine Entsprechung, löst also keinen Push aus.
     //
     // `tags_key` ist kein Spaltenname: Tags liegen in task_tags, der
@@ -137,7 +137,7 @@ function moduleDef(module) {
 }
 
 // --------------------------------------------------------
-// Feld-Abbildung Yuvomi → VTODO
+// Feld-Abbildung Mochi → VTODO
 // --------------------------------------------------------
 
 /** RFC-5545-Zeitstempel in UTC, wie ihn COMPLETED und DTSTAMP verlangen. */
@@ -146,7 +146,7 @@ function utcStamp(date = new Date()) {
 }
 
 /**
- * Yuvomi-Priorität → RFC-5545-PRIORITY. Gegenstück zu mapVtodoPriority.
+ * Mochi-Priorität → RFC-5545-PRIORITY. Gegenstück zu mapVtodoPriority.
  *
  * Vier lokale Stufen treffen auf drei Bänder (1-4 hoch, 5 mittel, 6-9 niedrig),
  * deshalb teilen sich `urgent` und `high` das obere Band. Damit `urgent` den
@@ -227,7 +227,7 @@ export function icsFieldsForTask(task, hadCompleted = false, tz = householdTimeZ
   // Linie fuer jeden Weg an ihnen vorbei. Gelesen wird am frisch geholten
   // Objekt, nicht an der Zeile: es zaehlt, was jetzt auf dem Server steht.
   //
-  // Die eine Ausnahme ist das letzte Vorkommen einer Serie, die Yuvomi
+  // Die eine Ausnahme ist das letzte Vorkommen einer Serie, die Mochi
   // weiterfuehrt (#2506): nach ihm gibt es keins mehr, und dann schliesst auch
   // die besitzende App den Master ab.
   if (task.status === 'done' && !ownsRecurrence(task)
@@ -243,8 +243,8 @@ export function icsFieldsForTask(task, hadCompleted = false, tz = householdTimeZ
 
 /**
  * Die RRULE eines fremden VTODO, die einer anderen App gehoert - oder null
- * (#2506). Nicht fremd ist eine Regel, die noch genau Yuvomis Marke
- * X-YUVOMI-RRULE entspricht (#2350): die hat Yuvomi selbst geschrieben. Ob das
+ * (#2506). Nicht fremd ist eine Regel, die noch genau Mochis Marke
+ * X-YUVOMI-RRULE entspricht (#2350): die hat Mochi selbst geschrieben. Ob das
  * Objekt ueberhaupt fremd ist (`ownsRecurrence`), fragt der Aufrufer.
  *
  * @param {string|null} rule - Rohwert der RRULE des Masters
@@ -258,22 +258,22 @@ export function foreignRecurrenceRule(rule, mark) {
   return value;
 }
 
-/** Reihenfolge der Teile in Yuvomis Regel - dieselbe, die `RRULE_RE` verlangt. */
+/** Reihenfolge der Teile in Mochis Regel - dieselbe, die `RRULE_RE` verlangt. */
 const RULE_PARTS = ['FREQ', 'INTERVAL', 'BYDAY', 'BYMONTHDAY', 'UNTIL'];
 const WEEKDAYS = new Set(['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU']);
 
 /**
- * Eine fremde RRULE in Yuvomis Teilmenge gebracht - oder null, wenn Yuvomi sie
+ * Eine fremde RRULE in Mochis Teilmenge gebracht - oder null, wenn Mochi sie
  * nicht vollstaendig abbilden kann (#2506, #2515).
  *
  * Normalisiert wird nur, was an der Bedeutung nichts aendert: die Reihenfolge
  * der Teile (RFC 5545 legt keine fest, `RRULE_RE` schon), INTERVAL=1 (der
- * Vorgabewert) und WKST=MO (Yuvomis Wochenbeginn). Alles andere muss so, wie
- * es dasteht, durch `RRULE_RE` und danach durch `computesExactly`: dass Yuvomi
+ * Vorgabewert) und WKST=MO (Mochis Wochenbeginn). Alles andere muss so, wie
+ * es dasteht, durch `RRULE_RE` und danach durch `computesExactly`: dass Mochi
  * eine Regel speichern kann, heisst noch nicht, dass es sie richtig
  * weiterrechnet, und ein Fehler verschoebe hier die Serie in der anderen App.
  *
- * NICHT ABBILDBAR ist deshalb unter anderem COUNT (Yuvomi zaehlt an Aufgaben
+ * NICHT ABBILDBAR ist deshalb unter anderem COUNT (Mochi zaehlt an Aufgaben
  * nicht herunter, die Serie liefe hier endlos), BYMONTHDAY ausser -1, ein
  * BYDAY mit Ordinalzahl, BYSETPOS, BYMONTH, ein anderer Wochenbeginn, ein
  * UNTIL ohne Zone, BYDAY unter MONTHLY/YEARLY und DAILY mit INTERVAL und BYDAY
@@ -308,8 +308,8 @@ export function mappableForeignRule(rule) {
  * Rechnet `nextDueAfterCompletion` diese Regel so, wie RFC 5545 sie meint?
  * (Review auf #2543)
  *
- * `RRULE_RE` sagt nur, dass Yuvomi die Regel speichern kann. Eine fremde Serie
- * rueckt Yuvomi aber in der anderen App weiter, und ein falsch gerechnetes
+ * `RRULE_RE` sagt nur, dass Mochi die Regel speichern kann. Eine fremde Serie
+ * rueckt Mochi aber in der anderen App weiter, und ein falsch gerechnetes
  * naechstes Vorkommen landet dort als DUE - schlimmer als die Sperre. Deshalb
  * eine Positivliste, gemessen an einem RFC-Nachrechner gegen den Rechner
  * (test/test-caldav-foreign-series.js, jede Kombination aus der Liste ueber
@@ -333,7 +333,7 @@ function computesExactly(parts) {
 
 /**
  * Passt der Faelligkeitstag zu einer abbildbaren Regel, ohne dass der Rechner
- * klemmt? Eine Monatsserie am 29. bis 31. setzt Yuvomi im kurzen Monat auf den
+ * klemmt? Eine Monatsserie am 29. bis 31. setzt Mochi im kurzen Monat auf den
  * Monatsletzten und bleibt dort, RFC 5545 laesst den Monat aus; eine
  * Jahresserie am 29. Februar ebenso. Beides waere ein falsches DUE in der
  * anderen App, also bleibt so eine Serie dort abzuhaken.
@@ -362,7 +362,7 @@ export function foreignRuleFitsDue(rule, dueDate, dueTime = null) {
 }
 
 /**
- * Fuehrt Yuvomi diese fremde Serie weiter (#2506)? Das tut es, wenn die Regel
+ * Fuehrt Mochi diese fremde Serie weiter (#2506)? Das tut es, wenn die Regel
  * der anderen App abbildbar war (der Inbound hat sie dann als Serie
  * eingelesen) und die Zeile hier noch eine Serie mit passender Faelligkeit
  * ist (`foreignRuleFitsDue`). Sonst
@@ -393,7 +393,7 @@ function foreignSeriesEnded(task, tz) {
   }) === null;
 }
 
-/** Marke an einem fremden Objekt: die RRULE, die Yuvomi dort geschrieben hat. */
+/** Marke an einem fremden Objekt: die RRULE, die Mochi dort geschrieben hat. */
 const YUVOMI_RRULE = 'X-YUVOMI-RRULE';
 
 /** DUE des Serverobjekts bleibt Wort fuer Wort stehen (`anchorStays`). */
@@ -407,10 +407,10 @@ const KEEP_ON_SERVER = Symbol('keep on server');
  * haengen Daten anderer Clients (`anchorStays`). Der Inbound liest DTSTART eines
  * VTODO nicht ein.
  *
- * Ein eigenes Objekt (von Yuvomi angelegt) fuehrt Yuvomi ganz: ohne Regel
+ * Ein eigenes Objekt (von Mochi angelegt) fuehrt Mochi ganz: ohne Regel
  * verschwinden RRULE und DTSTART. An einem fremden Objekt bleibt eine Regel
- * stehen, die Yuvomi nicht kennt - der Inbound liest VTODO-Wiederholungen nicht
- * ein, eine dort angelegte Serie ist hier also nicht wiederkehrend. Was Yuvomi
+ * stehen, die Mochi nicht kennt - der Inbound liest VTODO-Wiederholungen nicht
+ * ein, eine dort angelegte Serie ist hier also nicht wiederkehrend. Was Mochi
  * dort selbst schreibt, traegt deshalb die Marke X-YUVOMI-RRULE mit derselben
  * Regel; wird die Wiederholung hier abgeschaltet, nimmt der Push die RRULE nur
  * weg, solange sie noch genau dieser Marke entspricht. Hat die andere App sie
@@ -430,7 +430,7 @@ function recurrenceFields(task, tz, serverIcs) {
   }
   if (own) return { RRULE: null, DTSTART: null, [YUVOMI_RRULE]: null };
   // Fremd und erledigt oder ohne Faelligkeit: nichts anfassen. Nur die hier
-  // abgeschaltete Wiederholung nimmt Yuvomis eigene Regel zurueck.
+  // abgeschaltete Wiederholung nimmt Mochis eigene Regel zurueck.
   if (task.is_recurring && task.recurrence_rule) return {};
   const mark = todoPropertyValue(serverIcs, task.external_uid, YUVOMI_RRULE);
   if (!mark) return {};
@@ -440,12 +440,12 @@ function recurrenceFields(task, tz, serverIcs) {
 }
 
 /**
- * Steht am fremden Objekt schon die Regel, die Yuvomi rechnet (#2506)? Dann
+ * Steht am fremden Objekt schon die Regel, die Mochi rechnet (#2506)? Dann
  * bleibt sie Wort fuer Wort, wie die besitzende App sie geschrieben hat, und
  * bekommt keine Marke: sie gehoert weiter dieser App. Verglichen wird in
- * Yuvomis Teilmenge (`mappableForeignRule`), denn so hat der Inbound sie in
+ * Mochis Teilmenge (`mappableForeignRule`), denn so hat der Inbound sie in
  * die Zeile geschrieben - `FREQ=DAILY;INTERVAL=1` am Server ist dieselbe Serie
- * wie `FREQ=DAILY` hier. Hat jemand die Regel in Yuvomi geaendert, gilt der
+ * wie `FREQ=DAILY` hier. Hat jemand die Regel in Mochi geaendert, gilt der
  * Weg von #2350: die neue Regel geht samt Marke hinaus.
  */
 function keepsForeignRule(task, serverIcs) {
@@ -455,12 +455,12 @@ function keepsForeignRule(task, serverIcs) {
 }
 
 /**
- * Der Anker einer fremden Serie, die Yuvomi weiterrueckt (#2506). DUE wie bei
+ * Der Anker einer fremden Serie, die Mochi weiterrueckt (#2506). DUE wie bei
  * jeder Serie (`seriesAnchor`), DTSTART dagegen in der Form der besitzenden
  * App: Weitergefuehrt wird eine fremde Serie nur, wenn ihr DTSTART fehlt oder
  * genau DUE ist (`startDiffersFromDue` im Parser, Review auf #2543). Apple
  * Erinnerungen legt DTSTART gleich DUE ab, also rueckt es genau so mit; ein
- * Start um 00:00, wie Yuvomi ihn an eigenen Serien schreibt, verschoebe einen
+ * Start um 00:00, wie Mochi ihn an eigenen Serien schreibt, verschoebe einen
  * Alarm relativ zum Start und sperrte die Serie beim naechsten Abruf.
  */
 function foreignAnchor(task, anchor, serverIcs) {
@@ -619,7 +619,7 @@ function sameRule(a, b) {
  * Keine Regel ohne DUE: der Anker der Serie haengt an der Faelligkeit (siehe
  * seriesAnchor), und eine Aufgabe, die ab Erledigung zaehlt, kann ganz ohne
  * Faelligkeit wiederkehren. Keine Regel an einer erledigten Aufgabe: das
- * Abhaken legt in Yuvomi eine Folgeinstanz als eigene Zeile und eigenes VTODO
+ * Abhaken legt in Mochi eine Folgeinstanz als eigene Zeile und eigenes VTODO
  * an; behielte das erledigte Objekt seine Regel, zeigte ein Client die Serie
  * zweimal. Der Anker "ab Erledigung" (#658) reist nicht mit, RFC 5545 kennt ihn
  * nicht.
@@ -638,7 +638,7 @@ function vtodoRecurrence(task, tz) {
   return task.due_time ? timedSeriesUntil(dated, tz) : dated;
 }
 
-/** Hat Yuvomi dieses Objekt selbst angelegt (oder liegt es noch gar nicht oben)? */
+/** Hat Mochi dieses Objekt selbst angelegt (oder liegt es noch gar nicht oben)? */
 function ownsRecurrence(task) {
   return task.external_source !== 'caldav' || isOwnUidOfRow(task.external_uid, 'task', task.id);
 }
@@ -755,7 +755,7 @@ export function queueTodoDeletion(module, row) {
  * Löschen - es gibt dort keinen Platz, an den das Objekt mitkönnte.
  *
  * Die gespiegelten Etiketten (VTODO-CATEGORIES, #586) gehen mit dem Objekt:
- * sie sind eine Kopie SEINER Eigenschaft, Yuvomi verwaltet sie nicht. Blieben
+ * sie sind eine Kopie SEINER Eigenschaft, Mochi verwaltet sie nicht. Blieben
  * sie stehen, zeigte die Zeile Etiketten, die es nirgends mehr gibt und die
  * sich hier nicht entfernen lassen.
  *
@@ -1076,7 +1076,7 @@ function uidKind(module) {
 }
 
 /**
- * UID einer in Yuvomi entstandenen Aufgabe oder eines Einkaufsartikels.
+ * UID einer in Mochi entstandenen Aufgabe oder eines Einkaufsartikels.
  *
  * Aus der Zeilen-Id UND der Kennung dieser Installation abgeleitet, nicht
  * zufällig je Versuch: die UID einer Zeile ist immer dieselbe. Kam ein PUT auf
@@ -1127,7 +1127,7 @@ export function todoUidFor(module, id) {
  * @param {string} objectUrl    Adresse des Objekts laut Server
  * @param {{listUrl: string, targetListId?: number|null}} where
  *        die Liste, in der das Objekt liegt, und (Einkauf) die ihr zugeordnete
- *        Yuvomi-Liste
+ *        Mochi-Liste
  * @returns {boolean} true, wenn eine Zeile übernommen wurde
  */
 export function adoptOwnUpload(module, uid, accountId, objectUrl, { listUrl, targetListId = null } = {}) {
@@ -1175,7 +1175,7 @@ export function adoptOwnUpload(module, uid, accountId, objectUrl, { listUrl, tar
  * Vollständiges VTODO-Objekt für einen Eintrag, den es auf dem Server noch nicht
  * gibt. Gebaut wird ein Gerüst mit UID und DTSTAMP, das anschließend durch
  * denselben Patcher läuft wie jede spätere Änderung - so gibt es genau EINE
- * Stelle, die Yuvomi-Felder in VTODO-Properties übersetzt. Eine zweite
+ * Stelle, die Mochi-Felder in VTODO-Properties übersetzt. Eine zweite
  * Serialisierung neben icsFieldsForTask wäre die Sorte Doppelung, die
  * auseinanderläuft, sobald ein Feld dazukommt.
  */
@@ -1184,7 +1184,7 @@ export function buildTodoICS(module, row, uid) {
   const skeleton = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Yuvomi//CalDAV Sync//EN',
+    'PRODID:-//Mochi//CalDAV Sync//EN',
     'BEGIN:VTODO',
     `UID:${uid}`,
     `DTSTAMP:${utcStamp()}`,
@@ -1259,7 +1259,7 @@ function sameCollection(a, b) {
  *
  * Einen Spiegel zählt nur mit, wer hier entstanden ist: seine UID ist eine aus
  * dem eigenen Namensraum für genau diese Zeile (altes oder neues Muster). Ein vom Server geholter Eintrag bleibt, wie er war - seine Liste
- * gehört einem anderen Programm, und Yuvomi hat nie zugesagt, dort Einträge
+ * gehört einem anderen Programm, und Mochi hat nie zugesagt, dort Einträge
  * anzulegen.
  *
  * Geprüft wird gegen die Auswahltabelle wie beim Anlegen (resolveTaskSyncTarget):
@@ -1316,7 +1316,7 @@ function holdsForeignMaster(row) {
  * iOS Erinnerungen legt beim Abhaken eine erledigte Kopie mit neuer UID ab und
  * rueckt DUE des Masters auf das naechste Vorkommen; Tasks.org rueckt den
  * Master ebenso weiter. Gemeinsam ist beiden: der Master mit der RRULE wird nie
- * COMPLETED, solange es ein naechstes Vorkommen gibt. In Yuvomis Zeilenmodell
+ * COMPLETED, solange es ein naechstes Vorkommen gibt. In Mochis Zeilenmodell
  * (eine Zeile je Vorkommen) heisst das: die Folgeinstanz UEBERNIMMT den Master -
  * UID, Objekt-URL, Konto und die fremde Regel -, und ihr Push rueckt dort DUE
  * vor, setzt NEEDS-ACTION und laesst die RRULE stehen (`keepsForeignRule`).
@@ -1550,7 +1550,7 @@ async function uploadNewTodo(client, collection, module, row, accountId) {
  * hier NACH ihr gestellt.
  *
  * Eine Aufgabe trägt ihr Ziel selbst. Ein Einkaufsartikel erbt es von der
- * Zuordnung seiner Yuvomi-Liste (`shoppingSelectionsOf`): er wartet hier,
+ * Zuordnung seiner Mochi-Liste (`shoppingSelectionsOf`): er wartet hier,
  * solange die Liste, in der er JETZT liegt, dieser Server-Liste zugeordnet ist.
  */
 function waitsForUploadHere(module, now, accountId, collectionUrl) {
@@ -2045,7 +2045,7 @@ export async function processPendingCreations(client, accountId, module, listsBy
  * Hier angelegte Einkaufsartikel einer gespiegelten Liste hochladen (#831).
  *
  * Ein Einkaufsartikel trägt - anders als eine Aufgabe - kein eigenes Ziel: die
- * Zuordnung Server-Liste ↔ Yuvomi-Liste steht schon in
+ * Zuordnung Server-Liste ↔ Mochi-Liste steht schon in
  * caldav_reminder_selection, und genau sie ist die Zielangabe. Deshalb braucht
  * dieser Weg weder Zielspalten noch eine Migration; Kandidat ist jeder Artikel
  * der zugeordneten Liste, der noch kein Spiegel ist.
@@ -2161,7 +2161,7 @@ export function releaseStrandedShoppingMoves(accountId) {
     if (shoppingMappingsOf(row.list_id).length) continue;
     withTx(db.get(), () => releaseShoppingMirror(row));
     released++;
-    log.info(`Shopping item ${row.id} was moved to a list that is no longer mirrored; its entry on the server is removed and the item stays in Yuvomi.`);
+    log.info(`Shopping item ${row.id} was moved to a list that is no longer mirrored; its entry on the server is removed and the item stays in Mochi.`);
   }
   return released;
 }
@@ -2835,7 +2835,7 @@ export async function processPendingDeletions(client, accountId, module, objectI
 /**
  * Schiebt lokal bearbeitete Spiegel-Einträge zum Server. Geändert wird das
  * Originalobjekt, nicht ein neu gebautes: sonst verlöre die Aufgabe auf dem
- * Server alles, was Yuvomi nicht kennt (Alarme, Unterlisten, Beziehungen).
+ * Server alles, was Mochi nicht kennt (Alarme, Unterlisten, Beziehungen).
  * CATEGORIES gehört seit #586 nicht mehr dazu - die Tag-Liste ist vollständig
  * gespiegelt und wird deshalb bewusst verwaltet.
  *

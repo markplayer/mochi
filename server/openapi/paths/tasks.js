@@ -54,7 +54,7 @@ const NOT_THE_AUTHOR = apiError('The caller did not write the comment (deleting 
 const repeatable = (name, items, description) => ({
   name, in: 'query', required: false, explode: true, style: 'form', schema: { type: 'array', items }, description,
 });
-const FOREIGN_SERIES_CONFLICT = apiError('The task repeats in another app with a rule Yuvomi cannot follow (reason `task_foreign_series`, rule in `external_rrule`, no `is_recurring` here): ticking it off here would end the series there, so it is ticked off in that app (#2506). Other changes stay allowed.');
+const FOREIGN_SERIES_CONFLICT = apiError('The task repeats in another app with a rule Mochi cannot follow (reason `task_foreign_series`, rule in `external_rrule`, no `is_recurring` here): ticking it off here would end the series there, so it is ticked off in that app (#2506). Other changes stay allowed.');
 const LOCKED = apiError('The task is locked and the caller is neither its creator nor an administrator (reason `task_locked`), or there is no write access to tasks.');
 const NO_TASK = apiError('The task does not exist or is not visible to the caller.');
 
@@ -109,7 +109,7 @@ export function tasksPaths() {
         summary: 'List completed tasks, newest first',
         tag: 'Tasks',
         responses: answers(200, 'Successful response'),
-        description: 'The household history of who completed which task, and when (#791). Each entry carries both people: `user_id` is who ticked it off and `done_by_user_id` is who was named as having done it (#1205, null when nobody was), with `person_user_id` resolving the two into the one the entry displays. `source` is `null` for a completion in Yuvomi and `"caldav"` for one taken over by the inbound CalDAV sync when the task was ticked off in a reminders app (#1836); such an entry carries no person, since the sync cannot tell who ticked it off, and its time is the COMPLETED stamp of the reminder where it has one. Recording started with the release that introduced it, so nothing before that appears. Timestamps are UTC instants; which calendar day one belongs to is a question for the display timezone, which is why there is no date range here. Only tasks the caller may see are returned, evaluated live against the task - a task later set to private disappears from the history too; a paired display gets only tasks with visibility `all` (the wall rule), even one that names it as an assignee. Subtasks are never recorded: a checklist item is part of its parent instruction, and the completion of the parent is the event.',
+        description: 'The household history of who completed which task, and when (#791). Each entry carries both people: `user_id` is who ticked it off and `done_by_user_id` is who was named as having done it (#1205, null when nobody was), with `person_user_id` resolving the two into the one the entry displays. `source` is `null` for a completion in Mochi and `"caldav"` for one taken over by the inbound CalDAV sync when the task was ticked off in a reminders app (#1836); such an entry carries no person, since the sync cannot tell who ticked it off, and its time is the COMPLETED stamp of the reminder where it has one. Recording started with the release that introduced it, so nothing before that appears. Timestamps are UTC instants; which calendar day one belongs to is a question for the display timezone, which is why there is no date range here. Only tasks the caller may see are returned, evaluated live against the task - a task later set to private disappears from the history too; a paired display gets only tasks with visibility `all` (the wall rule), even one that names it as an assignee. Subtasks are never recorded: a checklist item is part of its parent instruction, and the completion of the parent is the event.',
         params: [
           { name: 'limit',     in: 'query', required: false, schema: { type: 'integer', minimum: 1, maximum: 200, default: 50 } },
           { name: 'user_id',   in: 'query', required: false, schema: { type: 'integer', minimum: 1 }, description: 'Only completions attributed to this member. That is whoever was named as having done the task (#1205), and the person who ticked it off where nobody was named - the same person the entry displays, so filtering and display cannot disagree.' },
@@ -256,7 +256,7 @@ const CAT_EXISTS = '`category_exists` (409, a category with this name already ex
 const CAT_GONE = '`tasks_category_not_found` (404, the category does not exist - deleted)';
 const CAT_DELETE = '`category_in_use` (409, tasks still use the category; `count` carries how many), `category_last` (409, the last category cannot be deleted)';
 const TAG_GONE = '`tasks_tag_not_found` (404, renamed or removed in the meantime)';
-const FOREIGN_SERIES = '`task_foreign_series` (409, the task repeats in another app with a rule Yuvomi cannot follow - it is in `external_rrule` - and is ticked off there, #2506)';
+const FOREIGN_SERIES = '`task_foreign_series` (409, the task repeats in another app with a rule Mochi cannot follow - it is in `external_rrule` - and is ticked off there, #2506)';
 
 const CASE_REASONS = {
   '/api/v1/tasks/tags/{tag}': { put: TAG_GONE, delete: TAG_GONE },

@@ -1377,7 +1377,7 @@ function renderIngredientSections(recipe) {
 /* DIE BESTAETIGTE ZUORDNUNG ZU EINER VORRATSZEILE (#1314, Stufe 1).
  *
  * Sie steht im Rezeptdetail, neben der Zutat, und nirgends sonst: eine eigene
- * Zuordnungsseite oeffnet niemand ein zweites Mal (#1314, Punkt 2). Yuvomi
+ * Zuordnungsseite oeffnet niemand ein zweites Mal (#1314, Punkt 2). Mochi
  * schlaegt dabei NICHTS vor - auch dann nicht, wenn eine Vorratszeile genauso
  * heisst. Ein geratener Treffer waere der gepflegte Katalog, eine Ableitung
  * nach der anderen (docs/DECISIONS.md Abschnitt 7).
@@ -1637,7 +1637,7 @@ async function openPantryMatchModal(recipe, ingredientName) {
  * Auswahlfeld, beschriftet mit der Zutat. Gespeichert wird nur, was sich
  * geaendert hat, Zutat fuer Zutat ueber denselben Endpunkt wie der
  * Einzeldialog - er kennt keine Sammelform, und eine eigene waere eine zweite
- * Fassung derselben Regel (Yuvomi raet nichts, es gilt nur Bestaetigtes).
+ * Fassung derselben Regel (Mochi raet nichts, es gilt nur Bestaetigtes).
  */
 async function openPantryBulkMatchModal(recipe) {
   if (!mayMatchIngredient(recipe.id)) return;

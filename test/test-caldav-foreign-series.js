@@ -1,10 +1,10 @@
 /**
- * Test: eine Serie aus iOS Erinnerungen oder Tasks.org hakt Yuvomi so ab, wie
+ * Test: eine Serie aus iOS Erinnerungen oder Tasks.org hakt Mochi so ab, wie
  * die besitzende App es tut (#2506, #2515).
  *
  * Seit #2542 merkt sich der Inbound die fremde Regel (`external_rrule`) und
  * sperrt das Abhaken. Hier kommt der Umbau dazu:
- *   - ein Normalisierer bringt die fremde Regel in die Yuvomi-Teilmenge
+ *   - ein Normalisierer bringt die fremde Regel in die Mochi-Teilmenge
  *     (Reihenfolge, INTERVAL=1 und WKST=MO fallen weg); COUNT und alles, was
  *     `RRULE_RE` nicht kennt, ist nicht abbildbar und bleibt gesperrt;
  *   - eine abbildbare Serie kommt als Serie an (`is_recurring = 1`) und ist
@@ -137,7 +137,7 @@ function copies() {
 
 // ── Normalisierer ───────────────────────────────────────────────────────────
 
-test('Normalisierer: die Grundformen von iOS und Tasks.org kommen in Yuvomis Teilmenge (#2515)', () => {
+test('Normalisierer: die Grundformen von iOS und Tasks.org kommen in Mochis Teilmenge (#2515)', () => {
   const { mappableForeignRule: norm } = todoOutbound;
   assert.equal(norm('FREQ=DAILY;INTERVAL=1'), 'FREQ=DAILY');
   assert.equal(norm('RRULE:FREQ=WEEKLY;INTERVAL=1;WKST=MO;BYDAY=MO,WE'), 'FREQ=WEEKLY;BYDAY=MO,WE');
@@ -152,7 +152,7 @@ test('Normalisierer: die Grundformen von iOS und Tasks.org kommen in Yuvomis Tei
 test('Normalisierer: COUNT und alles ausserhalb von RRULE_RE ist nicht abbildbar (#2515)', () => {
   const { mappableForeignRule: norm } = todoOutbound;
   for (const rule of [
-    'FREQ=DAILY;COUNT=5',             // Yuvomi zaehlt an Aufgaben nicht herunter
+    'FREQ=DAILY;COUNT=5',             // Mochi zaehlt an Aufgaben nicht herunter
     'FREQ=MONTHLY;BYMONTHDAY=15',     // Apple "monatlich am 15."
     'FREQ=MONTHLY;BYMONTHDAY=1,15',
     'FREQ=MONTHLY;BYDAY=2TU',         // Ordinal
@@ -167,7 +167,7 @@ test('Normalisierer: COUNT und alles ausserhalb von RRULE_RE ist nicht abbildbar
   ]) assert.equal(norm(rule), null, String(rule));
 });
 
-// Abbildbar heisst: Yuvomi rechnet das naechste Vorkommen so, wie RFC 5545 es
+// Abbildbar heisst: Mochi rechnet das naechste Vorkommen so, wie RFC 5545 es
 // meint (Review auf #2543). Ein kleiner Nachrechner nach RFC fuer die Teilmenge
 // steht gegen `nextDueAfterCompletion`, fuer JEDE Kombination, die der
 // Normalisierer annimmt, und jeden Anker ueber drei Jahre, der ein Vorkommen
@@ -310,7 +310,7 @@ test('Abhaken: der Master bleibt offen und rueckt vor, die RRULE bleibt, dazu ei
   assert.deepEqual(todoLines(data, 'DUE'), [`DUE;VALUE=DATE:${icsDay(dayKey(1))}`], 'DUE rueckt vor');
   assert.deepEqual(todoLines(data, 'DTSTART'), [`DTSTART;VALUE=DATE:${icsDay(dayKey(1))}`], 'DTSTART rueckt mit');
   assert.deepEqual(todoLines(data, 'RRULE'), ['RRULE:FREQ=DAILY;INTERVAL=1'], 'die fremde Regel bleibt Wort fuer Wort');
-  assert.deepEqual(todoLines(data, 'X-YUVOMI-RRULE'), [], 'keine Yuvomi-Marke auf der fremden Regel');
+  assert.deepEqual(todoLines(data, 'X-YUVOMI-RRULE'), [], 'keine Mochi-Marke auf der fremden Regel');
 
   const [copy, ...more] = copies();
   assert.ok(copy, 'die erledigte Kopie fehlt auf dem Server');
@@ -613,7 +613,7 @@ test('Der Push ueberspringt eine Vormerkung, deren Zeile den Master inzwischen a
 });
 
 test('DTSTART, das nicht genau DUE ist, sperrt; nach dem Abhaken bleibt Start gleich DUE (Review #2543)', async () => {
-  // Start 08:00, faellig 09:00, ein Alarm relativ zum Start: rueckte Yuvomi den
+  // Start 08:00, faellig 09:00, ein Alarm relativ zum Start: rueckte Mochi den
   // Start auf Mitternacht, kaeme der Alarm am Vorabend.
   reset();
   const day = icsDay(dayKey(0));

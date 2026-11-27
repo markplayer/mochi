@@ -1,5 +1,5 @@
 /**
- * Cold start measurement for /calendar - Yuvomi
+ * Cold start measurement for /calendar - Mochi
  *
  * Ausführen: node scripts/measure-cold-start.mjs
  *

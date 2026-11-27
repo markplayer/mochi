@@ -32,7 +32,7 @@ const PKG_VERSION = (() => {
 
 const log = createLogger('ModuleGithub');
 
-export const GITHUB_USER_AGENT = `yuvomi/${PKG_VERSION}`;
+export const GITHUB_USER_AGENT = `mochi/${PKG_VERSION}`;
 const API = 'https://api.github.com';
 const MAX_HOPS = 5;
 const TIMEOUT_MS = 30_000;
@@ -321,7 +321,7 @@ export function createGithubInstaller({
       // under the label of the latest release.
       if (typeof latest.tag_name === 'string' && isValidRef(latest.tag_name)) return latest.tag_name;
       throw new InstallError('ref_not_found',
-        'The latest release has a tag name Yuvomi cannot use. Open the release and install from its tag or tree URL instead.');
+        'The latest release has a tag name Mochi cannot use. Open the release and install from its tag or tree URL instead.');
     }
     const repo = await githubJson(repoPath, signal);
     if (!repo) throw new InstallError('repo_not_found', 'The GitHub repository was not found (or is private).');

@@ -56,7 +56,7 @@ export function screensaverPaths() {
           description: 'Immich asset ID, a UUID (either letter case). Any other shape answers 400, also when Immich is not configured.',
           schema: { type: 'string', pattern: SCREENSAVER_PHOTO_ID_PATTERN },
         }],
-        description: 'Proxies the image bytes from Immich. It is fetched through Yuvomi rather than '
+        description: 'Proxies the image bytes from Immich. It is fetched through Mochi rather than '
           + 'linked directly so the browser never needs the Immich token.',
       })),
     },

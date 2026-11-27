@@ -9,7 +9,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="index, follow">
   <meta name="color-scheme" content="light dark">
-  <title>Yuvomi - The Self-Hosted Family Planner</title>
+  <title>Mochi - The Self-Hosted Family Planner</title>
   <!-- Der <title> behaelt "Family Planner": das ist die Kategorie, unter der
        gesucht wird, und die Positionierung aus PRODUCT.md. Die Reichweite
        gehoert in die Beschreibung, die dafuer Platz hat - der bestaetigte
@@ -20,16 +20,16 @@
   <meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#191816" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Yuvomi - The Self-Hosted Family Planner">
+  <meta property="og:title" content="Mochi - The Self-Hosted Family Planner">
   <meta property="og:description" content="Calendar, tasks, meals, shopping and budget in one app on your own hardware - for families, couples and one-person households. No subscription, no trackers.">
   <meta property="og:image" content="https://yuvomi.cloud/og-image.png">
   <meta property="og:url" content="https://yuvomi.cloud/">
-  <meta property="og:site_name" content="Yuvomi">
+  <meta property="og:site_name" content="Mochi">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="de_DE">
-  <meta property="og:image:alt" content="Yuvomi - one home instead of many subscriptions, beside the overview of the self-hosted family planner in a browser window">
+  <meta property="og:image:alt" content="Mochi - one home instead of many subscriptions, beside the overview of the self-hosted family planner in a browser window">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Yuvomi - The Self-Hosted Family Planner">
+  <meta name="twitter:title" content="Mochi - The Self-Hosted Family Planner">
   <meta name="twitter:description" content="Calendar, tasks, meals, shopping and budget in one app on your own hardware - for families, couples and one-person households. No subscription, no trackers.">
   <meta name="twitter:image" content="https://yuvomi.cloud/twitter-image.png">
   <link rel="canonical" href="https://yuvomi.cloud/">
@@ -46,16 +46,16 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "Yuvomi",
+    "name": "Mochi",
     "description": "Self-hosted planner for families, couples and one-person households: calendar, tasks, meals, shopping and budget in one app on your own hardware. No subscription, no ads, no trackers.",
     "url": "https://yuvomi.cloud/",
     "image": "https://yuvomi.cloud/og-image.png",
     "applicationCategory": "HomeApplication",
     "operatingSystem": "Linux container (Docker or Podman) on amd64 or arm64; used in any modern browser",
-    "license": "https://github.com/ulsklyc/yuvomi/blob/main/LICENSE",
+    "license": "https://github.com/markplayer/mochi/blob/main/LICENSE",
     "isAccessibleForFree": true,
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-    "sameAs": ["https://github.com/ulsklyc/yuvomi"]
+    "sameAs": ["https://github.com/markplayer/mochi"]
   }
   </script>
   <!-- Vor dem ersten Bild: `js`, Sprache und gespeichertes Theme. Die drei
@@ -104,7 +104,7 @@
             srcset: p.replace(/\.png$/, '@1x.webp') + ' ' + w[0] + 'w, ' + p.replace(/\.png$/, '.webp') + ' ' + w[1] + 'w'
               + (w[2] ? ', ' + p.replace(/\.png$/, '@2400.webp') + ' ' + w[2] + 'w' : '') },
           k = document.createElement('link');
-        window.YuvomiHero = hero;
+        window.MochiHero = hero;
         /* Auf jeder Breite (S4, Critique 2026-10-30). Bis dahin nur am
            breiten Schirm: am Telefon war der Text (.hero-sub) das LCP-Element,
            und ein frueher Preload nahm Stylesheet und Schrift die Leitung
@@ -1375,7 +1375,7 @@
        duplicate the in-hero Install button above the fold. No-JS keeps it visible. */
     /* visibility, not just opacity: pointer-events keeps the mouse out but an
        opacity-0 link is still in the tab order, so keyboard users hit an
-       invisible "Install Yuvomi" while the hero was still on screen. .to-top
+       invisible "Install Mochi" while the hero was still on screen. .to-top
        (site.css) does it the same way. */
     /* Arrival and release spring with the app's curve (--ease-glass, site.css,
        S10): the pill rises 12px into place and settles; opacity stays on
@@ -1541,7 +1541,7 @@
 <nav class="topbar" data-t-aria="nav_main" aria-label="Main">
   <div class="nav-progress" aria-hidden="true"><span id="navBar"></span></div>
   <div class="bar-row">
-    <a href="#top" class="nav-logo"><svg viewBox="0 0 160 160" fill="none" aria-hidden="true"><defs><linearGradient id="logo-g-bar" x1="0" y1="0" x2="160" y2="160" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#6c3aed"/></linearGradient></defs><rect width="160" height="160" rx="36" fill="url(#logo-g-bar)"/><g fill="white" fill-opacity="0.82"><circle cx="64" cy="72" r="27"/><circle cx="100" cy="78" r="25"/><circle cx="80" cy="106" r="24"/></g></svg>Yuvomi</a>
+    <a href="#top" class="nav-logo"><svg viewBox="0 0 160 160" fill="none" aria-hidden="true"><defs><linearGradient id="logo-g-bar" x1="0" y1="0" x2="160" y2="160" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#6c3aed"/></linearGradient></defs><rect width="160" height="160" rx="36" fill="url(#logo-g-bar)"/><g fill="white" fill-opacity="0.82"><circle cx="64" cy="72" r="27"/><circle cx="100" cy="78" r="25"/><circle cx="80" cy="106" r="24"/></g></svg>Mochi</a>
     <!-- Vier Laeufe lang gemeldet: 15,2 Bildschirme Desktop und 25,2 mobil ohne
          jede Positionsanzeige und ohne Weg, das Dokument zu ueberfliegen. Die
          Linie darueber beantwortet "wo bin ich", dieses Menue "was kommt noch".
@@ -1565,7 +1565,7 @@
         <div class="nav-lang" id="langSeg" role="group" aria-label="Language" data-t-aria="lang_aria"><button class="nav-btn" type="button" lang="en" data-lang="en" aria-pressed="true" title="Read in English">EN</button><button class="nav-btn" type="button" lang="de" data-lang="de" aria-pressed="false" title="Auf Deutsch lesen">DE</button></div>
         <button class="nav-btn nav-theme" id="themeBtn" type="button" data-mode="system" aria-label="Theme: system - switch to light" title="Theme: system - switch to light"><svg class="ico-system" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><svg class="ico-light" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><svg class="ico-dark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span class="nav-theme-label">System</span></button>
       </div>
-      <a href="https://github.com/ulsklyc/yuvomi" class="nav-btn nav-gh" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg><span class="nav-gh-label" data-t="nav_gh">GitHub</span></a>
+      <a href="https://github.com/markplayer/mochi" class="nav-btn nav-gh" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg><span class="nav-gh-label" data-t="nav_gh">GitHub</span></a>
       <a href="install.html" class="nav-btn nav-install"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span class="nav-install-label" data-t="nav_install">Install</span></a>
     </div>
   </div>
@@ -1573,11 +1573,11 @@
 
 <!-- Sticky thumb-zone Install CTA (phones only). No aria-label: it carried a
      hardcoded English one that overrode the translated visible text, so a
-     German reader's screen reader announced "Install Yuvomi" over "Yuvomi
+     German reader's screen reader announced "Install Mochi" over "Mochi
      installieren". The span is the accessible name. -->
 <a href="install.html" class="mobile-cta">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-  <span data-t="hero_install">Install Yuvomi</span>
+  <span data-t="hero_install">Install Mochi</span>
 </a>
 </header>
 
@@ -1597,13 +1597,13 @@
            the homelab criteria are one scroll away, in the grid that owns them. -->
       <p class="hero-sub" data-t="hero_sub">Calendar, tasks, meals, shopping and money in one app whose parts work together. It runs on your own computer at home - for a family, a couple, or just you.</p>
       <div class="hero-actions">
-        <a href="install.html" class="btn btn-primary"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span data-t="hero_install">Install Yuvomi</span></a>
+        <a href="install.html" class="btn btn-primary"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span data-t="hero_install">Install Mochi</span></a>
         <!-- Eine Hauptaktion (S1, Critique 2026-10-30): der zweite Weg ist ein
              leiser Link statt eines gleich grossen Knopfs - zwei gleich laute
              Knoepfe lassen die Wahl beim Leser, und die eine, um die es geht,
              ist Installieren. Er fuehrt in den Tagesablauf, nicht in eine
              Galerie. -->
-        <a href="#screens" class="hero-more"><span data-t="hero_demo">See a day with Yuvomi</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a href="#screens" class="hero-more"><span data-t="hero_demo">See a day with Mochi</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       </div>
     </div>
     <div class="hero-visual">
@@ -1616,13 +1616,13 @@
 
              Welche Aufnahme (Theme, Sprache, Breite) entscheidet seit S7 das
              Kopfskript und startet sie dort als Preload; das Inline-Skript
-             hier uebernimmt nur dessen Auswahl (window.YuvomiHero). Breiten-
+             hier uebernimmt nur dessen Auswahl (window.MochiHero). Breiten-
              statt Dichte-Deskriptoren: mit "1x, 2x" nahm ein DPR-1-Schirm die
              700px-Datei fuer den 1150px-Rahmen, gemessen 0,61 der noetigen
              Pixel - genau der Fehler, den die Galerie schon behoben hatte. -->
-        <img class="sc" data-shot-profile="lead" data-light="screenshots/dashboard-light-web.png" data-dark="screenshots/dashboard-dark-web.png" data-light-m="screenshots/dashboard-light-mobile.png" data-dark-m="screenshots/dashboard-dark-mobile.png" data-sizes="(max-width: 569px) 70vw, (max-width: 860px) 364px, (max-width: 1199px) 68vw, 828px" alt="Yuvomi overview showing what is on today for the whole family, with the family, birthday and reward cards below" data-alt-t="alt_hero" width="1400" height="1050" loading="eager" fetchpriority="high" decoding="async" id="heroShot">
-        <script>(function(i,H){if(!i)return;if(!H){i.src=i.dataset.light;return;}i.onerror=function(){i.onerror=null;i.srcset='';i.src=H.base;};i.sizes=H.sizes;i.srcset=H.srcset;i.src=H.src;})(document.getElementById('heroShot'),window.YuvomiHero);</script>
-        <noscript><img class="sc" src="screenshots/dashboard-light-web.png" srcset="screenshots/dashboard-light-web@1x.webp 700w, screenshots/dashboard-light-web.webp 1400w, screenshots/dashboard-light-web@2400.webp 2400w" sizes="(max-width: 1199px) 68vw, 828px" alt="Yuvomi overview showing what is on today for the whole family, with the family, birthday and reward cards below" width="1400" height="1050"></noscript>
+        <img class="sc" data-shot-profile="lead" data-light="screenshots/dashboard-light-web.png" data-dark="screenshots/dashboard-dark-web.png" data-light-m="screenshots/dashboard-light-mobile.png" data-dark-m="screenshots/dashboard-dark-mobile.png" data-sizes="(max-width: 569px) 70vw, (max-width: 860px) 364px, (max-width: 1199px) 68vw, 828px" alt="Mochi overview showing what is on today for the whole family, with the family, birthday and reward cards below" data-alt-t="alt_hero" width="1400" height="1050" loading="eager" fetchpriority="high" decoding="async" id="heroShot">
+        <script>(function(i,H){if(!i)return;if(!H){i.src=i.dataset.light;return;}i.onerror=function(){i.onerror=null;i.srcset='';i.src=H.base;};i.sizes=H.sizes;i.srcset=H.srcset;i.src=H.src;})(document.getElementById('heroShot'),window.MochiHero);</script>
+        <noscript><img class="sc" src="screenshots/dashboard-light-web.png" srcset="screenshots/dashboard-light-web@1x.webp 700w, screenshots/dashboard-light-web.webp 1400w, screenshots/dashboard-light-web@2400.webp 2400w" sizes="(max-width: 1199px) 68vw, 828px" alt="Mochi overview showing what is on today for the whole family, with the family, birthday and reward cards below" width="1400" height="1050"></noscript>
       </div>
       <!-- Das Wandtablet (S3, Critique 2026-10-30), das dritte Geraet der
            Buehne. Seit S7 ein Ausschnitt (crops/hero-wall, 16:10 von oben
@@ -1640,8 +1640,8 @@
            (414 KB), sobald das Woerterbuch-Skript das erste Layout ausloeste -
            vor applyShots(), und in jedem Theme und jeder Sprache. -->
       <div class="hero-float">
-        <img class="sc" data-light="screenshots/shopping-light-mobile.png" data-dark="screenshots/shopping-dark-mobile.png" alt="Yuvomi shopping list on mobile" data-alt-t="alt_hero_m" loading="lazy" decoding="async" width="440" height="956">
-        <noscript><img class="sc" src="screenshots/shopping-light-mobile.png" alt="Yuvomi shopping list on mobile" loading="lazy" decoding="async" width="440" height="956"></noscript>
+        <img class="sc" data-light="screenshots/shopping-light-mobile.png" data-dark="screenshots/shopping-dark-mobile.png" alt="Mochi shopping list on mobile" data-alt-t="alt_hero_m" loading="lazy" decoding="async" width="440" height="956">
+        <noscript><img class="sc" src="screenshots/shopping-light-mobile.png" alt="Mochi shopping list on mobile" loading="lazy" decoding="async" width="440" height="956"></noscript>
       </div>
     </div>
     <!-- Eine leise Zeile statt zwei Baender (S1, Critique 2026-10-30): der
@@ -1665,7 +1665,7 @@
              stays on phones, where it used to be the one that got dropped. It links
              the app's full list of outbound connections (README, "Outbound"), not
              the website's privacy policy: the claim is about the app. -->
-        <a class="pi proof-link" href="https://github.com/ulsklyc/yuvomi#install" data-href-en="https://github.com/ulsklyc/yuvomi#install" data-href-de="https://github.com/ulsklyc/yuvomi/blob/main/README.de.md#installieren"><b>0</b> <span data-t="proof_telemetry">trackers</span></a>
+        <a class="pi proof-link" href="https://github.com/markplayer/mochi#install" data-href-en="https://github.com/markplayer/mochi#install" data-href-de="https://github.com/markplayer/mochi/blob/main/README.de.md#installieren"><b>0</b> <span data-t="proof_telemetry">trackers</span></a>
         <span class="pi" data-t="proof_mit">MIT licensed</span>
         <!-- Keine Versionsnummer mehr hier (S2, Critique 2026-10-30): sie stand
              dreimal auf der Seite. Version und Datum stehen jetzt in "Gehoert
@@ -1697,12 +1697,12 @@
       long_q2:'What if I want my data somewhere else?', long_k2:'Copying one file is the whole export.', long_a2:'Everything lives in a single SQLite file on your own disk, unless you moved documents to a folder, WebDAV or Google Drive; those files need their own backup. Scheduled backups write a restorable archive on top of that, and the documented API plus the MCP endpoint pull anything out in whatever shape you need.',
       long_q3:'What if I lose the encryption key?', long_k3:'Then the database is gone, and we cannot help you.', long_a3:'That is the honest answer: the encryption (SQLCipher, AES-256) has no recovery path and no back door, which is the whole point. Keep the key the way you keep the ones that matter, in a password manager or on paper somewhere safe. Encryption is optional; if you would rather not carry that risk, leave it off and the file stays readable.',
       long_q4:'How safe is access from outside?', long_k4:'Every account can add a second factor, and an admin can require it for the whole household.', long_a4:'Sign-in then also asks for a six-digit code from an authenticator app on the phone (TOTP), with recovery codes as the way back. New members join through an invite link and pick their own password. If you already run a single sign-on service (OIDC, such as Authentik or Keycloak), password login can be switched off for the household, and a lost phone is signed out from any of your other devices.',
-      long_q5:'Is there an app in the store?', long_k5:'No, and you do not need one.', long_a5:'Yuvomi is a web app that installs from the browser: open it on the phone, choose “Add to Home Screen” (on an iPhone from the share menu), and it starts full screen like any other app. Reminders arrive as push notifications even while it is closed; for that your server needs HTTPS. Updates come with the server, so every phone is on the same version without a store review in between.',
+      long_q5:'Is there an app in the store?', long_k5:'No, and you do not need one.', long_a5:'Mochi is a web app that installs from the browser: open it on the phone, choose “Add to Home Screen” (on an iPhone from the share menu), and it starts full screen like any other app. Reminders arrive as push notifications even while it is closed; for that your server needs HTTPS. Updates come with the server, so every phone is on the same version without a store review in between.',
       long_q6:'Does it work without signal?', long_k6:'For reading, yes.', long_a6:'Calendar, tasks, the shopping list, contacts and the overview keep the state your phone last loaded, so the list stays readable in the supermarket basement, with a strip at the top saying it is the saved state. Changes need a connection again: ticking something off while offline is refused with a note instead of being lost silently. A device signed out remotely loses offline access once it is back online, at the latest when its session expires. A wall tablet keeps showing its lists for up to 72 hours without contact with your server, also after a restart.',
-      long_q7:'Do I still need my CalDAV or Nextcloud server?', long_k7:'Only if you want to keep using it.', long_a7:'Yuvomi keeps everything in its own database and runs fine on its own. It is not a CalDAV server itself, though: it syncs with yours, events both ways, tasks and shopping items through CalDAV reminders, and contacts it fetches over CardDAV. So if you want to keep editing in Apple Calendar or Thunderbird, keep the server and let Yuvomi sync with it; to just see the family calendar elsewhere, its ICS feed is enough. Nextcloud also works as WebDAV storage for documents and backups.',
-      long_q8:'Does it work with Home Assistant?', long_k8:'Yes: it runs as an app in Home Assistant itself and talks to it through open interfaces.', long_a8:'Calendar, waste collection and birthdays come as ICS feeds that Home Assistant’s Remote Calendar reads. Reminders can go to a webhook, and everything else is in the documented REST API, with tokens you can limit to single modules, read or write. On Home Assistant OS, Yuvomi itself installs as an app from its own repository. There is no official integration with entities of its own.',
+      long_q7:'Do I still need my CalDAV or Nextcloud server?', long_k7:'Only if you want to keep using it.', long_a7:'Mochi keeps everything in its own database and runs fine on its own. It is not a CalDAV server itself, though: it syncs with yours, events both ways, tasks and shopping items through CalDAV reminders, and contacts it fetches over CardDAV. So if you want to keep editing in Apple Calendar or Thunderbird, keep the server and let Mochi sync with it; to just see the family calendar elsewhere, its ICS feed is enough. Nextcloud also works as WebDAV storage for documents and backups.',
+      long_q8:'Does it work with Home Assistant?', long_k8:'Yes: it runs as an app in Home Assistant itself and talks to it through open interfaces.', long_a8:'Calendar, waste collection and birthdays come as ICS feeds that Home Assistant’s Remote Calendar reads. Reminders can go to a webhook, and everything else is in the documented REST API, with tokens you can limit to single modules, read or write. On Home Assistant OS, Mochi itself installs as an app from its own repository. There is no official integration with entities of its own.',
       long_title:'The questions worth asking first',
-      alt_c_cal:'Yuvomi calendar showing appointments, tasks and birthdays for the whole household',
+      alt_c_cal:'Mochi calendar showing appointments, tasks and birthdays for the whole household',
       jump_label:'Jump to', jump_aria:'Jump to a section',
       jump_screens:'A day at home', jump_swap:'What it replaces', jump_handoff:'Why one app', jump_family:'For the family',
       jump_modules:'What’s inside', jump_longevity:'Before you commit', jump_install:'Where it runs',
@@ -1719,10 +1719,10 @@
       fam_inv_lead:'No server and no terminal for you - only the link.',
       fam_inv_1:'Open the invite link your admin sent you. It works for seven days; after that, ask for a new one.',
       fam_inv_2:'Choose a username, unless the invite already set one, and your own password. If your household signs in with single sign-on, there is no password to pick.',
-      fam_inv_3:'Sign in, then put Yuvomi on your home screen: tap Install when the app offers it, or on iPhone and iPad open the Share menu and choose Add to Home Screen.',
+      fam_inv_3:'Sign in, then put Mochi on your home screen: tap Install when the app offers it, or on iPhone and iPad open the Share menu and choose Add to Home Screen.',
       swap_rel:'is replaced by',
       swap_title:'Six apps, and one person who remembers it all.',
-      swap_desc:'Each with its own account and its own copy of your life on someone else’s server, and none knows what the others know. So someone at home keeps the connections in their head. Yuvomi takes that on, and every line below works today.',
+      swap_desc:'Each with its own account and its own copy of your life on someone else’s server, and none knows what the others know. So someone at home keeps the connections in their head. Mochi takes that on, and every line below works today.',
       swap_1_a:'a to-do & task app',                 swap_1_b:'<b>Tasks</b>',
       swap_2_a:'a family calendar app',              swap_2_b:'<b>Calendar</b>',
       swap_3_a:'a meal planner & recipe app',        swap_3_b:'<b>Meals & Recipes</b>',
@@ -1744,8 +1744,8 @@
       ho_2_d:'Any task can carry points. They go to whoever did it - the assignee, or the person picked when it is ticked off - and buy rewards from a catalog you control.',
       ho_3_a:'A receipt gets filed', ho_3_b:'It’s attached to the expense',
       ho_3_d:'Attach it to the budget entry from the documents you already keep, or upload it on the spot. Filed once, findable from both sides.',
-      alt_hero:"Yuvomi overview showing what is on today for the whole family, with the family, birthday and reward cards below",
-      alt_hero_m:"Yuvomi shopping list on mobile",
+      alt_hero:"Mochi overview showing what is on today for the whole family, with the family, birthday and reward cards below",
+      alt_hero_m:"Mochi shopping list on mobile",
       alt_f_health_m:"Health vitals on mobile",
       alt_f_tasks_m:"Tasks on mobile",
       alt_f_recipes_m:"Recipes on mobile",
@@ -1761,14 +1761,14 @@
       tb_out_k:'Outbound', tb_out_v:'Out of the box, one update check against the GitHub releases API. Block it and nothing breaks. Everything else reaches out only when you use or switch on a feature that needs it.',
       tb_out_more:'Which features', tb_out_list:'Opening the calendar settings loads the list of holiday countries from openholidaysapi.org, and finding a logo for a subscription looks up the service’s website. If the operator turns them on, a profile picture from Gravatar sends a hash of your email address there, and an admin can install extension modules from GitHub. Weather, public holidays, exchange rates, calendar and contact sync, recipe mirrors, Immich, Paperless or Papra, push and notification channels, cloud storage and backup connect once you switch them on.',
       tb_data_k:'Your data', tb_data_v:'One SQLite file at', tb_data_v2:'Copying it is the whole export, unless documents live outside the database.',
-      hero_install:'Install Yuvomi', hero_demo:'See a day with Yuvomi',
+      hero_install:'Install Mochi', hero_demo:'See a day with Mochi',
       hero_house:'One person sets it up. Everyone else gets an invite link and the app on their phone.',
       gal_eyebrow:'A day at home', gal_title:'From breakfast to bedtime, one plan.',
       gal_desc:'Real screens, no demo account. In the morning who has to be where, at midday what is on the table, in the evening who did what.',
       gal_meals_k:'Meals', gal_meals_c:'<b>What is for dinner is already decided.</b> The whole week from breakfast to snacks, dragged into place and there for everyone at home.',
-      alt_gal_meals:'Yuvomi meal planner showing a week of breakfasts, lunches, dinners and snacks',
+      alt_gal_meals:'Mochi meal planner showing a week of breakfasts, lunches, dinners and snacks',
       alt_fam_notes:"The shared notes board on a phone: pinned notes with emergency numbers, the children's activities and school details, and a holiday checklist",
-      alt_fam_wall:"Yuvomi wall mode on a landscape tablet: the time in large type, today's events, tasks and shopping, who is up today and the weather",
+      alt_fam_wall:"Mochi wall mode on a landscape tablet: the time in large type, today's events, tasks and shopping, who is up today and the weather",
       alt_hero_wall:"The same plan in wall mode on a tablet in the kitchen",
       gal_cal_k:'Calendar', gal_cal_c:'<b>Who has to be where, before anyone asks.</b> Google, iCloud and Nextcloud calendars in one view, synced both ways, and the whole day on a single timeline.',
       proof_modules:'modules', proof_langs:'languages', proof_telemetry:'trackers', proof_mit:'MIT licensed', feat_title:'All of it, and only what you use.',
@@ -1800,7 +1800,7 @@
       m_recipes_t:'Recipes', m_recipes_d:'Create, duplicate and scale reusable recipes, then pre-fill meal slots or send the ingredients to a shopping list. A self-hosted Mealie or Tandoor instance can be mirrored read-only.',
       m_rem_t:'Reminders', m_rem_d:'Reminders on tasks, events, shifts, subscription renewals, warranties, best-before dates and waste pickups, with an in-app badge, opt-in push notifications and household Gotify, ntfy, webhook or email channels.',
       m_backup_t:'Backup', m_backup_d:'Scheduled backups with optional WebDAV upload (Nextcloud, ownCloud, Hetzner, etc.). Every restore saves the current state first, and a backup from another installation restores in the browser, no shell needed.', plat_title:'Runs on your hardware',
-      plat_desc:"Yuvomi comes as a Docker container: one packaged program that runs the same on any home server or NAS.",
+      plat_desc:"Mochi comes as a Docker container: one packaged program that runs the same on any home server or NAS.",
       plat_docker:'Pre-built image, one <code>compose</code> command - or rootless with Podman on RHEL, Fedora and CentOS Stream.',
       tb_out_proof:'What the site itself stores', tb_out_code:'The update check in the source',
       plat_more:'On Proxmox a <a href="install.html#proxmox">community helper script or a Debian container</a> runs it, on Home Assistant OS <a href="install.html#homeassistant">an app next to Home Assistant</a>, on YunoHost <a href="install.html#yunohost">a YunoHost package</a>. Two more routes need no platform of their own: the <a href="install.html#installer">guided web installer</a> and <a href="install.html#source">installing from source</a>.', plat_start:'Start here', plat_guide_docker:'Docker guide', plat_cta:'Every way, step by step: the install guide', plat_ways:'More ways to install', to_top:'Back to top',
@@ -1808,7 +1808,7 @@
       /* "Get started" brach als einziger CTA die Installieren-Verbfamilie
          (nav, hero, Sprungmenue sagen alle "Install") - gleiches Ziel, gleiches
          Icon, also auch dasselbe Verb. */
-      cta_install:'Install Yuvomi', cta_family:'What the family gets',
+      cta_install:'Install Mochi', cta_family:'What the family gets',
       footer_heart:'Made with care for households that keep their data at home.',
       foot_product:'Product', foot_screens:'Screenshots', foot_install:'Install', foot_docs:'Docs & spec',
       foot_guide:'User guide (community)',
@@ -1820,7 +1820,7 @@
       day_aria:'Time of day', day_morning:'Morning', day_midday:'Midday', day_evening:'Evening',
       ho_list_aria:'Four connections between the modules', fam_list_aria:'Three moments at home',
       gal_rew_k:'Rewards', gal_rew_c:'<b>Chores done, points earned, and everyone sees what they are saving for.</b> A parent approves each request, and the history shows who did what.',
-      alt_gal_rew:'Yuvomi rewards with requests waiting for a parent’s approval, pocket money, each child’s points and a history of completed tasks',
+      alt_gal_rew:'Mochi rewards with requests waiting for a parent’s approval, pocket money, each child’s points and a history of completed tasks',
       yours_title:'It belongs to you, not to us.',
       yours_desc:'No account with us, no subscription, no ads and no premium tier that locks half the app away. It runs on a computer in your home and keeps running there.',
       yours_1_t:'Free, and it stays that way.', yours_1_d:'Open source under the MIT license. Every module is included, nothing waits behind a paywall, and anyone can read, keep and run the code.',
@@ -1840,12 +1840,12 @@
       long_q2:'Was, wenn ich meine Daten woanders hin will?', long_k2:'Eine Datei kopieren ist der ganze Export.', long_a2:'Alles liegt in einer einzigen SQLite-Datei auf eurer eigenen Platte, außer ihr habt die Dokumente in einen Ordner, auf WebDAV oder in Google Drive ausgelagert; diese Dateien brauchen eine eigene Sicherung. Geplante Backups schreiben darüber hinaus ein wiederherstellbares Archiv, und die dokumentierte API samt MCP-Endpunkt holt alles in der Form heraus, die ihr braucht.',
       long_q3:'Was, wenn ich den Verschlüsselungsschlüssel verliere?', long_k3:'Dann ist die Datenbank weg, und wir können euch nicht helfen.', long_a3:'Das ist die ehrliche Antwort: Die Verschlüsselung (SQLCipher, AES-256) hat keinen Wiederherstellungsweg und keine Hintertür, und genau das ist ihr Sinn. Verwahrt den Schlüssel wie die, auf die es ankommt, im Passwort-Manager oder auf Papier an einem sicheren Ort. Die Verschlüsselung ist optional; wer dieses Risiko nicht tragen will, lässt sie aus, dann bleibt die Datei lesbar.',
       long_q4:'Wie sicher ist der Zugang von außen?', long_k4:'Jedes Konto kann einen zweiten Faktor bekommen, und ein Admin kann ihn für den ganzen Haushalt verlangen.', long_a4:'Die Anmeldung fragt dann zusätzlich nach einem sechsstelligen Code aus einer Authenticator-App auf dem Handy (TOTP), mit Wiederherstellungscodes als Weg zurück. Neue Mitglieder kommen per Einladungslink und wählen ihr Passwort selbst. Betreibt ihr schon eine zentrale Anmeldung (OIDC, etwa Authentik oder Keycloak), lässt sich die Passwort-Anmeldung für den Haushalt abschalten, und ein verlorenes Handy meldet ihr von jedem eurer anderen Geräte aus ab.',
-      long_q5:'Gibt es eine App im Store?', long_k5:'Nein, und ihr braucht auch keine.', long_a5:'Yuvomi ist eine Web-App, die sich aus dem Browser installiert: auf dem Handy öffnen, „Zum Home-Bildschirm“ wählen (auf dem iPhone über das Teilen-Menü), dann startet sie im Vollbild wie jede andere App. Erinnerungen kommen als Push-Benachrichtigung, auch wenn sie geschlossen ist; dafür braucht euer Server HTTPS. Updates kommen mit dem Server, jedes Handy ist also auf demselben Stand, ohne Store-Prüfung dazwischen.',
-      long_q6:'Funktioniert es ohne Netz?', long_k6:'Zum Lesen ja.', long_a6:'Kalender, Aufgaben, Einkaufsliste, Kontakte und die Übersicht behalten den Stand, den euer Handy zuletzt geladen hat, die Liste bleibt also auch im Supermarktkeller lesbar, mit einem Streifen oben, der sagt, dass es der gespeicherte Stand ist. Änderungen brauchen wieder eine Verbindung: Abhaken ohne Netz lehnt Yuvomi mit einem Hinweis ab, statt es still zu verlieren. Ein aus der Ferne abgemeldetes Gerät verliert den Offline-Zugriff, sobald es wieder online ist, spätestens mit dem Ablauf der Sitzung. Ein Wandtablet zeigt seine Listen bis zu 72 Stunden ohne Kontakt zu eurem Server, auch nach einem Neustart.',
-      long_q7:'Braucht es den CalDAV- oder Nextcloud-Server noch?', long_k7:'Nur, wenn ihr ihn weiter nutzen wollt.', long_a7:'Yuvomi hält alles in seiner eigenen Datenbank und läuft auch ganz für sich. Ein CalDAV-Server ist es selbst aber nicht: Es gleicht sich mit eurem ab, Termine in beide Richtungen, Aufgaben und Einkauf über CalDAV-Erinnerungen, Kontakte holt es per CardDAV. Wer also weiter im Apple-Kalender oder in Thunderbird bearbeiten will, behält den Server und lässt Yuvomi abgleichen; um den Familienkalender woanders nur zu sehen, reicht sein ICS-Feed. Nextcloud taugt außerdem als WebDAV-Ablage für Dokumente und Backups.',
-      long_q8:'Funktioniert es mit Home Assistant?', long_k8:'Ja: Es läuft als App in Home Assistant selbst und spricht über offene Schnittstellen mit ihm.', long_a8:'Kalender, Müllabfuhr und Geburtstage gibt es als ICS-Feeds, die der Remote Calendar von Home Assistant liest. Erinnerungen können an einen Webhook gehen, und alles andere steckt in der dokumentierten REST-API, mit Tokens, die sich auf einzelne Module beschränken lassen, lesend oder schreibend. Auf Home Assistant OS installiert sich Yuvomi selbst als App aus einem eigenen Repository. Eine offizielle Integration mit eigenen Entitäten gibt es nicht.',
+      long_q5:'Gibt es eine App im Store?', long_k5:'Nein, und ihr braucht auch keine.', long_a5:'Mochi ist eine Web-App, die sich aus dem Browser installiert: auf dem Handy öffnen, „Zum Home-Bildschirm“ wählen (auf dem iPhone über das Teilen-Menü), dann startet sie im Vollbild wie jede andere App. Erinnerungen kommen als Push-Benachrichtigung, auch wenn sie geschlossen ist; dafür braucht euer Server HTTPS. Updates kommen mit dem Server, jedes Handy ist also auf demselben Stand, ohne Store-Prüfung dazwischen.',
+      long_q6:'Funktioniert es ohne Netz?', long_k6:'Zum Lesen ja.', long_a6:'Kalender, Aufgaben, Einkaufsliste, Kontakte und die Übersicht behalten den Stand, den euer Handy zuletzt geladen hat, die Liste bleibt also auch im Supermarktkeller lesbar, mit einem Streifen oben, der sagt, dass es der gespeicherte Stand ist. Änderungen brauchen wieder eine Verbindung: Abhaken ohne Netz lehnt Mochi mit einem Hinweis ab, statt es still zu verlieren. Ein aus der Ferne abgemeldetes Gerät verliert den Offline-Zugriff, sobald es wieder online ist, spätestens mit dem Ablauf der Sitzung. Ein Wandtablet zeigt seine Listen bis zu 72 Stunden ohne Kontakt zu eurem Server, auch nach einem Neustart.',
+      long_q7:'Braucht es den CalDAV- oder Nextcloud-Server noch?', long_k7:'Nur, wenn ihr ihn weiter nutzen wollt.', long_a7:'Mochi hält alles in seiner eigenen Datenbank und läuft auch ganz für sich. Ein CalDAV-Server ist es selbst aber nicht: Es gleicht sich mit eurem ab, Termine in beide Richtungen, Aufgaben und Einkauf über CalDAV-Erinnerungen, Kontakte holt es per CardDAV. Wer also weiter im Apple-Kalender oder in Thunderbird bearbeiten will, behält den Server und lässt Mochi abgleichen; um den Familienkalender woanders nur zu sehen, reicht sein ICS-Feed. Nextcloud taugt außerdem als WebDAV-Ablage für Dokumente und Backups.',
+      long_q8:'Funktioniert es mit Home Assistant?', long_k8:'Ja: Es läuft als App in Home Assistant selbst und spricht über offene Schnittstellen mit ihm.', long_a8:'Kalender, Müllabfuhr und Geburtstage gibt es als ICS-Feeds, die der Remote Calendar von Home Assistant liest. Erinnerungen können an einen Webhook gehen, und alles andere steckt in der dokumentierten REST-API, mit Tokens, die sich auf einzelne Module beschränken lassen, lesend oder schreibend. Auf Home Assistant OS installiert sich Mochi selbst als App aus einem eigenen Repository. Eine offizielle Integration mit eigenen Entitäten gibt es nicht.',
       long_title:'Die Fragen, die man vorher stellen sollte',
-      alt_c_cal:'Yuvomi-Kalender mit Terminen, Aufgaben und Geburtstagen des ganzen Haushalts',
+      alt_c_cal:'Mochi-Kalender mit Terminen, Aufgaben und Geburtstagen des ganzen Haushalts',
       jump_label:'Springen zu', jump_aria:'Springen zu einem Abschnitt',
       jump_screens:'Ein Tag zu Hause', jump_swap:'Was es ersetzt', jump_handoff:'Warum eine App', jump_family:'Für die Familie',
       jump_modules:'Was drin ist', jump_longevity:'Bevor ihr euch festlegt', jump_install:'Wo es läuft',
@@ -1862,10 +1862,10 @@
       fam_inv_lead:'Für euch kein Server und kein Terminal - nur der Link.',
       fam_inv_1:'Öffnet den Einladungslink, den euer Admin geschickt hat. Er gilt sieben Tage; danach braucht ihr einen neuen.',
       fam_inv_2:'Wählt einen Benutzernamen, falls die Einladung keinen vorgibt, und euer eigenes Passwort. Meldet sich euer Haushalt per Single Sign-on an, fällt das Passwort weg.',
-      fam_inv_3:'Meldet euch an und holt Yuvomi auf den Startbildschirm: Installieren antippen, wenn die App es anbietet, oder auf iPhone und iPad im Teilen-Menü Zum Home-Bildschirm wählen.',
+      fam_inv_3:'Meldet euch an und holt Mochi auf den Startbildschirm: Installieren antippen, wenn die App es anbietet, oder auf iPhone und iPad im Teilen-Menü Zum Home-Bildschirm wählen.',
       swap_rel:'wird ersetzt durch',
       swap_title:'Sechs Apps, und eine Person, die an alles denkt.',
-      swap_desc:'Jede mit eigenem Konto und eigener Kopie eures Alltags auf fremden Servern, und keine weiß, was die anderen wissen. Also behält jemand zu Hause die Zusammenhänge im Kopf. Yuvomi nimmt euch das ab, und jede Zeile hier gibt es schon heute.',
+      swap_desc:'Jede mit eigenem Konto und eigener Kopie eures Alltags auf fremden Servern, und keine weiß, was die anderen wissen. Also behält jemand zu Hause die Zusammenhänge im Kopf. Mochi nimmt euch das ab, und jede Zeile hier gibt es schon heute.',
       swap_1_a:'eine To-do- und Aufgaben-App',        swap_1_b:'<b>Aufgaben</b>',
       swap_2_a:'eine Familienkalender-App',           swap_2_b:'<b>Kalender</b>',
       swap_3_a:'eine Essensplaner- und Rezept-App',   swap_3_b:'<b>Mahlzeiten & Rezepte</b>',
@@ -1887,8 +1887,8 @@
       ho_2_d:'Jede Aufgabe kann Punkte tragen. Die bekommt, wer sie erledigt hat: die zugewiesene Person oder die beim Abhaken ausgewählte. Eingelöst werden sie gegen Belohnungen aus einem Katalog, den ihr bestimmt.',
       ho_3_a:'Ein Beleg wird abgelegt', ho_3_b:'Er hängt an der Buchung',
       ho_3_d:'Hängt ihn aus euren vorhandenen Dokumenten an den Budget-Eintrag oder ladet ihn direkt hoch. Einmal ablegen, von beiden Seiten auffindbar.',
-      alt_hero:"Yuvomi-Übersicht: was heute für die ganze Familie ansteht, darunter die Karten für Familie, Geburtstage und Belohnungen",
-      alt_hero_m:"Yuvomi-Einkaufsliste auf dem Handy",
+      alt_hero:"Mochi-Übersicht: was heute für die ganze Familie ansteht, darunter die Karten für Familie, Geburtstage und Belohnungen",
+      alt_hero_m:"Mochi-Einkaufsliste auf dem Handy",
       alt_f_health_m:"Gesundheitswerte auf dem Handy",
       alt_f_tasks_m:"Aufgaben auf dem Handy",
       alt_f_recipes_m:"Rezepte auf dem Handy",
@@ -1904,14 +1904,14 @@
       tb_out_k:'Nach außen', tb_out_v:'Ab Werk nur eine Update-Abfrage an die GitHub-Releases-API. Blockiert ihr sie, geht nichts kaputt. Alles andere geht erst nach außen, wenn ihr eine Funktion nutzt oder einschaltet, die es braucht.',
       tb_out_more:'Welche Funktionen', tb_out_list:'Das Öffnen der Kalender-Einstellungen lädt die Liste der Feiertagsländer von openholidaysapi.org, und die Logo-Suche für ein Abo ruft die Website des Dienstes auf. Schaltet der Betreiber sie ein, schickt das Profilbild von Gravatar einen Hash eurer E-Mail-Adresse dorthin, und ein Admin kann Erweiterungsmodule von GitHub installieren. Wetter, Feiertage, Wechselkurse, Kalender- und Kontakte-Sync, Rezept-Spiegel, Immich, Paperless oder Papra, Push- und Benachrichtigungskanäle, Cloud-Speicher und Backup verbinden sich erst, wenn ihr sie einschaltet.',
       tb_data_k:'Eure Daten', tb_data_v:'Eine einzige SQLite-Datei unter', tb_data_v2:'Kopieren ist der ganze Export, solange die Dokumente in der Datenbank liegen.',
-      hero_install:'Yuvomi installieren', hero_demo:'Einen Tag mit Yuvomi ansehen',
+      hero_install:'Mochi installieren', hero_demo:'Einen Tag mit Mochi ansehen',
       hero_house:'Eine Person im Haus richtet es ein. Alle anderen bekommen einen Einladungslink und die App aufs Handy.',
       gal_eyebrow:'Ein Tag zu Hause', gal_title:'Vom Frühstück bis zum Zubettgehen, ein Plan.',
       gal_desc:'Echte Bildschirme, kein Demo-Konto. Morgens, wer wann wo sein muss, mittags, was auf den Tisch kommt, abends, wer was erledigt hat.',
       gal_meals_k:'Mahlzeiten', gal_meals_c:'<b>Was es heute gibt, steht schon fest.</b> Die ganze Woche vom Frühstück bis zum Snack, per Ziehen verteilt und für alle zu Hause da.',
-      alt_gal_meals:'Yuvomi-Essensplaner mit einer Woche Frühstück, Mittag- und Abendessen und Snacks',
+      alt_gal_meals:'Mochi-Essensplaner mit einer Woche Frühstück, Mittag- und Abendessen und Snacks',
       alt_fam_notes:'Die gemeinsame Pinnwand am Handy: angeheftete Notizen mit Notfallnummern, den Terminen und Schulinfos der Kinder und einer Checkliste für den Urlaub',
-      alt_fam_wall:'Yuvomi im Wand-Modus auf einem Tablet im Querformat: die Uhrzeit in großer Schrift, Termine, Aufgaben und Einkauf des Tages, wer heute dran ist und das Wetter',
+      alt_fam_wall:'Mochi im Wand-Modus auf einem Tablet im Querformat: die Uhrzeit in großer Schrift, Termine, Aufgaben und Einkauf des Tages, wer heute dran ist und das Wetter',
       alt_hero_wall:'Derselbe Plan im Wand-Modus auf einem Tablet in der Küche',
       gal_cal_k:'Kalender', gal_cal_c:'<b>Wer wann wo sein muss, bevor jemand fragt.</b> Google-, iCloud- und Nextcloud-Kalender in einer Ansicht, in beide Richtungen abgeglichen, und der ganze Tag auf einer Zeitleiste.',
       proof_modules:'Module', proof_langs:'Sprachen', proof_telemetry:'Tracker', proof_mit:'MIT-lizenziert', feat_title:'Alles drin, und nur, was ihr nutzt.',
@@ -1940,12 +1940,12 @@
       m_recipes_t:'Rezepte', m_recipes_d:'Wiederverwendbare Rezepte erstellen, duplizieren und skalieren, dann Mahlzeiten vorausfüllen oder die Zutaten auf die Einkaufsliste schicken. Eine selbst gehostete Mealie- oder Tandoor-Instanz lässt sich nur lesend daneben spiegeln.',
       m_rem_t:'Erinnerungen', m_rem_d:'Erinnerungen für Aufgaben, Termine, Schichten, Abo-Verlängerungen, Garantien, Mindesthaltbarkeit und Abfuhrtermine, mit In-App-Badge, optionalen Push-Benachrichtigungen und Gotify-, ntfy-, Webhook- oder E-Mail-Kanälen des Haushalts.',
       m_backup_t:'Backup', m_backup_d:'Geplante Backups mit optionalem WebDAV-Upload (Nextcloud, ownCloud, Hetzner\xa0usw.). Vor jeder Wiederherstellung wird der aktuelle Stand gesichert, und ein Backup einer anderen Installation spielt ihr ohne Shell im Browser ein.', plat_title:'Läuft auf eurer Hardware',
-      plat_desc:'Yuvomi kommt als Docker-Container: ein fertig verpacktes Programm, das auf jedem Heimserver und jedem NAS gleich läuft.',
+      plat_desc:'Mochi kommt als Docker-Container: ein fertig verpacktes Programm, das auf jedem Heimserver und jedem NAS gleich läuft.',
       plat_docker:'Fertiges Image, ein <code>compose</code>-Befehl - oder rootless mit Podman auf RHEL, Fedora und CentOS Stream.',
       tb_out_proof:'Was die Website selbst speichert', tb_out_code:'Die Versionsprüfung im Quelltext',
       plat_more:'Auf Proxmox läuft es über ein <a href="install.html#proxmox">Community-Helferskript oder einen Debian-Container</a>, auf Home Assistant OS <a href="install.html#homeassistant">als App neben Home Assistant</a>, auf YunoHost <a href="install.html#yunohost">als YunoHost-Paket</a>. Zwei weitere Wege brauchen keine eigene Plattform: der <a href="install.html#installer">geführte Web-Installer</a> und die <a href="install.html#source">Installation aus dem Quelltext</a>.', plat_start:'Hier starten', plat_guide_docker:'Docker-Anleitung', plat_cta:'Jeder Weg Schritt für Schritt: die Installationsanleitung', plat_ways:'Weitere Wege', to_top:'Nach oben',
       cta_title:'Einmal einrichten. <em>Dann plant die ganze Familie mit.</em>', cta_desc:'Danach gehört es dem Haushalt: auf jedem Handy und an der Küchenwand, ohne Konto bei uns, ohne Abo und ohne etwas von uns dazwischen.',
-      cta_install:'Yuvomi installieren', cta_family:'Was die Familie davon hat',
+      cta_install:'Mochi installieren', cta_family:'Was die Familie davon hat',
       footer_heart:'Mit Sorgfalt gemacht für Haushalte, die ihre Daten zu Hause behalten.',
       foot_product:'Produkt', foot_screens:'Screenshots', foot_install:'Installieren', foot_docs:'Doku und Spezifikation',
       foot_guide:'Nutzerhandbuch (Community)',
@@ -1957,7 +1957,7 @@
       day_aria:'Tageszeit', day_morning:'Morgen', day_midday:'Mittag', day_evening:'Abend',
       ho_list_aria:'Vier Verbindungen zwischen den Modulen', fam_list_aria:'Drei Momente zu Hause',
       gal_rew_k:'Belohnungen', gal_rew_c:'<b>Aufgaben erledigt, Punkte verdient, und alle sehen, worauf sie sparen.</b> Ein Elternteil gibt jede Anfrage frei, und der Verlauf zeigt, wer was gemacht hat.',
-      alt_gal_rew:'Yuvomi-Belohnungen mit Anfragen, die auf die Freigabe der Eltern warten, Taschengeld, dem Punktestand jedes Kindes und dem Verlauf erledigter Aufgaben',
+      alt_gal_rew:'Mochi-Belohnungen mit Anfragen, die auf die Freigabe der Eltern warten, Taschengeld, dem Punktestand jedes Kindes und dem Verlauf erledigter Aufgaben',
       yours_title:'Es gehört euch, nicht uns.',
       yours_desc:'Kein Konto bei uns, kein Abo, keine Werbung und keine Premium-Stufe, die die halbe App wegsperrt. Es läuft auf einem Rechner bei euch zu Hause und bleibt dort.',
       yours_1_t:'Kostenlos, und das bleibt so.', yours_1_d:'Open Source unter der MIT-Lizenz. Jedes Modul ist dabei, nichts wartet hinter einer Bezahlschranke, und jeder kann den Code lesen, behalten und betreiben.',
@@ -2103,7 +2103,7 @@
   <div class="wrap">
     <div class="sec-head center split reveal">
       <h2 class="sec-title" data-t="swap_title">Six apps, and one person who remembers it all.</h2>
-      <p class="sec-desc" data-t="swap_desc">Each with its own account and its own copy of your life on someone else’s server, and none knows what the others know. So someone at home keeps the connections in their head. Yuvomi takes that on, and every line below works today.</p>
+      <p class="sec-desc" data-t="swap_desc">Each with its own account and its own copy of your life on someone else’s server, and none knows what the others know. So someone at home keeps the connections in their head. Mochi takes that on, and every line below works today.</p>
     </div>
     <ul class="swap-list reveal">
       <li class="swap-row"><span class="swap-from" data-t="swap_1_a">a to-do &amp; task app</span><span class="sr-only" data-t="swap_rel">is replaced by</span><svg class="swap-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span class="swap-to" data-t="swap_1_b"><b>Tasks</b></span></li>
@@ -2238,8 +2238,8 @@
           <p data-t="gal_cal_c"><b>Who has to be where, before anyone asks.</b> Google, iCloud and Nextcloud calendars in one view, synced both ways, and the whole day on a single timeline.</p>
         </figcaption>
         <div class="gal-frame">
-          <span class="gal-crop"><img class="sc" data-shot-profile="lead" data-light="screenshots/calendar-light-web.png" data-light-m="screenshots/calendar-light-mobile.png" data-dark-m="screenshots/calendar-dark-mobile.png" data-sizes="(max-width: 860px) 300px, (min-width: 1200px) 960px, 80vw" data-dark="screenshots/calendar-dark-web.png" alt="Yuvomi calendar showing appointments, tasks and birthdays for the whole household" data-alt-t="alt_c_cal" loading="lazy" decoding="async" width="900" height="675">
-          <noscript><img class="sc" src="screenshots/calendar-light-web.png" alt="Yuvomi calendar showing appointments, tasks and birthdays for the whole household" loading="lazy" decoding="async" width="900" height="675"></noscript></span>
+          <span class="gal-crop"><img class="sc" data-shot-profile="lead" data-light="screenshots/calendar-light-web.png" data-light-m="screenshots/calendar-light-mobile.png" data-dark-m="screenshots/calendar-dark-mobile.png" data-sizes="(max-width: 860px) 300px, (min-width: 1200px) 960px, 80vw" data-dark="screenshots/calendar-dark-web.png" alt="Mochi calendar showing appointments, tasks and birthdays for the whole household" data-alt-t="alt_c_cal" loading="lazy" decoding="async" width="900" height="675">
+          <noscript><img class="sc" src="screenshots/calendar-light-web.png" alt="Mochi calendar showing appointments, tasks and birthdays for the whole household" loading="lazy" decoding="async" width="900" height="675"></noscript></span>
         </div>
       </figure>
       </div>
@@ -2251,8 +2251,8 @@
           <p data-t="gal_meals_c"><b>What is for dinner is already decided.</b> The whole week from breakfast to snacks, dragged into place and there for everyone at home.</p>
         </figcaption>
         <div class="gal-frame">
-          <span class="gal-crop"><img class="sc" data-shot-profile="lead" data-light="screenshots/meals-light-web.png" data-light-m="screenshots/meals-light-mobile.png" data-dark-m="screenshots/meals-dark-mobile.png" data-sizes="(max-width: 860px) 300px, (min-width: 1200px) 960px, 80vw" data-dark="screenshots/meals-dark-web.png" alt="Yuvomi meal planner showing a week of breakfasts, lunches, dinners and snacks" data-alt-t="alt_gal_meals" loading="lazy" decoding="async" width="900" height="675">
-          <noscript><img class="sc" src="screenshots/meals-light-web.png" alt="Yuvomi meal planner showing a week of breakfasts, lunches, dinners and snacks" loading="lazy" decoding="async" width="900" height="675"></noscript></span>
+          <span class="gal-crop"><img class="sc" data-shot-profile="lead" data-light="screenshots/meals-light-web.png" data-light-m="screenshots/meals-light-mobile.png" data-dark-m="screenshots/meals-dark-mobile.png" data-sizes="(max-width: 860px) 300px, (min-width: 1200px) 960px, 80vw" data-dark="screenshots/meals-dark-web.png" alt="Mochi meal planner showing a week of breakfasts, lunches, dinners and snacks" data-alt-t="alt_gal_meals" loading="lazy" decoding="async" width="900" height="675">
+          <noscript><img class="sc" src="screenshots/meals-light-web.png" alt="Mochi meal planner showing a week of breakfasts, lunches, dinners and snacks" loading="lazy" decoding="async" width="900" height="675"></noscript></span>
         </div>
       </figure>
       </div>
@@ -2264,8 +2264,8 @@
           <p data-t="gal_rew_c"><b>Chores done, points earned, and everyone sees what they are saving for.</b> A parent approves each request, and the history shows who did what.</p>
         </figcaption>
         <div class="gal-frame">
-          <span class="gal-crop"><img class="sc" data-shot-profile="lead" data-light="screenshots/rewards-light-web.png" data-light-m="screenshots/rewards-light-mobile.png" data-dark-m="screenshots/rewards-dark-mobile.png" data-sizes="(max-width: 860px) 300px, (min-width: 1200px) 960px, 80vw" data-dark="screenshots/rewards-dark-web.png" alt="Yuvomi rewards with requests waiting for a parent’s approval, pocket money, each child’s points and a history of completed tasks" data-alt-t="alt_gal_rew" loading="lazy" decoding="async" width="900" height="675">
-          <noscript><img class="sc" src="screenshots/rewards-light-web.png" alt="Yuvomi rewards with requests waiting for a parent’s approval, pocket money, each child’s points and a history of completed tasks" loading="lazy" decoding="async" width="900" height="675"></noscript></span>
+          <span class="gal-crop"><img class="sc" data-shot-profile="lead" data-light="screenshots/rewards-light-web.png" data-light-m="screenshots/rewards-light-mobile.png" data-dark-m="screenshots/rewards-dark-mobile.png" data-sizes="(max-width: 860px) 300px, (min-width: 1200px) 960px, 80vw" data-dark="screenshots/rewards-dark-web.png" alt="Mochi rewards with requests waiting for a parent’s approval, pocket money, each child’s points and a history of completed tasks" data-alt-t="alt_gal_rew" loading="lazy" decoding="async" width="900" height="675">
+          <noscript><img class="sc" src="screenshots/rewards-light-web.png" alt="Mochi rewards with requests waiting for a parent’s approval, pocket money, each child’s points and a history of completed tasks" loading="lazy" decoding="async" width="900" height="675"></noscript></span>
         </div>
       </figure>
       </div>
@@ -2315,8 +2315,8 @@
            der Beleg. Bis S7 zeigte die Sektion nur die Pinnwand, und die
            Wand lebte 200px breit im Hero (Re-Critique A, P1). -->
       <figure class="fam-stage reveal">
-        <span class="fam-wall"><img class="sc" data-light="screenshots/dashboard-wall-light-web.png" data-dark="screenshots/dashboard-wall-dark-web.png" data-sizes="(max-width: 860px) 88vw, (max-width: 1199px) 52vw, 570px" alt="Yuvomi wall mode on a landscape tablet: the time in large type, today's events, tasks and shopping, who is up today and the weather" data-alt-t="alt_fam_wall" loading="lazy" decoding="async" width="1400" height="1050">
-        <noscript><img class="sc" src="screenshots/dashboard-wall-light-web.png" alt="Yuvomi wall mode on a landscape tablet: the time in large type, today's events, tasks and shopping, who is up today and the weather" loading="lazy" decoding="async" width="1400" height="1050"></noscript></span>
+        <span class="fam-wall"><img class="sc" data-light="screenshots/dashboard-wall-light-web.png" data-dark="screenshots/dashboard-wall-dark-web.png" data-sizes="(max-width: 860px) 88vw, (max-width: 1199px) 52vw, 570px" alt="Mochi wall mode on a landscape tablet: the time in large type, today's events, tasks and shopping, who is up today and the weather" data-alt-t="alt_fam_wall" loading="lazy" decoding="async" width="1400" height="1050">
+        <noscript><img class="sc" src="screenshots/dashboard-wall-light-web.png" alt="Mochi wall mode on a landscape tablet: the time in large type, today's events, tasks and shopping, who is up today and the weather" loading="lazy" decoding="async" width="1400" height="1050"></noscript></span>
         <span class="fam-phone"><img class="sc" data-light="screenshots/notes-light-mobile.png" data-dark="screenshots/notes-dark-mobile.png" data-sizes="(max-width: 860px) 24vw, 156px" alt="The shared notes board on a phone: pinned notes with emergency numbers, the children's activities and school details, and a holiday checklist" data-alt-t="alt_fam_notes" loading="lazy" decoding="async" width="1320" height="2867">
         <noscript><img class="sc" src="screenshots/notes-light-mobile.png" alt="The shared notes board on a phone: pinned notes with emergency numbers, the children's activities and school details, and a holiday checklist" loading="lazy" decoding="async" width="1320" height="2867"></noscript></span>
       </figure>
@@ -2360,7 +2360,7 @@
         <ol class="fam-steps" role="list">
           <li data-t="fam_inv_1">Open the invite link your admin sent you. It works for seven days; after that, ask for a new one.</li>
           <li data-t="fam_inv_2">Choose a username, unless the invite already set one, and your own password. If your household signs in with single sign-on, there is no password to pick.</li>
-          <li data-t="fam_inv_3">Sign in, then put Yuvomi on your home screen: tap Install when the app offers it, or on iPhone and iPad open the Share menu and choose Add to Home Screen.</li>
+          <li data-t="fam_inv_3">Sign in, then put Mochi on your home screen: tap Install when the app offers it, or on iPhone and iPad open the Share menu and choose Add to Home Screen.</li>
         </ol>
       </div>
     </div>
@@ -2597,7 +2597,7 @@
         </div>
         <div class="yours-sub reveal">
         <p class="sec-desc" data-t="yours_desc">No account with us, no subscription, no ads and no premium tier that locks half the app away. It runs on a computer in your home and keeps running there.</p>
-        <p class="yours-ver"><span data-t="yours_latest">Latest release</span> <b>v2.96.0</b><span class="yours-date" data-released="2026-11-26">26 November 2026</span><a href="https://github.com/ulsklyc/yuvomi/blob/main/CHANGELOG.md" target="_blank" rel="noopener" data-t="yours_changelog">What changed</a></p>
+        <p class="yours-ver"><span data-t="yours_latest">Latest release</span> <b>v2.96.0</b><span class="yours-date" data-released="2026-11-26">26 November 2026</span><a href="https://github.com/markplayer/mochi/blob/main/CHANGELOG.md" target="_blank" rel="noopener" data-t="yours_changelog">What changed</a></p>
         </div>
       </div>
       <dl class="yours-list">
@@ -2611,7 +2611,7 @@
         </div>
         <div class="yours-item reveal">
           <dt data-t="yours_3_t">One call out, and you can check it.</dt>
-          <dd><span data-t="tb_out_v">Out of the box, one update check against the GitHub releases API. Block it and nothing breaks. Everything else reaches out only when you use or switch on a feature that needs it.</span> <details class="tb-more"><summary><span data-t="tb_out_more">Which features</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary><span data-t="tb_out_list">Opening the calendar settings loads the list of holiday countries from openholidaysapi.org, and finding a logo for a subscription looks up the service’s website. If the operator turns them on, a profile picture from Gravatar sends a hash of your email address there, and an admin can install extension modules from GitHub. Weather, public holidays, exchange rates, calendar and contact sync, recipe mirrors, Immich, Paperless or Papra, push and notification channels, cloud storage and backup connect once you switch them on.</span></details> <a class="tb-proof" href="privacy.html" data-href-en="privacy.html" data-href-de="datenschutz.html" data-t="tb_out_proof">What the site itself stores</a><span class="tb-sep" aria-hidden="true"> · </span><a class="tb-proof" href="https://github.com/ulsklyc/yuvomi/blob/main/server/routes/changelog.js" data-t="tb_out_code">The update check in the source</a></dd>
+          <dd><span data-t="tb_out_v">Out of the box, one update check against the GitHub releases API. Block it and nothing breaks. Everything else reaches out only when you use or switch on a feature that needs it.</span> <details class="tb-more"><summary><span data-t="tb_out_more">Which features</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary><span data-t="tb_out_list">Opening the calendar settings loads the list of holiday countries from openholidaysapi.org, and finding a logo for a subscription looks up the service’s website. If the operator turns them on, a profile picture from Gravatar sends a hash of your email address there, and an admin can install extension modules from GitHub. Weather, public holidays, exchange rates, calendar and contact sync, recipe mirrors, Immich, Paperless or Papra, push and notification channels, cloud storage and backup connect once you switch them on.</span></details> <a class="tb-proof" href="privacy.html" data-href-en="privacy.html" data-href-de="datenschutz.html" data-t="tb_out_proof">What the site itself stores</a><span class="tb-sep" aria-hidden="true"> · </span><a class="tb-proof" href="https://github.com/markplayer/mochi/blob/main/server/routes/changelog.js" data-t="tb_out_code">The update check in the source</a></dd>
         </div>
         <div class="yours-item reveal">
           <dt data-t="yours_4_t">Maintained in the open, and listed by others.</dt>
@@ -2682,7 +2682,7 @@
         <dt data-t="long_q5">Is there an app in the store?</dt>
         <dd>
           <p class="long-core" data-t="long_k5">No, and you do not need one.</p>
-          <details class="long-more"><summary><span data-t="long_more">The full answer</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary><p data-t="long_a5">Yuvomi is a web app that installs from the browser: open it on the phone, choose “Add to Home Screen” (on an iPhone from the share menu), and it starts full screen like any other app. Reminders arrive as push notifications even while it is closed; for that your server needs HTTPS. Updates come with the server, so every phone is on the same version without a store review in between.</p></details>
+          <details class="long-more"><summary><span data-t="long_more">The full answer</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary><p data-t="long_a5">Mochi is a web app that installs from the browser: open it on the phone, choose “Add to Home Screen” (on an iPhone from the share menu), and it starts full screen like any other app. Reminders arrive as push notifications even while it is closed; for that your server needs HTTPS. Updates come with the server, so every phone is on the same version without a store review in between.</p></details>
         </dd>
       </div>
       <div class="long-item reveal">
@@ -2696,14 +2696,14 @@
         <dt data-t="long_q7">Do I still need my CalDAV or Nextcloud server?</dt>
         <dd>
           <p class="long-core" data-t="long_k7">Only if you want to keep using it.</p>
-          <details class="long-more"><summary><span data-t="long_more">The full answer</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary><p data-t="long_a7">Yuvomi keeps everything in its own database and runs fine on its own. It is not a CalDAV server itself, though: it syncs with yours, events both ways, tasks and shopping items through CalDAV reminders, and contacts it fetches over CardDAV. So if you want to keep editing in Apple Calendar or Thunderbird, keep the server and let Yuvomi sync with it; to just see the family calendar elsewhere, its ICS feed is enough. Nextcloud also works as WebDAV storage for documents and backups.</p></details>
+          <details class="long-more"><summary><span data-t="long_more">The full answer</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary><p data-t="long_a7">Mochi keeps everything in its own database and runs fine on its own. It is not a CalDAV server itself, though: it syncs with yours, events both ways, tasks and shopping items through CalDAV reminders, and contacts it fetches over CardDAV. So if you want to keep editing in Apple Calendar or Thunderbird, keep the server and let Mochi sync with it; to just see the family calendar elsewhere, its ICS feed is enough. Nextcloud also works as WebDAV storage for documents and backups.</p></details>
         </dd>
       </div>
       <div class="long-item reveal">
         <dt data-t="long_q8">Does it work with Home Assistant?</dt>
         <dd>
           <p class="long-core" data-t="long_k8">Yes: it runs as an app in Home Assistant itself and talks to it through open interfaces.</p>
-          <details class="long-more"><summary><span data-t="long_more">The full answer</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary><p data-t="long_a8">Calendar, waste collection and birthdays come as ICS feeds that Home Assistant’s Remote Calendar reads. Reminders can go to a webhook, and everything else is in the documented REST API, with tokens you can limit to single modules, read or write. On Home Assistant OS, Yuvomi itself installs as an app from its own repository. There is no official integration with entities of its own.</p></details>
+          <details class="long-more"><summary><span data-t="long_more">The full answer</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary><p data-t="long_a8">Calendar, waste collection and birthdays come as ICS feeds that Home Assistant’s Remote Calendar reads. Reminders can go to a webhook, and everything else is in the documented REST API, with tokens you can limit to single modules, read or write. On Home Assistant OS, Mochi itself installs as an app from its own repository. There is no official integration with entities of its own.</p></details>
         </dd>
       </div>
     </dl>
@@ -2725,7 +2725,7 @@
   <div class="wrap">
     <div class="sec-head center reveal">
       <h2 class="sec-title" data-t="plat_title">Runs on your hardware</h2>
-      <p class="sec-desc" data-t="plat_desc">Yuvomi comes as a Docker container: one packaged program that runs the same on any home server or NAS.</p>
+      <p class="sec-desc" data-t="plat_desc">Mochi comes as a Docker container: one packaged program that runs the same on any home server or NAS.</p>
       <p class="plat-who"><svg class="house-mark" viewBox="36 44 92 88" aria-hidden="true"><g fill="currentColor"><circle cx="64" cy="72" r="27"/><circle cx="100" cy="78" r="25"/><circle cx="80" cy="106" r="24"/></g></svg><span data-t="plat_who">Setting it up takes one person, once. Everyone else just opens their invite link.</span></p>
     </div>
     <div class="plat-paths reveal">
@@ -2782,7 +2782,7 @@
       <h2 data-t="cta_title">Set it up once. <em>Then the whole family plans with it.</em></h2>
       <p data-t="cta_desc">After that it belongs to the household: on every phone and on the kitchen wall, with no account with us, no subscription and nothing of ours in between.</p>
       <div class="cta-actions">
-        <a href="install.html" class="btn btn-primary"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span data-t="cta_install">Install Yuvomi</span></a>
+        <a href="install.html" class="btn btn-primary"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span data-t="cta_install">Install Mochi</span></a>
         <!-- Zweiter Knopf fuer die Person, die NICHT installiert: GitHub steht
              schon in der Leiste und im Fuss, und wer bis hier gelesen hat und
              jemandem zu Hause zeigen will, was er davon hat, braucht die
@@ -2800,7 +2800,7 @@
   <div class="foot-in">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a href="#top" class="nav-logo"><svg viewBox="0 0 160 160" fill="none" aria-hidden="true"><defs><linearGradient id="logo-g-foot" x1="0" y1="0" x2="160" y2="160" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#6c3aed"/></linearGradient></defs><rect width="160" height="160" rx="36" fill="url(#logo-g-foot)"/><g fill="white" fill-opacity="0.82"><circle cx="64" cy="72" r="27"/><circle cx="100" cy="78" r="25"/><circle cx="80" cy="106" r="24"/></g></svg>Yuvomi</a>
+        <a href="#top" class="nav-logo"><svg viewBox="0 0 160 160" fill="none" aria-hidden="true"><defs><linearGradient id="logo-g-foot" x1="0" y1="0" x2="160" y2="160" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#6c3aed"/></linearGradient></defs><rect width="160" height="160" rx="36" fill="url(#logo-g-foot)"/><g fill="white" fill-opacity="0.82"><circle cx="64" cy="72" r="27"/><circle cx="100" cy="78" r="25"/><circle cx="80" cy="106" r="24"/></g></svg>Mochi</a>
         <p data-t="footer_heart">Made with care for households that keep their data at home.</p>
       </div>
       <nav class="foot-cols" data-t-aria="foot_nav" aria-label="Footer">
@@ -2808,7 +2808,7 @@
           <h2 data-t="foot_product">Product</h2>
           <a href="#screens" data-t="foot_screens">Screenshots</a>
           <a href="install.html" data-t="foot_install">Install</a>
-          <a href="https://github.com/ulsklyc/yuvomi/blob/main/docs/SPEC.md" target="_blank" rel="noopener" data-t="foot_docs">Docs &amp; spec</a>
+          <a href="https://github.com/markplayer/mochi/blob/main/docs/SPEC.md" target="_blank" rel="noopener" data-t="foot_docs">Docs &amp; spec</a>
           <!-- Nutzerhandbuch aus der Community (#799): eigenes Repository, eigene
                Regie. Der Zusatz steht IM Linktext und nicht daneben, weil er
                sonst beim Ueberfliegen verlorenginge - wer klickt, soll wissen,
@@ -2817,10 +2817,10 @@
         </div>
         <div class="foot-col">
           <h2 data-t="foot_project">Project</h2>
-          <a href="https://github.com/ulsklyc/yuvomi" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://github.com/ulsklyc/yuvomi/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener" data-t="foot_contrib">Contributing</a>
-          <a href="https://github.com/ulsklyc/yuvomi/blob/main/CHANGELOG.md" target="_blank" rel="noopener" data-t="foot_changelog">Changelog</a>
-          <a href="https://github.com/ulsklyc/yuvomi/blob/main/LICENSE" target="_blank" rel="noopener" data-t="foot_license">MIT License</a>
+          <a href="https://github.com/markplayer/mochi" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/markplayer/mochi/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener" data-t="foot_contrib">Contributing</a>
+          <a href="https://github.com/markplayer/mochi/blob/main/CHANGELOG.md" target="_blank" rel="noopener" data-t="foot_changelog">Changelog</a>
+          <a href="https://github.com/markplayer/mochi/blob/main/LICENSE" target="_blank" rel="noopener" data-t="foot_license">MIT License</a>
         </div>
         <div class="foot-col">
           <h2 data-t="foot_legal">Legal</h2>
@@ -2853,7 +2853,7 @@
      dahin gilt, was das Kopfskript an <html data-theme> geschrieben hat - und
      genau das pflegt site.js danach weiter. */
   function isDark(){
-    if (window.YuvomiSite) return window.YuvomiSite.isDark();
+    if (window.MochiSite) return window.MochiSite.isDark();
     var t = document.documentElement.getAttribute('data-theme');
     return t ? t === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
   }
@@ -2942,7 +2942,7 @@
   function applyLang(){
     document.documentElement.lang = lang;
     applyTexts(lang);
-    document.title = lang === 'en' ? 'Yuvomi - The Self-Hosted Family Planner' : 'Yuvomi - Der selbst gehostete Familienplaner';
+    document.title = lang === 'en' ? 'Mochi - The Self-Hosted Family Planner' : 'Mochi - Der selbst gehostete Familienplaner';
     /* Fusszeile und "Gehoert euch" (S1) tragen dasselbe Datum. */
     [].forEach.call(document.querySelectorAll('[data-released]'), function(rel){ var rp = (rel.getAttribute('data-released') || '').split('-'); if (rp[0]) { rel.textContent = new Date(+rp[0], (+rp[1] || 1) - 1, +rp[2] || 1).toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' }); } });
     applyShots();

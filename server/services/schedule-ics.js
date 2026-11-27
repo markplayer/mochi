@@ -104,8 +104,8 @@ function shiftDateKeyUTC(dateKey, days) {
   return `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())}`;
 }
 
-const PRODID = '-//Yuvomi//Schedule Feed//DE';
-const SCHEDULE_CALENDAR_NAME = 'Yuvomi Schedule';
+const PRODID = '-//Mochi//Schedule Feed//DE';
+const SCHEDULE_CALENDAR_NAME = 'Mochi Schedule';
 
 function buildScheduleFeed(conn, userId, now = new Date()) {
   const today = todayKey(conn);

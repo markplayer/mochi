@@ -1,6 +1,6 @@
 /**
  * Modul: DTSTART fuer ausgehende Kalender
- * Zweck: Das Startdatum, das Yuvomi nach draussen schreibt, mit seiner eigenen
+ * Zweck: Das Startdatum, das Mochi nach draussen schreibt, mit seiner eigenen
  *        Wiederholungsregel in Einklang bringen (#986).
  * Abhaengigkeiten: services/recurrence.js, utils/timezone.js
  *
@@ -11,7 +11,7 @@
  * und zeigt den 15. nie. Nach draussen ist es das nicht. RFC 5545 3.8.5.3 nennt
  * die Wiederholungsmenge bei einem unsynchronisierten DTSTART ausdruecklich
  * "undefined" - ein fremder Client darf daraus den 15. Januar UND jeden
- * Monatsletzten machen, also ein Vorkommen mehr, als Yuvomi zeigt.
+ * Monatsletzten machen, also ein Vorkommen mehr, als Mochi zeigt.
  *
  * WARUM NICHT BEIM SCHREIBEN. Genau das wurde in #984 versucht und
  * zurueckgenommen. `start_datetime` beim Speichern zu begradigen heisst, dass
@@ -24,8 +24,8 @@
  *
  * WAS UNANGETASTET BLEIBT. Eine importierte Serie geht Wort fuer Wort zurueck
  * (#756): fremde Kalender duerfen ein unsynchronisiertes DTSTART absichtlich
- * fuehren, und Yuvomi ist beim Round-Trip nicht der Schiedsrichter darueber.
- * Diese Datei gilt allein fuer das, was Yuvomi SELBST erzeugt.
+ * fuehren, und Mochi ist beim Round-Trip nicht der Schiedsrichter darueber.
+ * Diese Datei gilt allein fuer das, was Mochi SELBST erzeugt.
  *
  * WORAN "SELBST" HAENGT (#1935). An `series_authored`, nicht an
  * `external_source`. Die Quellspalte sagt, WO eine Zeile gespiegelt liegt, und
@@ -35,8 +35,8 @@
  * erst den 31. und nach einer Titelaenderung den 15. Januar. Die Marke sagt,
  * WER Start und Regel zuletzt geschrieben hat:
  *
- *   - gesetzt beim Anlegen in Yuvomi und bei jeder Aenderung von Start oder
- *     Regel in Yuvomi, auch an einer eingelesenen Serie (`startOrRuleChanged`);
+ *   - gesetzt beim Anlegen in Mochi und bei jeder Aenderung von Start oder
+ *     Regel in Mochi, auch an einer eingelesenen Serie (`startOrRuleChanged`);
  *   - zurueckgenommen, wenn der Abruf vom Anbieter einen ANDEREN Start oder
  *     eine andere Regel in die Zeile schreibt (`authoredAfterInbound`).
  *
@@ -60,7 +60,7 @@ import {
 } from '../utils/timezone.js';
 
 /**
- * Traegt der Termin einen Start und eine Regel, die Yuvomi verfasst hat?
+ * Traegt der Termin einen Start und eine Regel, die Mochi verfasst hat?
  *
  * Allein `series_authored` (Migration 246). Eine Zeile ohne die Spalte - ein
  * von Hand gebautes Objekt, ein Schema von vor der Migration - gilt als nicht
@@ -99,7 +99,7 @@ export function outboundStartDatetime(event, options) {
  * nennt: ausgerichtet wird auf der WANDUHR dieser Zone, nicht am Text.
  *
  * So liegt eine Serie nur dann in der Zeile, wenn sie eingelesen wurde und ihr
- * Start oder ihre Regel danach in Yuvomi geaendert wurde (wer nur die Regel
+ * Start oder ihre Regel danach in Mochi geaendert wurde (wer nur die Regel
  * aendert, laesst den Start in der Form des Anbieters stehen). Den Datumsteil
  * im Text zu tauschen waere dort zweimal falsch: der Tag im Text ist der
  * UTC-Tag und kann neben dem Ortstag liegen, und der Versatz des 15. Maerz
@@ -242,7 +242,7 @@ export function outboundEvent(event, options) {
 
 /**
  * Die Regel, wie sie nach draussen gehoert: ein UNTIL mit Uhrzeit an einer
- * eigenen Serie ohne Zone als das Datum, das Yuvomi davon liest (#1992).
+ * eigenen Serie ohne Zone als das Datum, das Mochi davon liest (#1992).
  *
  * DAS PROBLEM. Bis #1989 schrieb das Formular das Serienende als
  * `UNTIL=<datum>T235959Z`, das Ende des UTC-Tags, und Zeilen von damals tragen
@@ -263,7 +263,7 @@ export function outboundEvent(event, options) {
  *
  * NUR FUER EIGENE REGELN (`series_authored`, #1935). Eine eingelesene Regel
  * geht Wort fuer Wort zurueck (#756). Eine Serie mit `tzid` oder mit einem
- * Start, der seine Zone selbst traegt, ist nicht betroffen: dort lesen Yuvomi
+ * Start, der seine Zone selbst traegt, ist nicht betroffen: dort lesen Mochi
  * und Empfaenger beide den Zeitpunkt.
  *
  * Alles andere bleibt Zeichen fuer Zeichen stehen, auch das `RRULE:`-Praefix.
@@ -327,7 +327,7 @@ export function ruleKey(rule) {
  * schickt die Wanduhrzeit zurueck, in der Zeile steht der Zeitpunkt.
  * Ganztaegig zaehlt der Tag, sonst der Zeitpunkt AUF DIE MINUTE: Sekunden und
  * Bruchteile fallen weg (abgeschnitten, nicht gerundet - so zeigt sie auch das
- * Formular, der einzige Aufrufer ist die Bearbeitung in Yuvomi).
+ * Formular, der einzige Aufrufer ist die Bearbeitung in Mochi).
  */
 function sameStart(a, b, zone, allDay) {
   if (a == null || b == null) return a == null && b == null;
@@ -389,7 +389,7 @@ export function startOrRuleChanged(before, after, zone) {
  * Gleichheit, an der `followInboundStartChange` einen verlegten Start erkennt.
  * HIER KEINE ECHO-ERKENNUNG: die steht vor diesem Aufruf (`isEcho` in
  * services/outbound-echo.js, #1956), und beim Echo fragen die Abrufe diese
- * Funktion gar nicht. Was hier ankommt, ist kein Echo: auch Yuvomis eigener
+ * Funktion gar nicht. Was hier ankommt, ist kein Echo: auch Mochis eigener
  * ausgerichteter Start ohne gueltigen Schnappschuss ist ein anderer Start und
  * nimmt die Marke. Die Zeile traegt ihn danach selbst.
  * Dasselbe gilt fuer eine andere Schreibweise desselben Beginns oder
@@ -397,8 +397,8 @@ export function startOrRuleChanged(before, after, zone) {
  *
  * DIE ZONE STEHT NICHT IM VERGLEICH (#1957), und das traegt nur, solange kein
  * Weg eine markierte Serie in der Schreibweise des Abrufs hinterlaesst: eine in
- * Yuvomi geschriebene Regel hat nie `RRULE:` (Validator, Datei-Import), ein in
- * Yuvomi verlegter Start ist Wanduhr, und eine eingelesene Serie traegt keine
+ * Mochi geschriebene Regel hat nie `RRULE:` (Validator, Datei-Import), ein in
+ * Mochi verlegter Start ist Wanduhr, und eine eingelesene Serie traegt keine
  * Marke. Ein neuer Weg dorthin muss die Zone hier mitvergleichen.
  *
  * Eine Zeile ohne Marke bekommt durch den Abruf nie eine.

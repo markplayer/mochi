@@ -96,7 +96,7 @@ function flattenIngredient(ing) {
 
 /**
  * Beschreibung und Zubereitungsschritte zu einem `notes`-Text (#2363).
- * Yuvomi-Rezepte haben kein Schrittfeld; `notes` ist Klartext und wird im
+ * Mochi-Rezepte haben kein Schrittfeld; `notes` ist Klartext und wird im
  * Frontend per textContent mit white-space: pre-wrap gezeigt - Markdown (etwa
  * fette Titel) bliebe dort als Sternchen stehen, HTML als Tag (#2558). Deshalb
  * laeuft jeder Text durch markupToText(), dann: Beschreibung, eine Leerzeile,

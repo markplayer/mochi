@@ -3,7 +3,7 @@
  * Zweck: Bestimmt fuer ein Event die DTSTART/DTEND-Werte samt Parametern und
  *        sagt, welche Zone dafuer ein VTIMEZONE braucht.
  *
- * WARUM ES DAS GIBT (#938). Ein Termin geht auf drei Wegen aus Yuvomi hinaus:
+ * WARUM ES DAS GIBT (#938). Ein Termin geht auf drei Wegen aus Mochi hinaus:
  * als Neuanlage ueber caldav-sync.js, als Neuanlage ueber apple-calendar.js und
  * als Aenderung ueber caldav-outbound.js/ics-patch.js. Alle drei schrieben ihre
  * Zeiten selbst, und alle drei schrieben sie fuer lokal angelegte Termine ohne
@@ -173,12 +173,12 @@ export function eventDateTimeFields(event, householdZone = null) {
 /**
  * Die Regel, wie sie neben diesem DTSTART hinausgeht (#1974).
  *
- * Ein reines Datum als UNTIL ist Yuvomis kanonische Form (utils/rrule-until.js)
+ * Ein reines Datum als UNTIL ist Mochis kanonische Form (utils/rrule-until.js)
  * und neben einem DTSTART mit Uhrzeit laut RFC 5545 §3.3.10 ungueltig. Es wird
  * zum Ende dieses Ortstags in der Zone des DTSTART, ohne TZID in UTC - dort, wo
  * der Empfaenger die Vorkommen rechnet. Das gilt fuer JEDE Regel mit einem
  * Datums-UNTIL neben getimtem DTSTART, also auch fuer eine eingelesene: sie ist
- * in dieser Form ungueltig, und Yuvomi liest sie als genau diesen Tag. Neben
+ * in dieser Form ungueltig, und Mochi liest sie als genau diesen Tag. Neben
  * VALUE=DATE bleibt das Datum, und jede andere Regel geht Wort fuer Wort
  * hinaus (#756).
  *

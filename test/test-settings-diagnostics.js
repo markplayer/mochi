@@ -119,7 +119,7 @@ const DIAGNOSTICS = {
 };
 
 const REPORT = [
-  'Yuvomi diagnostics',
+  'Mochi diagnostics',
   'version: 2.89.1',
   'build_revision: rev-abc123',
   'node: v24.11.0',

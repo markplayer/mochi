@@ -105,10 +105,10 @@ test('the other auth methods pass through untouched', () => {
 test('version: only the full answer of a signed-in start is reused, and only once', () => {
   const { handoff } = setup(async () => ({}));
 
-  handoff.holdVersion({ app_name: 'Yuvomi', setup_required: false });
+  handoff.holdVersion({ app_name: 'Mochi', setup_required: false });
   assert.equal(handoff.takeVersion(), null, 'die knappe Antwort ohne Sitzung traegt keine Version');
 
-  const full = { version: '2.75.0', app_name: 'Yuvomi', max_upload_bytes: 1 };
+  const full = { version: '2.75.0', app_name: 'Mochi', max_upload_bytes: 1 };
   handoff.holdVersion(full);
   assert.equal(handoff.takeVersion(), full);
   assert.equal(handoff.takeVersion(), null);

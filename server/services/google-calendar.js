@@ -1184,7 +1184,7 @@ async function runSync(createCalendar) {
     do {
       // singleEvents:false liefert eine Serie als EINEN Master mit ihrer RRULE
       // statt als hunderte Einzelvorkommen - so, wie CalDAV und ICS sie schon
-      // immer liefern, und wie Yuvomi Serien lokal führt und expandiert (#593).
+      // immer liefern, und wie Mochi Serien lokal führt und expandiert (#593).
       // showDeleted:true ist dabei Pflicht: ein einzeln abgesagtes Vorkommen ist
       // nur als cancelled-Instanz erkennbar, aus der das EXDATE entsteht.
       const listParams = { calendarId, singleEvents: false, showDeleted: true, pageToken };
@@ -1240,7 +1240,7 @@ async function runSync(createCalendar) {
 
 // Google Calendar uses exclusive end dates for all-day events (RFC 5545).
 // A 2-day event Jan 1–2 is stored as end.date = "2026-01-03" (exclusive).
-// Subtract 1 day to convert to Yuvomi-style inclusive end date.
+// Subtract 1 day to convert to Mochi-style inclusive end date.
 function googleAllDayEndToInclusive(dateStr) {
   if (!dateStr) return null;
   const d = new Date(dateStr + 'T00:00:00Z');
@@ -1248,7 +1248,7 @@ function googleAllDayEndToInclusive(dateStr) {
   return d.toISOString().slice(0, 10);
 }
 
-// Yuvomi stores inclusive end dates. Add 1 day when sending to Google (exclusive).
+// Mochi stores inclusive end dates. Add 1 day when sending to Google (exclusive).
 function localAllDayEndToExclusive(dateStr) {
   if (!dateStr) return null;
   const d = new Date(dateStr + 'T00:00:00Z');
@@ -1457,7 +1457,7 @@ function upsertGoogleEvents(items, calRefId = null, calColor = GOOGLE_COLOR, col
       //
       // DIE MARKE `series_authored` (#1935) faellt, wenn hier ein anderer Start
       // oder eine andere Regel in die Zeile kommt, als dort stand - auch der
-      // ausgerichtete Start, den Yuvomi selbst hinaufgegeben hat
+      // ausgerichtete Start, den Mochi selbst hinaufgegeben hat
       // (services/outbound-dtstart.js). Geschrieben wird wie bisher.
       //
       // DAS ECHO DES EIGENEN PUSHS (#1956, services/outbound-echo.js): liefert
@@ -1646,7 +1646,7 @@ function inboundFields(item, calTimeZone) {
   return { allDay, startDt, endDt, tzid, rrule };
 }
 
-// Yuvomi speichert getimte Events als "YYYY-MM-DDTHH:MM" (ohne Sekunden,
+// Mochi speichert getimte Events als "YYYY-MM-DDTHH:MM" (ohne Sekunden,
 // siehe api/formats.ts). Die Google Calendar API verlangt RFC 3339 mit
 // Sekunden, sonst "Bad Request" bzw. bei Wiederholungen "Invalid
 // recurrence rule" (Issue #217). Sekunden ergänzen, falls sie fehlen.
@@ -1666,16 +1666,16 @@ function toRfc3339(dt) {
 // `timeZone` (`localDayEndUtc`, utils/rrule-until.js - dort auch, warum nicht
 // 23:59:59 als Wanduhr).
 //
-// TRAEGT DIE SERIE EINE EIGENE ZONE, IST ES DIE IHRE (Review zu #1989). Yuvomi
+// TRAEGT DIE SERIE EINE EIGENE ZONE, IST ES DIE IHRE (Review zu #1989). Mochi
 // expandiert eine Serie mit `tzid` in dieser Zone, auch wenn `timeZone` die
 // Haushaltszone ist: eine Serie aus Los Angeles in einem Berliner Haushalt
 // endete bei Google sonst am Berliner Tagesende, ein Vorkommen zu frueh.
 //
-// EINE UHRZEIT OHNE ZONE IST EINE ORTSZEIT (#1974). Yuvomi liest sie in der
+// EINE UHRZEIT OHNE ZONE IST EINE ORTSZEIT (#1974). Mochi liest sie in der
 // Zone der Serie (`untilInstantMs`, services/recurrence.js). Hier bekam sie
 // bisher ein `Z` angehaengt und wurde damit zu einem anderen Zeitpunkt -
 // westlich von UTC frueher, oestlich spaeter. Ohne eigene Zone hat sie fuer
-// Yuvomi keinen Zeitpunkt, und es bleibt beim Tag (`nextOccurrence`): dann
+// Mochi keinen Zeitpunkt, und es bleibt beim Tag (`nextOccurrence`): dann
 // geht wie bei einem reinen Datum das Ende dieses Ortstags hinaus.
 function normalizeRecurrenceUntil(rule, allDay, timeZone, seriesZone = null) {
   const ownZone = isValidTimeZone(seriesZone) ? seriesZone : null;
@@ -1775,13 +1775,13 @@ function googleBody(rawEvent, colorMap, timeZone) {
   // Der Unterschied zählt nur beim Update, und dort entscheidet er alles: der
   // Push ist ein `events.patch`, und ein PATCH fasst genau die Felder an, die im
   // Body STEHEN. Ein fehlendes `colorId` heißt also "nicht anfassen", nicht
-  // "löschen" - Google behielte seine alte Farbe, während Yuvomi die der
+  // "löschen" - Google behielte seine alte Farbe, während Mochi die der
   // zugewiesenen Person zeigt, und die beiden blieben dauerhaft verschieden.
   //
   // ABER NUR BEI EINEM ECHTEN LEEREN, und das ist der Unterschied zu #891: dort
   // ging das null bei jedem Termin ohne Farbe hinaus, auch bei einem, der nie
   // eine hatte. Ein Termin kommt ohne `colorId` herein (lokal NULL), jemand
-  // färbt ihn später in Google, und die nächste beliebige Bearbeitung in Yuvomi
+  // färbt ihn später in Google, und die nächste beliebige Bearbeitung in Mochi
   // hätte dessen Farbe abgeräumt, ohne dass sie hier je jemand angefasst hätte.
   // `color_modified` trennt die beiden Zustände: nur wer die Farbe wirklich
   // geleert hat, leert sie auch drüben.
@@ -1803,7 +1803,7 @@ function googleBody(rawEvent, colorMap, timeZone) {
     gEvent.start = { date: startDate };
     gEvent.end   = { date: localAllDayEndToExclusive(endDate) };
   } else {
-    // Yuvomi speichert getimte Events als naive Wanduhrzeit ohne Zone. Ohne
+    // Mochi speichert getimte Events als naive Wanduhrzeit ohne Zone. Ohne
     // timeZone lehnt Google Serien ab ("recurring events: field is required"),
     // mit einer festen Zone landet das Event bei allen Nutzern außerhalb dieser
     // Zone verschoben (Issue #572: Australien = +7,5 h gegenüber Europe/Berlin).

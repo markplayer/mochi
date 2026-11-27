@@ -2,7 +2,7 @@ name: Release Assets
 
 # Puts a signed tarball on every GitHub release: `yuvomi-<version>-dist.tar.gz`,
 # its `SHA256SUMS`, and a build provenance attestation over both (Sigstore,
-# keyless, verified with `gh attestation verify ... -R ulsklyc/yuvomi`).
+# keyless, verified with `gh attestation verify ... -R markplayer/mochi`).
 # YunoHost and the Proxmox community script install from this asset instead of
 # GitHub's generated source tarball (phase 1a, section A of the roadmap).
 #

@@ -219,7 +219,7 @@ describe('Datums- und Payload-Konvertierung', () => {
 
 // Antwort der Drift-Erkennung (GET .../events?$select=id,changeKey) aus den
 // aktuellen Link-Zeilen bauen - Default "kein Drift": remote sieht exakt so
-// aus, wie Yuvomi zuletzt geschrieben hat.
+// aus, wie Mochi zuletzt geschrieben hat.
 function remoteListFor(calendarId) {
   return db.prepare(
     'SELECT outlook_event_id AS id, outlook_change_key AS changeKey FROM outlook_event_links WHERE outlook_calendar_id = ?'
@@ -342,7 +342,7 @@ describe('Outlook one-way push', () => {
 
     const result = await outlook.sync({ fetchImpl });
     assert.equal(result.updated, 1, 'Reassert trotz unverändertem lokalen Hash');
-    assert.equal(fetchImpl.calls[1].body.subject, 'Zahnarzt (neu)', 'Yuvomi-Stand gewinnt');
+    assert.equal(fetchImpl.calls[1].body.subject, 'Zahnarzt (neu)', 'Mochi-Stand gewinnt');
     assert.equal(linkRow(eventId).outlook_change_key, 'ck-3');
   });
 
@@ -489,7 +489,7 @@ describe('Outlook auto-sync', () => {
     ).run(name, `ms-${name}`, `${name.toLowerCase()}@example.com`, futureExpiry, autoCalId, ownerId).lastInsertRowid;
     db.prepare(
       `INSERT INTO outlook_calendar_selection (account_id, calendar_id, calendar_name, can_edit, enabled)
-       VALUES (?, ?, 'Yuvomi', 1, 1)`
+       VALUES (?, ?, 'Mochi', 1, 1)`
     ).run(id, autoCalId);
     return id;
   }
@@ -760,7 +760,7 @@ describe('Outlook auto-sync', () => {
     const fetchImpl = makeFetch((call) => {
       if (call.method === 'GET' && call.url.includes('/me/calendars')) {
         return jsonRes(200, { value: [
-          { id: 'yuvomi-cal-A', name: 'Yuvomi', canEdit: true },
+          { id: 'yuvomi-cal-A', name: 'Mochi', canEdit: true },
           { id: 'brand-new-cal', name: 'Neu', canEdit: true },
         ] });
       }
@@ -947,7 +947,7 @@ function seedOverlapAccount() {
     `INSERT INTO outlook_calendar_selection (account_id, calendar_id, calendar_name, can_edit, enabled)
      VALUES (?, ?, ?, 1, 1)`
   );
-  insCal.run(accountId, 'auto-cal', 'Yuvomi');
+  insCal.run(accountId, 'auto-cal', 'Mochi');
   insCal.run(accountId, 'extra-cal', 'Extra');
 }
 

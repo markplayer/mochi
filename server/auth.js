@@ -2099,7 +2099,7 @@ export function buildResetRoutes(targetRouter, {
       const link = `${origin}/reset-password?token=${token}`;
       await emailService.sendMail({
         to,
-        subject: 'Reset your Yuvomi password',
+        subject: 'Reset your Mochi password',
         text: `Open this link to choose a new password (valid for 1 hour): ${link}`,
         html: `<p>Open this link to choose a new password (valid for 1 hour):</p>`
           + `<p><a href="${link}">${link}</a></p>`,
@@ -2302,7 +2302,7 @@ export function buildInviteRoutes(targetRouter, {
         try {
           await emailService.sendMail({
             to: email,
-            subject: 'You have been invited to Yuvomi',
+            subject: 'You have been invited to Mochi',
             text: `Open this link to set up your account (valid for 7 days): ${link}`,
             html: '<p>Open this link to set up your account (valid for 7 days):</p>'
               + `<p><a href="${link}">${link}</a></p>`,
@@ -2340,7 +2340,7 @@ export function buildInviteRoutes(targetRouter, {
     const invite = inviteService.verifyToken(String(req.query.token || ''));
     if (!invite) return res.json({ data: { valid: false } });
     // WER EINLAEDT, STEHT AUF DER SEITE (Critique R24, G6-Zugang-P3-1): die
-    // Seite sagte nur "Du wurdest zu Yuvomi eingeladen" - ohne Haushalt, ohne
+    // Seite sagte nur "Du wurdest zu Mochi eingeladen" - ohne Haushalt, ohne
     // Person. Der Anzeigename der einladenden Person ist alles, was der
     // Inhaber eines gueltigen Links dafuer braucht, und nichts darueber hinaus
     // (kein Benutzername, keine Rolle). Ein geloeschtes Konto nennt niemanden.

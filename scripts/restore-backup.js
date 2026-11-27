@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 
 /**
- * Restore an Yuvomi database backup from the CLI.
+ * Restore an Mochi database backup from the CLI.
  *
  * Usage:
  *   node --import dotenv/config scripts/restore-backup.js /path/to/yuvomi-backup.db
  *
- * Refuses while a Yuvomi server uses the database (#1530): both hold a lock on
+ * Refuses while a Mochi server uses the database (#1530): both hold a lock on
  * `<DB_PATH>.lock`, see server/utils/instance-lock.js.
  *
  * Backup from ANOTHER installation (#1267): pass that installation's

@@ -322,7 +322,7 @@ test('/join ohne gueltige Einladung: der Titel nennt sie, EIN Satz, "Zur Anmeldu
 
 /* WER HILFT, WER EINLAEDT (Critique R24, G6-Zugang-P3-1). Ohne SMTP stand nach
  * "Ungueltige Anmeldedaten." kein Weg da (der Link "Passwort vergessen?" fehlt
- * dort zu Recht); die Einladung sagte "Du wurdest zu Yuvomi eingeladen" ohne
+ * dort zu Recht); die Einladung sagte "Du wurdest zu Mochi eingeladen" ohne
  * Person und mit dem Produktnamen auch dort, wo der Haushalt einen eigenen hat. */
 test('R24: falsche Zugangsdaten ohne Zuruecksetzen nennen die Administration, die Einladung nennt die Person', () => {
   const login = read('../public/pages/login.js');
@@ -348,7 +348,7 @@ test('R24: offline.html steht auf der Buehne der Zugangsseiten und heisst wie de
   // Seit Phase 1a E traegt die Seite de und en (test:browser-floor-page haelt
   // jeden Text an seinem Schluessel); hier zaehlt der deutsche Block.
   assert.equal(offline.match(/<h1 data-key="common\.sessionUnreachableTitle">([^<]+)<\/h1>/)?.[1], title, 'derselbe Titel wie page-unreachable');
-  assert.match(offline, new RegExp(`<div class="copy" lang="de" data-title="${title} - Yuvomi"`));
+  assert.match(offline, new RegExp(`<div class="copy" lang="de" data-title="${title} - Mochi"`));
   const style = offline.slice(offline.indexOf('<style>') + 7, offline.indexOf('</style>'));
   const stage = [...eachRule(style)].find((r) => r.selector === '.stage' && !r.at.length);
   assert.ok(stage, '.stage fehlt');

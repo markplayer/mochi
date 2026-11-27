@@ -605,7 +605,7 @@ test('POST /visits/:id/pay: markiert verknüpfte Aufgabe als done', async () => 
   const completion = db.prepare('SELECT user_id, source FROM task_completions WHERE task_id = ?').get(PAYMENT_TASK_ID);
   assert.ok(completion, 'die Zahlung hinterlaesst einen Erledigungseintrag');
   assert.equal(completion.user_id, ADMIN, 'abgehakt hat, wer die Zahlung vermerkt');
-  assert.equal(completion.source, null, 'in Yuvomi vermerkt, nicht vom Sync');
+  assert.equal(completion.source, null, 'in Mochi vermerkt, nicht vom Sync');
 });
 
 // --------------------------------------------------------------------------

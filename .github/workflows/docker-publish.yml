@@ -62,7 +62,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
-          # IMAGE_NAME = github.repository → ghcr.io/ulsklyc/yuvomi (primary, post-rename).
+          # IMAGE_NAME = github.repository → ghcr.io/markplayer/mochi (primary, post-rename).
           # The second image is a PERMANENT parallel push to the legacy
           # ghcr.io/ulsklyc/oikos package. It must NOT be removed: legacy users run
           # docker-compose/Unraid/TrueNAS configs that still reference the old image

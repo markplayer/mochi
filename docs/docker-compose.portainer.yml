@@ -1,4 +1,4 @@
-# Yuvomi - Standalone Docker Compose for Portainer / remote deployment
+# Mochi - Standalone Docker Compose for Portainer / remote deployment
 # Pulls the pre-built image from GitHub Container Registry.
 # No git clone required.
 #
@@ -20,7 +20,7 @@
 #   SESSION_SECRET=<random-string-min-32-chars>
 #   DB_ENCRYPTION_KEY=<random-string-min-32-chars>
 #
-# On a NEW installation, left empty, Yuvomi generates both on its first start
+# On a NEW installation, left empty, Mochi generates both on its first start
 # and keeps them in `.secrets/` next to the database, on the oikos_data volume
 # below. Keep a copy of DB_ENCRYPTION_KEY somewhere else (Settings > Household >
 # Backup and restore shows it): without it, a backup cannot be opened once that
@@ -38,9 +38,9 @@
 # The full list with descriptions lives in .env.example.
 
 services:
-  yuvomi:
-    image: ghcr.io/ulsklyc/yuvomi:latest
-    container_name: yuvomi
+  mochi:
+    image: ghcr.io/markplayer/mochi:latest
+    container_name: mochi
     restart: unless-stopped
     ports:
       # Host port from the .env; the app inside the container always stays on 3000.
@@ -52,7 +52,7 @@ services:
       # Scheduled and manual backups. Without this volume the files would only
       # live inside the container layer and vanish on the next image update.
       - oikos_backups:/backups
-      # Drop-in folder for additional Yuvomi modules. The image creates
+      # Drop-in folder for additional Mochi modules. The image creates
       # /app/modules, so without this volume anything dropped in there lives in
       # the container layer and is gone on the next image update.
       - oikos_modules:/app/modules
@@ -70,7 +70,7 @@ services:
       # file access needed). Off by default; installed modules stay off until an
       # admin approves them in a browser session.
       - MODULES_ALLOW_WEB_INSTALL=${MODULES_ALLOW_WEB_INSTALL:-false}
-      # Both empty by default: Yuvomi generates them on the first start and
+      # Both empty by default: Mochi generates them on the first start and
       # keeps them in .secrets/ next to the database (see the header).
       - SESSION_SECRET=${SESSION_SECRET:-}
       - DB_ENCRYPTION_KEY=${DB_ENCRYPTION_KEY:-}
@@ -126,7 +126,7 @@ services:
       # Some IdPs (Authentik in its default setup among them) send no
       # email_verified claim; without this switch they refuse to link accounts.
       - OIDC_TRUST_EMAIL_WITHOUT_VERIFIED_CLAIM=${OIDC_TRUST_EMAIL_WITHOUT_VERIFIED_CLAIM:-false}
-      # How Yuvomi authenticates at the token endpoint: client_secret_basic or
+      # How Mochi authenticates at the token endpoint: client_secret_basic or
       # client_secret_post. Empty picks automatically (basic, unless the IdP
       # offers post only). Only change it when the IdP answers invalid_client.
       - OIDC_TOKEN_AUTH_METHOD=${OIDC_TOKEN_AUTH_METHOD:-}

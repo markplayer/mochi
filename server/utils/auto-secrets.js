@@ -1,7 +1,7 @@
 /**
  * Modul: Secrets, die beim ersten Start von selbst entstehen
  * Zweck: SESSION_SECRET und DB_ENCRYPTION_KEY muss niemand mehr vor dem ersten
- *        Start erzeugen: fehlen sie, legt Yuvomi sie unter
+ *        Start erzeugen: fehlen sie, legt Mochi sie unter
  *        `<Verzeichnis von DB_PATH>/.secrets/<NAME>` an und liest sie von dort
  *        bei jedem weiteren Start. Paketierer (NAS-Kataloge, BigBear, CapRover,
  *        Dokploy) müssen dann keine Secrets mehr abfragen oder fest einbauen.
@@ -95,7 +95,7 @@ function readStored(name, filePath, read) {
     if (err?.code === 'ENOENT') return null;
     throw new Error(
       `${name} is stored in ${filePath}, which cannot be read (${err?.code || err?.message}). ` +
-      `Give it to the user Yuvomi runs as (mode 600). It is not created again: ` +
+      `Give it to the user Mochi runs as (mode 600). It is not created again: ` +
       (name === 'DB_ENCRYPTION_KEY'
         ? 'a new key would lock you out of the database encrypted with this one.'
         : 'a new value would sign everyone out, and the cause would stay hidden.')
@@ -196,7 +196,7 @@ function waitForStored(name, filePath, lock, read) {
   while (entryExists(lock)) {
     if (Date.now() > deadline) {
       throw new Error(
-        `Another start is still writing ${name} (${lock} exists). If no other Yuvomi ` +
+        `Another start is still writing ${name} (${lock} exists). If no other Mochi ` +
         `process is running, delete ${lock} and start again.`
       );
     }
@@ -304,7 +304,7 @@ function store(name, storedPath, value, read) {
   } catch (err) {
     throw new Error(
       `${name} is not set, and the generated value could not be stored in ${storedPath} ` +
-      `(${err?.code || err?.message}). Give the user Yuvomi runs as write access to ` +
+      `(${err?.code || err?.message}). Give the user Mochi runs as write access to ` +
       `${path.dirname(path.dirname(storedPath))}, or set ${name} yourself.`,
       { cause: err }
     );

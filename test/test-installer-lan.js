@@ -97,7 +97,7 @@ test('Compose lauscht auf allen Schnittstellen, der Installer nur auf Loopback',
 test('Enter im Adress-Editor schliesst nur den Editor und startet nicht das Setup', () => {
   // Review #2382: der Editor-Handler klickte "Fertig", das Ereignis lief weiter
   // zum dokumentweiten Enter-Handler, und der klickte simple-next - bei schon
-  // bestätigtem Start speicherte das die .env und startete Yuvomi.
+  // bestätigtem Start speicherte das die .env und startete Mochi.
   const arrow = marker => {
     const at = html.indexOf(marker);
     assert.ok(at !== -1, `${marker} nicht gefunden`);

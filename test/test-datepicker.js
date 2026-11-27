@@ -227,8 +227,8 @@ test('Keine Locale hat überschüssige datepicker-Keys', () => {
   });
   let result;
   try {
-    const { YuvomiDatepicker } = await import('../public/components/datepicker.js');
-    const picker = new YuvomiDatepicker();
+    const { MochiDatepicker } = await import('../public/components/datepicker.js');
+    const picker = new MochiDatepicker();
     // Zeichnen und Positionieren sind hier nicht die Frage, nur die Entscheidung
     // davor - so laeuft der Stand vor dem Fix bis zu `aria-expanded="true"`.
     Object.assign(picker, {
@@ -298,10 +298,10 @@ test('Keine Locale hat überschüssige datepicker-Keys', () => {
   let error = null;
   try {
     globalThis.__locale = 'en';
-    const { YuvomiDatepicker } = await import('../public/components/datepicker.js');
+    const { MochiDatepicker } = await import('../public/components/datepicker.js');
     for (const weekStart of ['monday', 'sunday', 'saturday']) {
       globalThis.__weekStart = weekStart;
-      const picker = new YuvomiDatepicker();
+      const picker = new MochiDatepicker();
       Object.assign(picker, { getAttribute: () => null, _dir: () => 'ltr' });
       const el = panel();
       picker._renderCalendar(el, { kind: 'date', trigger: node(), iso: '2026-11-15' });

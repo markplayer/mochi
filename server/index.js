@@ -118,7 +118,7 @@ import { createStaticAssets } from './utils/static-assets.js';
 
 const log     = createLogger('Server');
 const logSync = createLogger('Sync');
-const logYuvomi = createLogger('Yuvomi');
+const logMochi = createLogger('Mochi');
 
 const { version: APP_VERSION } = JSON.parse(
   readFileSync(new URL('../package.json', import.meta.url), 'utf-8')
@@ -136,7 +136,7 @@ const getServiceWorkerResponse = FRONTEND.serviceWorker
 // Das prüft die Build-Revision schon beim Start und liefert nach einem neuen
 // Build dennoch die neue Datei ohne manuellen Neustart.
 getServiceWorkerResponse?.();
-const DEFAULT_APP_NAME = 'Yuvomi';
+const DEFAULT_APP_NAME = 'Mochi';
 
 // Der Vertrag fuer native Clients, als eine Zahl, die jeder vor der Anmeldung
 // lesen darf. Sie steigt nur, wenn ein Client ohne die Aenderung nicht mehr
@@ -285,7 +285,7 @@ const apiLimiter = rateLimit({
 // Bildern bleibt darunter, auch wenn ein zweites Geraet hinter demselben
 // Router dasselbe tut. Nach oben begrenzt bleibt es trotzdem, weil jeder
 // ungecachte Abruf von provider-thumbnail einen Abruf beim Provider ausloest
-// (routes/recipes.js) - ohne Deckel liesse sich Mealie ueber Yuvomi fluten.
+// (routes/recipes.js) - ohne Deckel liesse sich Mealie ueber Mochi fluten.
 const imageLimiter = rateLimit({
   windowMs: 60_000,
   max: 1200,
@@ -892,8 +892,8 @@ const server = app.listen(PORT, BIND_ADDRESS, () => {
   // einen freien Port, und genau der gehoert ins Log. Fuer den Regelfall
   // (PORT=3000, kein BIND_ADDRESS) steht dort weiterhin wortgleich dieselbe Zeile.
   const boundTo = BIND_ADDRESS ? ` (bound to ${BIND_ADDRESS})` : '';
-  logYuvomi.info(`Server running on port ${server.address()?.port ?? PORT}${boundTo} | Version ${APP_VERSION}`);
-  logYuvomi.info(`Environment: ${process.env.NODE_ENV || 'development'}`);
+  logMochi.info(`Server running on port ${server.address()?.port ?? PORT}${boundTo} | Version ${APP_VERSION}`);
+  logMochi.info(`Environment: ${process.env.NODE_ENV || 'development'}`);
 
   // Ein Sicherheitsschalter, der still nicht greift, ist schlimmer als keiner:
   // der Betreiber glaubt, das Anmeldeformular sei zu (#847). Beide Fail-open-
@@ -904,7 +904,7 @@ const server = app.listen(PORT, BIND_ADDRESS, () => {
       .prepare("SELECT 1 FROM users WHERE oidc_sub IS NOT NULL AND role = 'admin' LIMIT 1").get();
   } catch { /* ohne Antwort lieber keine falsche Entwarnung */ }
   const loginWarning = passwordLoginWarning({ hasLinkedSsoAccount: linkedSso });
-  if (loginWarning) logYuvomi.warn(loginWarning);
+  if (loginWarning) logMochi.warn(loginWarning);
 
   // Erster Sync nach 10 Sekunden (warten bis DB vollständig initialisiert)
   //
@@ -965,11 +965,11 @@ let shuttingDown = false;
 
 async function shutdown(signal) {
   if (shuttingDown) {
-    logYuvomi.warn(`${signal} received again - exiting without waiting.`);
+    logMochi.warn(`${signal} received again - exiting without waiting.`);
     process.exit(1);
   }
   shuttingDown = true;
-  logYuvomi.info(`${signal} received - shutting down.`);
+  logMochi.info(`${signal} received - shutting down.`);
   const deadline = Date.now() + SHUTDOWN_TIMEOUT_MS;
 
   stopBackupScheduler();
@@ -992,8 +992,8 @@ async function shutdown(signal) {
   } catch (err) {
     log.error('Closing the database failed:', err.message);
   }
-  if (clean) logYuvomi.info('Shutdown complete.');
-  else logYuvomi.warn('Shut down before everything had finished - work still running was cut off.');
+  if (clean) logMochi.info('Shutdown complete.');
+  else logMochi.warn('Shut down before everything had finished - work still running was cut off.');
   process.exit(0);
 }
 

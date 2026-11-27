@@ -146,7 +146,7 @@ test('the installation guide verifies against this workflow identity', () => {
   const block = installation.match(/cosign verify[\s\S]*?refs\/tags\/v'/);
   assert.ok(block, 'installation.md must show a cosign verify command');
   assert.match(block[0], /--certificate-oidc-issuer https:\/\/token\.actions\.githubusercontent\.com/);
-  assert.match(block[0], /--certificate-identity-regexp '\^https:\/\/github\.com\/ulsklyc\/yuvomi\/\.github\/workflows\/docker-publish\.yml@refs\/tags\/v'/);
+  assert.match(block[0], /--certificate-identity-regexp '\^https:\/\/github\.com\/markplayer\/mochi\/\.github\/workflows\/docker-publish\.yml@refs\/tags\/v'/);
   assert.match(workflow, /^name: Docker Publish$/m);
 });
 

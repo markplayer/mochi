@@ -2,7 +2,7 @@
  * Modul: Reihenfolge der Darlehen (#1706)
  * Zweck: Die Darlehensliste nach Zinssatz oder Restschuld ordnen. Eine
  *        Rechnung, die der Haushalt liest - sie entscheidet nichts und raet zu
- *        nichts (Vorfaelligkeitsentgelte und Sondertilgungsrechte kennt Yuvomi
+ *        nichts (Vorfaelligkeitsentgelte und Sondertilgungsrechte kennt Mochi
  *        nicht, #935).
  * Abhängigkeiten: keine (rein, ohne DOM - testbar in test:budget-loans-order)
  *

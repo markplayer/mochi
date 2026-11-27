@@ -203,7 +203,7 @@ test('the web app manifest comes from the network first, so a renamed app reache
   // naechsten Release - auch beim Neuinstallieren der PWA.
   const net = heldFetch();
   const env = loadSw(net.impl);
-  await seed(env, SHELL, '/manifest.webmanifest', 'Yuvomi');
+  await seed(env, SHELL, '/manifest.webmanifest', 'Mochi');
 
   const { result } = env.fetchEvent('/manifest.webmanifest');
   await settle();

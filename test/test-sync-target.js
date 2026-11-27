@@ -62,7 +62,7 @@ test('Optionsliste beginnt mit "lokal" und gruppiert nach Quelle', () => {
   const options = buildSyncTargetOptions({
     google: [{ id: 'g1', summary: 'Familie' }],
     caldav: [{ accountId: 1, accountName: 'Nextcloud', calendarUrl: 'https://x/c1', calendarName: 'Privat' }],
-    outlook: [{ accountId: 2, accountName: 'Papa', calendarId: 'ol1', calendarName: 'Yuvomi' }],
+    outlook: [{ accountId: 2, accountName: 'Papa', calendarId: 'ol1', calendarName: 'Mochi' }],
   }, LABELS);
 
   assert.equal(options[0].value, SYNC_TARGET_LOCAL);
@@ -72,7 +72,7 @@ test('Optionsliste beginnt mit "lokal" und gruppiert nach Quelle', () => {
     value: 'caldav:1|https://x/c1', label: 'Privat', group: 'CalDAV · Nextcloud',
   });
   assert.deepEqual(options[3], {
-    value: 'outlook:2|ol1', label: 'Yuvomi', group: 'Outlook · Papa',
+    value: 'outlook:2|ol1', label: 'Mochi', group: 'Outlook · Papa',
   });
 });
 

@@ -1,11 +1,11 @@
 /**
  * Test: ein Serienende aus dem alten Formular (`UNTIL=<datum>T235959Z`) endet
- * bei jedem Empfaenger an demselben Vorkommen wie in Yuvomi (#1992, Rest von
+ * bei jedem Empfaenger an demselben Vorkommen wie in Mochi (#1992, Rest von
  * #1989/#1974).
  *
  * Bis #1989 schrieb das Formular das Ende einer Serie als `T235959Z`, das Ende
  * des UTC-Tags, und Zeilen von damals tragen es noch. An einer Serie OHNE
- * eigene Zone (`tzid` leer, zonenlose Wanduhr des Haushalts) liest Yuvomis
+ * eigene Zone (`tzid` leer, zonenlose Wanduhr des Haushalts) liest Mochis
  * Expansion davon nur das Datum: das letzte Vorkommen ist das an diesem Tag.
  * Google, CalDAV, iCloud und der ICS-Feed lesen den UTC-Zeitpunkt - westlich
  * von UTC (Chicago, 20:00) fehlt dort das letzte Vorkommen, oestlich (Berlin,
@@ -18,7 +18,7 @@
  *
  * Dazu die Grenzen: eine eingelesene Regel (`series_authored = 0`) geht Wort
  * fuer Wort hinaus (#756), eine Serie mit eigener Zone oder einem Start mit
- * Zone ebenso (dort lesen Yuvomi und Empfaenger beide den Zeitpunkt). Und der
+ * Zone ebenso (dort lesen Mochi und Empfaenger beide den Zeitpunkt). Und der
  * Rueckweg: das Echo der umgeschriebenen Regel laesst Zeile und Marke stehen
  * und loest keinen weiteren Push aus (`outbound_snapshot`, #1956).
  *
@@ -109,7 +109,7 @@ function lineOf(ics, name) {
   return vevent.split(/\r?\n/).find((l) => l.startsWith(`${name}:`) || l.startsWith(`${name};`));
 }
 
-/** Yuvomis Vorkommen derselben Zeile, als Tage. */
+/** Mochis Vorkommen derselben Zeile, als Tage. */
 function yuvomiDays(event) {
   return expandRecurringEvents([{ id: 1, ...event }], '2035-01-01', '2035-12-31')
     .map((occ) => String(occ.start_datetime).slice(0, 10));
@@ -151,7 +151,7 @@ const TIMES = [['00:30', '00:59'], ['12:00', '12:30'], ['20:00', '20:30'], ['23:
 
 for (const household of HOUSEHOLDS) {
   for (const [time, endTime] of TIMES) {
-    test(`[${ZONE}] Haushalt ${household}, taeglich ${time}, altes Formularende T235959Z: jeder Empfaenger endet am 10.10. wie Yuvomi`, () => {
+    test(`[${ZONE}] Haushalt ${household}, taeglich ${time}, altes Formularende T235959Z: jeder Empfaenger endet am 10.10. wie Mochi`, () => {
       setHousehold(household);
       const event = {
         title: 'Serie', all_day: 0, tzid: null, series_authored: 1,
@@ -159,7 +159,7 @@ for (const household of HOUSEHOLDS) {
         recurrence_rule: LEGACY,
       };
       const yuvomi = yuvomiDays(event);
-      assert.equal(yuvomi.at(-1), '2035-10-10', 'Vorbedingung: Yuvomi liest das Datum, das letzte Vorkommen ist der 10.10.');
+      assert.equal(yuvomi.at(-1), '2035-10-10', 'Vorbedingung: Mochi liest das Datum, das letzte Vorkommen ist der 10.10.');
       for (const [weg, sent] of Object.entries(outbound(event, household))) {
         assert.deepEqual(sent.days(), yuvomi, `${weg}: ${sent.rule}`);
       }
@@ -230,7 +230,7 @@ test(`[${ZONE}] Gegenprobe: eine Zeile ohne Marke (Objekt ohne die Spalte) gilt 
   }
 });
 
-test(`[${ZONE}] Gegenprobe: eine Serie mit eigener Zone liest Yuvomi selbst als Zeitpunkt - UNTIL bleibt`, () => {
+test(`[${ZONE}] Gegenprobe: eine Serie mit eigener Zone liest Mochi selbst als Zeitpunkt - UNTIL bleibt`, () => {
   setHousehold('America/Chicago');
   const event = {
     title: 'Mit Zone', all_day: 0, tzid: 'America/Chicago', series_authored: 1,
@@ -241,7 +241,7 @@ test(`[${ZONE}] Gegenprobe: eine Serie mit eigener Zone liest Yuvomi selbst als 
   }
 });
 
-test(`[${ZONE}] Gegenprobe: ein Start mit Zone ohne tzid ist ein Zeitpunkt, Yuvomi und Empfaenger lesen beide den Zeitpunkt`, () => {
+test(`[${ZONE}] Gegenprobe: ein Start mit Zone ohne tzid ist ein Zeitpunkt, Mochi und Empfaenger lesen beide den Zeitpunkt`, () => {
   setHousehold('America/Chicago');
   const event = {
     title: 'Zeitpunkt', all_day: 0, tzid: null, series_authored: 1,

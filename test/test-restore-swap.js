@@ -572,7 +572,7 @@ test('#1431 scheitert nur das Aufraeumen der Arbeitsdatei, bleibt es beim urspru
       () => target.mod.restoreFromFile(backupPath),
       (err) => {
         assert.match(err.message, /^ENOSPC/, `der urspruengliche Fehler: ${err.message}`);
-        assert.doesNotMatch(err.message, /Putting the previous database back|move that file|Restart Yuvomi/);
+        assert.doesNotMatch(err.message, /Putting the previous database back|move that file|Restart Mochi/);
         return true;
       }
     );
@@ -789,7 +789,7 @@ for (const art of ['derselbe Pfad', 'harter Link', 'Symlink']) {
   });
 }
 
-test('#1431 Klartext-Backup mit kaputter Schemaseite: backup_corrupt statt „not a valid Yuvomi database"', async () => {
+test('#1431 Klartext-Backup mit kaputter Schemaseite: backup_corrupt statt „not a valid Mochi database"', async () => {
   const backupPath = await bigBackup(null, 'aus dem Backup');
   const kaputt = join(tempDir('yuvomi-test-swap-'), 'kaputt.db');
   const bytes = Buffer.from(readFileSync(backupPath));
@@ -1325,7 +1325,7 @@ test(
     try {
       await assert.rejects(
         () => target.mod.restoreFromFile(backupPath),
-        /Run the restore as the user Yuvomi runs as, or as root/
+        /Run the restore as the user Mochi runs as, or as root/
       );
     } finally {
       fsp.stat = realStat;
@@ -1644,7 +1644,7 @@ test(
     try {
       await assert.rejects(
         () => target.mod.restoreFromFile(backupPath),
-        /Run the restore as the user Yuvomi runs as, or as root/
+        /Run the restore as the user Mochi runs as, or as root/
       );
     } finally {
       delete globalThis[handshake];

@@ -1,11 +1,11 @@
 manifestVersion: 1
 id: yuvomi
 category: files
-name: Yuvomi
+name: Mochi
 version: "1.77.0"
 tagline: Self-hosted family planner — calendar, tasks, shopping, meals & budget
 description: >-
-  Yuvomi is a self-hosted, privacy-focused family planner that bundles everything
+  Mochi is a self-hosted, privacy-focused family planner that bundles everything
   a household needs into a single fast PWA — no cloud, no tracking, no ads.
 
 
@@ -40,7 +40,7 @@ description: >-
   🔒 PRIVACY
 
 
-  Yuvomi keeps all data in a local SQLite database (optionally encrypted with
+  Mochi keeps all data in a local SQLite database (optionally encrypted with
   SQLCipher). Nothing leaves your device unless you explicitly enable a calendar
   or contacts sync to a provider you choose.
 
@@ -48,7 +48,7 @@ description: >-
   🛠️ SET-UP
 
 
-  Open Yuvomi from your Umbrel dashboard and create the first account — that
+  Open Mochi from your Umbrel dashboard and create the first account — that
   account becomes the family admin and can invite the rest of the household.
 releaseNotes: >-
   Loans can now track whether your household borrowed or lent money, optionally
@@ -68,17 +68,17 @@ releaseNotes: >-
   setup fails.
 
   Full release notes are available at
-  https://github.com/ulsklyc/yuvomi/compare/v1.75.6...v1.77.0
+  https://github.com/markplayer/mochi/compare/v1.75.6...v1.77.0
 
 backupIgnore:
   - data/app/yuvomi.db.plaintext-backup*
   - data/backups/*.db
 
 developer: Ulas Kalayci
-website: https://github.com/ulsklyc/yuvomi
+website: https://github.com/markplayer/mochi
 dependencies: []
-repo: https://github.com/ulsklyc/yuvomi
-support: https://github.com/ulsklyc/yuvomi/issues
+repo: https://github.com/markplayer/mochi
+support: https://github.com/markplayer/mochi/issues
 port: 8180
 gallery:
   - 1.webp

@@ -99,7 +99,7 @@ export function acquireInstanceLock(dbPath, { onBusy, log, waitLogIntervalMs = W
 
   if (onBusy === 'refuse') {
     const locked = new Error(
-      `A Yuvomi server is using ${dbPath} (it holds ${lockPath}). Stop Yuvomi first, `
+      `A Mochi server is using ${dbPath} (it holds ${lockPath}). Stop Mochi first, `
       + 'or restore from Settings -> Administration -> Backup and restore.'
     );
     locked.code = INSTANCE_LOCKED;
@@ -112,8 +112,8 @@ export function acquireInstanceLock(dbPath, { onBusy, log, waitLogIntervalMs = W
   const startedAt = Date.now();
   for (;;) {
     log.warn(
-      `Waiting for ${lockPath}: another Yuvomi process is using ${dbPath} - usually a restore `
-      + `from the command line. Yuvomi starts as soon as it has finished `
+      `Waiting for ${lockPath}: another Mochi process is using ${dbPath} - usually a restore `
+      + `from the command line. Mochi starts as soon as it has finished `
       + `(waiting ${Math.round((Date.now() - startedAt) / 1000)} s so far).`
     );
     try {
@@ -128,8 +128,8 @@ export function acquireInstanceLock(dbPath, { onBusy, log, waitLogIntervalMs = W
 
 function lockUnavailable(lockPath, err, log) {
   log.warn(
-    `Could not lock ${lockPath} (${err?.code || err?.message || err}). Yuvomi runs without it, `
-    + 'so a restore from the command line cannot tell whether Yuvomi is running - stop Yuvomi '
+    `Could not lock ${lockPath} (${err?.code || err?.message || err}). Mochi runs without it, `
+    + 'so a restore from the command line cannot tell whether Mochi is running - stop Mochi '
     + 'before one.'
   );
   return null;

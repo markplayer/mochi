@@ -66,7 +66,7 @@ function backupFileName() {
  * Was die Admin-Karte ueber den Datenbankschluessel wissen darf, OHNE den Wert:
  * woher er kommt und ob die Datenbank ueberhaupt verschluesselt ist.
  *
- * Einen Wert gibt es nur fuer 'stored' und 'generated' - den hat Yuvomi selbst
+ * Einen Wert gibt es nur fuer 'stored' und 'generated' - den hat Mochi selbst
  * erzeugt, und der Betreiber kennt ihn sonst nirgends. Ein Wert aus Env oder
  * `_FILE` gehoert dem Betreiber und steht schon in dessen Konfiguration; ihn
  * hier zu zeigen verdoppelte nur die Stellen, an denen er abgreifbar ist.
@@ -138,7 +138,7 @@ router.get('/status', requireAdmin, validateRequest(), (req, res) => {
 
 /**
  * GET /api/v1/backup/database-key
- * Der Datenbankschluessel, den Yuvomi beim ersten Start selbst erzeugt hat -
+ * Der Datenbankschluessel, den Mochi beim ersten Start selbst erzeugt hat -
  * damit der Admin ihn neben seine Backups legen kann. Ohne ihn oeffnet sich
  * nach dem Verlust des Volumes kein Backup mehr.
  *

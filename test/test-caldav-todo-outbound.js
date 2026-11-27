@@ -11,7 +11,7 @@
  *          - Erledigt liest jeder Client woanders ab: STATUS, COMPLETED und
  *            PERCENT-COMPLETE müssen zusammen wandern - und COMPLETED beim
  *            Wiederöffnen verschwinden, sonst bleibt die Aufgabe erledigt.
- *          - Yuvomi kennt vier Prioritätsstufen und vier Status, VTODO drei
+ *          - Mochi kennt vier Prioritätsstufen und vier Status, VTODO drei
  *            Bänder und kein „in Arbeit". Der Inbound darf die feineren lokalen
  *            Angaben nicht bei jedem Lauf plattmachen.
  *          - Der Inbound darf weder eine noch nicht gepushte Bearbeitung
@@ -178,7 +178,7 @@ test('Eine Fälligkeit mit Uhrzeit überlebt den Roundtrip als derselbe Zeitpunk
 
   const { date, time } = splitDue(todo.due);
   assert.deepStrictEqual({ date, time }, { date: '2026-08-04', time: '14:30' },
-    'Yuvomi zeigt die Uhrzeit, die auch der Server-Client zeigt');
+    'Mochi zeigt die Uhrzeit, die auch der Server-Client zeigt');
   assert.deepStrictEqual(dueField(date, time), { value: '20260804T123000Z', params: '' });
   assert.strictEqual(
     new Date('20260804T123000Z'.replace(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/, '$1-$2-$3T$4:$5:$6Z')).toISOString(),
@@ -267,7 +267,7 @@ test('patchICSTodo tauscht nur die verwalteten Properties', () => {
   assert.ok(out.includes('PERCENT-COMPLETE:100'));
   assert.ok(/COMPLETED:\d{8}T\d{6}Z/.test(out));
 
-  // Alles, was Yuvomi nicht kennt, bleibt Zeichen für Zeichen stehen.
+  // Alles, was Mochi nicht kennt, bleibt Zeichen für Zeichen stehen.
   assert.ok(out.includes('X-APPLE-SORT-ORDER:12'), 'fremde Property bleibt');
   // Ohne geladene Tags gilt CATEGORIES als unbekannt, nicht als leer (#586) -
   // sonst löschte jeder Aufrufer mit einer rohen Zeile die Tags des Servers.
@@ -1035,14 +1035,14 @@ test('Der Push eines Einkaufspostens fasst CATEGORIES nicht an', () => {
   // Der Einkauf spiegelt CATEGORIES nur herein (#586): er zeigt die Etiketten
   // der Quellliste, verwaltet sie aber nicht. Nähme icsFieldsForShoppingItem
   // CATEGORIES auf, löschte jeder Haken auf einem Posten die Tags, die der
-  // Server kennt und Yuvomi nie gesehen hat - genau der Fehler, den die
+  // Server kennt und Mochi nie gesehen hat - genau der Fehler, den die
   // Aufgaben-Seite nur vermeiden darf, weil sie die Liste vollständig führt.
   const fields = icsFieldsForShoppingItem({ id: 1, name: 'Milch', is_checked: 0 });
   assert.ok(!('CATEGORIES' in fields),
     'Ein Feld, das nicht im Patch steht, lässt die Property auf dem Server unberührt');
 });
 
-// ── Anlegen: Yuvomi → Server (#695) ─────────────────────────────────────────────
+// ── Anlegen: Mochi → Server (#695) ─────────────────────────────────────────────
 
 /** Eine hier entstandene Aufgabe mit gewaehltem Ziel. */
 function insertLocalTask({ accountId, listUrl = LIST_URL, ...fields } = {}) {
@@ -1231,7 +1231,7 @@ test('Eine Liste, die auf den Einkauf zeigt, nimmt keine Aufgaben an', async () 
 // angelegter Artikel blieb aber fuer immer lokal - die Liste lief nach jedem
 // neuen Eintrag auseinander, obwohl die Oberflaeche einen Zwei-Wege-Sync
 // verspricht. Anders als eine Aufgabe traegt ein Artikel kein eigenes Ziel:
-// die Zuordnung Server-Liste <-> Yuvomi-Liste IST die Zielangabe.
+// die Zuordnung Server-Liste <-> Mochi-Liste IST die Zielangabe.
 // ════════════════════════════════════════════════════════════════════════════════
 
 function insertShoppingList(name = 'Einkauf') {
@@ -1420,11 +1420,11 @@ test('Sofortversuch: ein nicht angefragtes Objekt wird keiner Zeile zugeordnet, 
 
 // ── Wiederholung als RRULE (#2350) ──────────────────────────────────────────────
 //
-// Eine in Yuvomi wiederkehrende Aufgabe ging ohne RRULE hinaus: VTODO kannte
+// Eine in Mochi wiederkehrende Aufgabe ging ohne RRULE hinaus: VTODO kannte
 // den Patcher nur fuer SUMMARY bis CATEGORIES, und icsFieldsForTask las die
 // Wiederholungsspalten nie. Am Telefon war die Serie eine einmalige Aufgabe.
 
-/** Eine von Yuvomi hochgeladene (eigene UID) wiederkehrende Aufgabe. */
+/** Eine von Mochi hochgeladene (eigene UID) wiederkehrende Aufgabe. */
 function insertOwnRecurringTask(accountId, rule, fields = {}) {
   const task = insertTask({ accountId, uid: null, ...fields });
   const uid = todoUidFor('tasks', task.id);
@@ -1498,7 +1498,7 @@ test('Eine geaenderte oder abgeschaltete Regel loest einen Push aus und kommt an
   assert.ok(!/^RRULE:/m.test(client.calls.updated[0].data), 'abgeschaltete Wiederholung bleibt nicht stehen');
 });
 
-test('Die Regel eines fremden Eintrags bleibt stehen, solange Yuvomi keine eigene hat (#2350)', async () => {
+test('Die Regel eines fremden Eintrags bleibt stehen, solange Mochi keine eigene hat (#2350)', async () => {
   // Der Inbound liest VTODO-RRULE nicht ein: eine in einer anderen App angelegte
   // Serie ist hier nicht wiederkehrend. Ein Push darf ihre Regel nicht loeschen.
   const accountId = reset();
@@ -1525,10 +1525,10 @@ test('Eine verschobene Faelligkeit nimmt DTSTART der Serie mit (#2350)', async (
 });
 
 // Codex-Befund auf #2370: an einem fremden Eintrag schrieb das Einschalten eine
-// RRULE, das Ausschalten nahm sie nie wieder weg. Die Regel, die Yuvomi dort
+// RRULE, das Ausschalten nahm sie nie wieder weg. Die Regel, die Mochi dort
 // schreibt, traegt deshalb eine Marke; nur eine RRULE, die noch genau ihr
-// entspricht, nimmt Yuvomi wieder weg.
-test('An einem fremden Eintrag nimmt Yuvomi nur die eigene Regel wieder weg (#2350)', async () => {
+// entspricht, nimmt Mochi wieder weg.
+test('An einem fremden Eintrag nimmt Mochi nur die eigene Regel wieder weg (#2350)', async () => {
   const accountId = reset();
   const task = insertTask({ accountId, title: 'Blumen giessen', due_date: '2026-11-02' });
   db.prepare("UPDATE tasks SET is_recurring = 1, recurrence_rule = 'FREQ=WEEKLY', outbound_dirty = 1 WHERE id = ?").run(task.id);
@@ -1537,11 +1537,11 @@ test('An einem fremden Eintrag nimmt Yuvomi nur die eigene Regel wieder weg (#23
   const written = client.calls.updated[0].data;
   assert.match(written, /\r\nRRULE:FREQ=WEEKLY\r\n/);
 
-  // Ausschalten: die von Yuvomi geschriebene Regel verschwindet.
+  // Ausschalten: die von Mochi geschriebene Regel verschwindet.
   db.prepare('UPDATE tasks SET is_recurring = 0, recurrence_rule = NULL, outbound_dirty = 1 WHERE id = ?').run(task.id);
   client = fakeClient();
   await processPendingUpdates(client, accountId, 'tasks', indexOf('todo-1@test', written));
-  assert.ok(!/^RRULE:/m.test(client.calls.updated[0].data), 'Yuvomis Regel blieb auf dem Server stehen');
+  assert.ok(!/^RRULE:/m.test(client.calls.updated[0].data), 'Mochis Regel blieb auf dem Server stehen');
 
   // Hat die andere App die Regel inzwischen selbst geaendert, gehoert sie ihr.
   const changedThere = written.replace('RRULE:FREQ=WEEKLY', 'RRULE:FREQ=DAILY');
@@ -1553,7 +1553,7 @@ test('An einem fremden Eintrag nimmt Yuvomi nur die eigene Regel wieder weg (#23
 
 // Codex-Befund auf #2370: RRULE und Marke wurden als erste Fundstelle im ganzen
 // Objekt gelesen - eine fuehrende VTIMEZONE lieferte ihre STANDARD-Regel, und
-// Yuvomis eigene Regel blieb beim Abschalten fuer immer stehen.
+// Mochis eigene Regel blieb beim Abschalten fuer immer stehen.
 test('Marke und Regel werden aus dem VTODO gelesen, nicht aus der VTIMEZONE davor (#2350)', async () => {
   const accountId = reset();
   const task = insertTask({ accountId, title: 'Blumen giessen', due_date: '2026-11-02' });
@@ -1567,7 +1567,7 @@ test('Marke und Regel werden aus dem VTODO gelesen, nicht aus der VTIMEZONE davo
   const client = fakeClient();
   await processPendingUpdates(client, accountId, 'tasks', indexOf('todo-1@test', withZone));
   const data = client.calls.updated[0].data;
-  assert.ok(!/RRULE:FREQ=WEEKLY\r\n/.test(data), 'Yuvomis Regel blieb am VTODO stehen');
+  assert.ok(!/RRULE:FREQ=WEEKLY\r\n/.test(data), 'Mochis Regel blieb am VTODO stehen');
   assert.match(data, /RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU/, 'die Zonenregel bleibt unberuehrt');
 });
 
@@ -1577,7 +1577,7 @@ test('Marke und Regel werden aus dem VTODO gelesen, nicht aus der VTIMEZONE davo
 // UTC. Zwei Fehler: RFC 5545 §3.8.2.3 verlangt DUE strikt nach DTSTART, und ein
 // UTC-Anker laesst den Server in UTC rechnen - eine taegliche 07:00-Aufgabe
 // stuende nach der Zeitumstellung auf 08:00, ein BYDAY nahe Mitternacht kippte
-// auf den Nachbartag. Yuvomi selbst haelt die Wanduhr (`spawnRecurrenceFollowup`).
+// auf den Nachbartag. Mochi selbst haelt die Wanduhr (`spawnRecurrenceFollowup`).
 
 const ZONED_DAILY = {
   title: 'Tablette', status: 'open', due_date: '2026-11-02', due_time: '07:00',
@@ -1862,7 +1862,7 @@ test('Eine verschobene Faelligkeit nimmt den Anker auch an solchen Objekten mit 
 
 // ── Fremde Serie (#2506, #2515) ─────────────────────────────────────────────────
 // Eine in iOS Erinnerungen oder Tasks.org angelegte Serie kam als Einmal-Aufgabe
-// an. Hakte Yuvomi sie ab, ging STATUS:COMPLETED auf den Master mit der RRULE,
+// an. Hakte Mochi sie ab, ging STATUS:COMPLETED auf den Master mit der RRULE,
 // und die besitzende App beendete die ganze Serie. Der Inbound merkt sich die
 // fremde Regel (`external_rrule`), und der Push schickt auf einen solchen Master
 // nie COMPLETED - auch dann nicht, wenn ein Weg an den Routen vorbei abhakt.
@@ -1896,9 +1896,9 @@ test('Eine Ueberschreibung mit RECURRENCE-ID nimmt dem Master seine Regel nicht 
   assert.strictEqual(reloadTask(id).external_rrule, 'FREQ=WEEKLY;BYMONTHDAY=15;WKST=SU');
 });
 
-test('Eine Regel, die Yuvomi selbst geschrieben hat, ist keine fremde (#2506)', () => {
-  // X-YUVOMI-RRULE markiert die Regel, die Yuvomi an ein fremdes Objekt
-  // geschrieben hat (#2350). Sie gehoert der Serie in Yuvomi.
+test('Eine Regel, die Mochi selbst geschrieben hat, ist keine fremde (#2506)', () => {
+  // X-YUVOMI-RRULE markiert die Regel, die Mochi an ein fremdes Objekt
+  // geschrieben hat (#2350). Sie gehoert der Serie in Mochi.
   const accountId = reset();
   const task = insertTask({ accountId, due_date: '2026-11-02' });
   db.prepare("UPDATE tasks SET is_recurring = 1, recurrence_rule = 'FREQ=WEEKLY' WHERE id = ?").run(task.id);
@@ -1911,7 +1911,7 @@ test('Eine Regel, die Yuvomi selbst geschrieben hat, ist keine fremde (#2506)', 
   upsertTask(parseVTODO(changed)[0], accountId, 1, OBJ_URL);
   assert.strictEqual(reloadTask(task.id).external_rrule, 'FREQ=DAILY');
 
-  // Ein von Yuvomi angelegtes Objekt fuehrt Yuvomi ganz.
+  // Ein von Mochi angelegtes Objekt fuehrt Mochi ganz.
   const own = insertOwnRecurringTask(accountId, 'FREQ=WEEKLY', { due_date: '2026-11-02' });
   const ownIcs = serverTodo({ uid: own.uid, extra: ['DUE;VALUE=DATE:20261102', 'RRULE:FREQ=WEEKLY'] });
   upsertTask(parseVTODO(ownIcs)[0], accountId, 1, OBJ_URL);

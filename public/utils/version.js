@@ -109,7 +109,7 @@ export function changelogReleasesToShow(releases, currentVersion, seenInstalled)
  * Die Version, auf die der Update-Hinweis zeigt - oder '' (Critique R19).
  *
  * Der Punkt am Konto, an "Mehr" und an "Aenderungen" samt dem Zusatz im
- * Screenreader-Namen sagt: es gibt eine neuere Yuvomi-Version, die du noch
+ * Screenreader-Namen sagt: es gibt eine neuere Mochi-Version, die du noch
  * nicht angesehen hast. Handeln kann darauf nur, wer den Server betreibt -
  * ein Kind oder Gast sah einen Punkt, der zu nichts fuehrte, und hoerte bei
  * jedem Tab auf "Mehr" einen Satz ueber ein Update. Er gilt deshalb nur fuer

@@ -1,14 +1,14 @@
-# Contributing to Yuvomi
+# Contributing to Mochi
 
-Thanks for your interest in contributing! Yuvomi is a small, opinionated project with deliberate architectural constraints. This guide covers what you need to know before submitting code.
+Thanks for your interest in contributing! Mochi is a small, opinionated project with deliberate architectural constraints. This guide covers what you need to know before submitting code.
 
-Have a question before diving in? Start a thread in [Discussions](https://github.com/ulsklyc/yuvomi/discussions).
+Have a question before diving in? Start a thread in [Discussions](https://github.com/markplayer/mochi/discussions).
 
 ---
 
 ## Hard Constraints
 
-**Yuvomi makes five guarantees about what runs in your browser and how it gets there.** They
+**Mochi makes five guarantees about what runs in your browser and how it gets there.** They
 replace the older "no frameworks, no build tools" rule, which named the means rather than the
 ends (entry 20 in [docs/DECISIONS.md](docs/DECISIONS.md)). The build arrived in November 2026;
 the guarantees are what did not change:
@@ -58,8 +58,8 @@ Backend dependencies are evaluated case-by-case but must remain minimal. When in
 ### Getting started
 
 ```bash
-git clone https://github.com/ulsklyc/yuvomi.git
-cd yuvomi
+git clone https://github.com/markplayer/mochi.git
+cd mochi
 npm install
 cp .env.example .env
 # Set SESSION_SECRET - and CLEAR the prefilled DB_ENCRYPTION_KEY line
@@ -318,15 +318,15 @@ docs/                  # Product spec, screenshots
 
 ### 1. Find or create an issue
 
-Before starting work, check the [existing issues](https://github.com/ulsklyc/yuvomi/issues). For anything beyond a trivial fix, open an issue first to discuss the approach. This avoids wasted effort on changes that conflict with the project's direction.
+Before starting work, check the [existing issues](https://github.com/markplayer/mochi/issues). For anything beyond a trivial fix, open an issue first to discuss the approach. This avoids wasted effort on changes that conflict with the project's direction.
 
 ### 2. Fork and branch
 
 ```bash
 # Fork on GitHub, then:
 git clone https://github.com/YOUR-USERNAME/yuvomi.git
-cd yuvomi
-git remote add upstream https://github.com/ulsklyc/yuvomi.git
+cd mochi
+git remote add upstream https://github.com/markplayer/mochi.git
 git checkout -b feat/your-feature-name
 ```
 
@@ -447,7 +447,7 @@ and does that rebase.
 **An open architecture question never blocks your PR.** If a design decision comes
 up that is really about the project's direction, the maintainer decides it, or the
 PR lands without it. This is written down because it went the other way once:
-[#621](https://github.com/ulsklyc/yuvomi/pull/621) was parked on a question its
+[#621](https://github.com/markplayer/mochi/pull/621) was parked on a question its
 author could not answer alone, and the contribution died waiting.
 
 **A red `claude-review` check is not a review finding.** Open the job and read which step
@@ -490,7 +490,7 @@ unless it finds that the push was reviewed some other way - also when that push 
 acquires rights to this repository automatically, and none are needed, because the MIT
 licence already allows any fork at any time. What this paragraph adds is the name. If this
 repository goes a full year without a release, a commit or a reply from the maintainer,
-treat it as unmaintained, fork it, and carry the Yuvomi name with you. Your own installation
+treat it as unmaintained, fork it, and carry the Mochi name with you. Your own installation
 is not affected either way; the README's "Before you commit" says why. The release steps are
 written down in [docs/RELEASING.md](docs/RELEASING.md), so a fork can cut its first release
 without this repository's private tooling.
@@ -621,7 +621,7 @@ Otherwise: user-oriented language, and `-` rather than `—` or `–`. An entry 
 
 ## Release cadence
 
-Yuvomi releases on two tracks. The rule exists because of [#496](https://github.com/ulsklyc/yuvomi/discussions/496): between 13 August and 2 September 2026 there were 92 releases across 19 active days, and **75 of them changed the interface** - roughly three and a half times a day. The complaint was never "too many tags". It was that somebody learning the app watched it move while they were still learning it.
+Mochi releases on two tracks. The rule exists because of [#496](https://github.com/markplayer/mochi/discussions/496): between 13 August and 2 September 2026 there were 92 releases across 19 active days, and **75 of them changed the interface** - roughly three and a half times a day. The complaint was never "too many tags". It was that somebody learning the app watched it move while they were still learning it.
 
 So the limit is on the interface, not on the release count:
 
@@ -646,7 +646,7 @@ This is a promise the project can keep because it is not a promise: it is a cond
 
 Treat the path list as a heuristic rather than a boundary. What the probes see also depends on how full the test instance is, and that comes from `scripts/seed-demo.js` and from the shape of server responses: a fuller instance makes header filters wider. If you change the seed or a response shape substantially, run the handrail even when no interface path is in your diff.
 
-Every probe starts from the same state ([#1104](https://github.com/ulsklyc/yuvomi/issues/1104)). Before each probe the harness opens a fresh browser context and restarts the server on a snapshot taken after seeding and signing in, so nothing carries over from one probe to the next: not the API rate limit, not rows a probe created and never cleaned up, not its browser storage. A targeted run (`--test-name-pattern`) therefore measures the same preconditions as the full run. The other side of that is deliberate: a probe no longer sees what earlier probes left behind, so a probe that needs a fuller instance gets it from the seed, where every run has the same data.
+Every probe starts from the same state ([#1104](https://github.com/markplayer/mochi/issues/1104)). Before each probe the harness opens a fresh browser context and restarts the server on a snapshot taken after seeding and signing in, so nothing carries over from one probe to the next: not the API rate limit, not rows a probe created and never cleaned up, not its browser storage. A targeted run (`--test-name-pattern`) therefore measures the same preconditions as the full run. The other side of that is deliberate: a probe no longer sees what earlier probes left behind, so a probe that needs a fuller instance gets it from the seed, where every run has the same data.
 
 Read its exit code from a file, never from a pipe:
 
@@ -656,13 +656,13 @@ npm run test:document-guards > /tmp/dg.log 2>&1; echo $?
 
 A `| tail` reports the status of `tail`, not of the run. That is not a hypothetical: v2.64.0 shipped on 2 September without this handrail because the step lived only in `docs/test-suites.md` and not in the release checklist anyone actually followed.
 
-After a Puppeteer bump, install the Chrome it pins before the run: `npx puppeteer browsers install chrome`. A machine that ran the handrail before only has the previous version in `~/.cache/puppeteer` ([#2155](https://github.com/ulsklyc/yuvomi/issues/2155)). Until then every browser start falls back to an installed system Chrome and logs a warning with both versions; that run is usable, but it is not the browser Puppeteer guarantees. To force a specific Chrome, set `PUPPETEER_EXECUTABLE_PATH=/path/to/chrome`. If that path does not exist, or no Chrome is found at all, the run stops with an error that names the install command.
+After a Puppeteer bump, install the Chrome it pins before the run: `npx puppeteer browsers install chrome`. A machine that ran the handrail before only has the previous version in `~/.cache/puppeteer` ([#2155](https://github.com/markplayer/mochi/issues/2155)). Until then every browser start falls back to an installed system Chrome and logs a warning with both versions; that run is usable, but it is not the browser Puppeteer guarantees. To force a specific Chrome, set `PUPPETEER_EXECUTABLE_PATH=/path/to/chrome`. If that path does not exist, or no Chrome is found at all, the run stops with an error that names the install command.
 
 ---
 
 ## AI Assistance
 
-Asked for in [#687](https://github.com/ulsklyc/yuvomi/discussions/687). Yuvomi holds a household's calendar, health notes, documents and finances, so it is fair to ask who - or what - wrote the code that handles them.
+Asked for in [#687](https://github.com/markplayer/mochi/discussions/687). Mochi holds a household's calendar, health notes, documents and finances, so it is fair to ask who - or what - wrote the code that handles them.
 
 ### How this project is built
 
@@ -698,7 +698,7 @@ What is expected of the contribution itself does not change: you understand what
 
 ### Bugs
 
-[Open an issue](https://github.com/ulsklyc/yuvomi/issues/new/choose) with:
+[Open an issue](https://github.com/markplayer/mochi/issues/new/choose) with:
 
 - What you expected vs. what happened
 - Steps to reproduce
@@ -709,17 +709,17 @@ What is expected of the contribution itself does not change: you understand what
 
 Describe the **use case** before proposing a solution. There might be a simpler approach that fits the existing architecture.
 
-Features that conflict with the project's [hard constraints](#hard-constraints) or significantly expand scope will likely be declined. Some of those boundaries come up often enough to be written down rather than re-argued - read [what Yuvomi will not become](docs/SCOPE.md) before proposing an integration with an external service, and [the decisions made once](docs/DECISIONS.md) before proposing a change to how privacy or permissions work. When in doubt, ask first.
+Features that conflict with the project's [hard constraints](#hard-constraints) or significantly expand scope will likely be declined. Some of those boundaries come up often enough to be written down rather than re-argued - read [what Mochi will not become](docs/SCOPE.md) before proposing an integration with an external service, and [the decisions made once](docs/DECISIONS.md) before proposing a change to how privacy or permissions work. When in doubt, ask first.
 
 ### Security vulnerabilities
 
-Do **not** open a public issue. Use [GitHub Private Vulnerability Reporting](https://github.com/ulsklyc/yuvomi/security/advisories/new) instead. See [`SECURITY.md`](SECURITY.md) for details.
+Do **not** open a public issue. Use [GitHub Private Vulnerability Reporting](https://github.com/markplayer/mochi/security/advisories/new) instead. See [`SECURITY.md`](SECURITY.md) for details.
 
 ---
 
 ## Questions?
 
-If something in this guide is unclear or you're unsure whether a contribution fits, open a thread in [Discussions](https://github.com/ulsklyc/yuvomi/discussions) or comment on the relevant issue. We're happy to help.
+If something in this guide is unclear or you're unsure whether a contribution fits, open a thread in [Discussions](https://github.com/markplayer/mochi/discussions) or comment on the relevant issue. We're happy to help.
 
 ---
 

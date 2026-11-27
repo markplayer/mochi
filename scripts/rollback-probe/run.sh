@@ -11,7 +11,7 @@
 #   scripts/rollback-probe/run.sh <previous-image> <new-image> [work-dir]
 # Example:
 #   docker build -t yuvomi-foundation:probe .
-#   scripts/rollback-probe/run.sh ghcr.io/ulsklyc/yuvomi:2.88.0 yuvomi-foundation:probe
+#   scripts/rollback-probe/run.sh ghcr.io/markplayer/mochi:2.88.0 yuvomi-foundation:probe
 #
 # Needs Docker, curl and `npm ci` in this checkout (the seed and the browser
 # probe run from here). The work directory defaults to a new temp directory and

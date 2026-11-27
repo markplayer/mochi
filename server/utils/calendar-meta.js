@@ -1,7 +1,7 @@
 /**
  * Modul: Kalender-Metadaten einer CalDAV-Sammlung
  * Zweck: Farbe und Name, wie tsdav sie aus PROPFIND liest, in die Form bringen,
- *        die Yuvomi speichert. Geteilt von CalDAV, Apple und den
+ *        die Mochi speichert. Geteilt von CalDAV, Apple und den
  *        Erinnerungslisten - vorher stand normalizeCalColor zweimal da.
  *        `calendarDisplayName` liest auch die Namen der CardDAV-Adressbuecher
  *        (#2160): derselbe tsdav-Pfad, dieselbe Regel.

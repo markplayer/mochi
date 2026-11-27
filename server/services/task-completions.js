@@ -79,7 +79,7 @@ export function seriesRootOf(d, taskId) {
  * @param {number|null} actingUserId  wer abgehakt hat
  * @param {number|null} [doneByUserId] wer es getan hat, falls benannt
  * @param {object}      [opts]
- * @param {string|null} [opts.source]       null = in Yuvomi abgehakt, 'caldav' = vom
+ * @param {string|null} [opts.source]       null = in Mochi abgehakt, 'caldav' = vom
  *                                          eingehenden Sync übernommen (#1836)
  * @param {string|null} [opts.completedAt]  ISO-Zeitpunkt (UTC, `...Z`), sonst jetzt
  */
@@ -99,7 +99,7 @@ export function recordCompletion(d, taskId, actingUserId, doneByUserId = null, {
     : null;
 
   // COALESCE statt zweier Statements: ohne Zeitpunkt gilt derselbe Default wie
-  // in der Spalte, der Normalfall (ein Klick in Yuvomi) bleibt unverändert.
+  // in der Spalte, der Normalfall (ein Klick in Mochi) bleibt unverändert.
   d.prepare(`
     INSERT OR IGNORE INTO task_completions (task_id, series_id, user_id, done_by_user_id, source, completed_at)
     VALUES (?, ?, ?, ?, ?, COALESCE(?, strftime('%Y-%m-%dT%H:%M:%SZ', 'now')))

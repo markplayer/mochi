@@ -1,7 +1,7 @@
 /**
  * Test: Anzeige des selbst erzeugten Datenbankschluessels (Admin -> Backups)
  *
- * Zweck: Yuvomi erzeugt den DB_ENCRYPTION_KEY einer Neuinstallation selbst und
+ * Zweck: Mochi erzeugt den DB_ENCRYPTION_KEY einer Neuinstallation selbst und
  *        legt ihn neben die Datenbank (server/utils/auto-secrets.js). Ohne eine
  *        Kopie davon oeffnet sich nach dem Verlust des Volumes kein Backup mehr,
  *        also zeigt `GET /api/v1/backup/database-key` ihn dem Admin. Das ist der
@@ -9,7 +9,7 @@
  *        Suite vor allem, wann er es NICHT tut.
  *
  * WAS DIE FAELLE HALTEN
- *   1. Ein Admin mit Sitzung bekommt den Wert, wenn Yuvomi ihn erzeugt
+ *   1. Ein Admin mit Sitzung bekommt den Wert, wenn Mochi ihn erzeugt
  *      ('generated') oder aus `.secrets/` gelesen hat ('stored') - und es ist
  *      der Wert aus der Datei.
  *   2. Kein Wert fuer ein Mitglied (403) und fuer das GERAET eines Admins

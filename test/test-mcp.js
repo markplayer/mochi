@@ -183,7 +183,7 @@ function binaryResponse(bytes, { contentLength, contentType = 'application/octet
 test('initialize: liefert serverInfo, Capabilities und Protokollversion', async () => {
   const res = await rpc('initialize', { protocolVersion: LATEST_PROTOCOL_VERSION });
   assert.equal(res.result.protocolVersion, LATEST_PROTOCOL_VERSION);
-  assert.equal(res.result.serverInfo.name, 'yuvomi');
+  assert.equal(res.result.serverInfo.name, 'mochi');
   assert.ok(res.result.serverInfo.version, 'Version muss gesetzt sein');
   assert.ok(res.result.capabilities.tools, 'tools-Capability muss vorhanden sein');
 });
@@ -938,7 +938,7 @@ test('Loopback nicht erreichbar: der Betreiber sieht Ursache und Basisadresse im
     else process.env.MCP_INTERNAL_BASE_URL = previousBase;
   }
   assert.equal(res.result.content[0].text,
-    'Could not reach the Yuvomi API from the server itself. '
+    'Could not reach the Mochi API from the server itself. '
     + 'Set MCP_INTERNAL_BASE_URL to an address the app can reach locally '
     + '(for example http://127.0.0.1:3000).');
 

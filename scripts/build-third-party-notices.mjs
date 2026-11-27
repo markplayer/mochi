@@ -99,11 +99,11 @@ const RULE = '='.repeat(78);
  */
 export function buildNotices({ rendered, repoRoot = REPO }) {
   const out = [
-    'Yuvomi - third-party notices',
+    'Mochi - third-party notices',
     '',
     'Foreign code shipped to the browser with this build: npm packages bundled by',
     'Vite (from the module graph of the build) and the hand copies under vendor/.',
-    'Yuvomi itself is MIT licensed (LICENSE).',
+    'Mochi itself is MIT licensed (LICENSE).',
     '',
   ];
   out.push(RULE, 'BUNDLED NPM PACKAGES', RULE, '');

@@ -1006,7 +1006,7 @@ function renderTaskDetail(task, reminders = [], ctx) {
     recurrenceRow(task.recurrence_rule, { fromCompletion: !!task.recurrence_from_completion }),
     // Eine Serie, deren Regel eine andere App fuehrt (#2506): abhaken nur dort,
     // die Zeile sagt warum, bevor jemand es hier versucht.
-    // Eine Serie mit abbildbarer Regel fuehrt Yuvomi weiter und hakt sie hier ab
+    // Eine Serie mit abbildbarer Regel fuehrt Mochi weiter und hakt sie hier ab
     // (`repeatsElsewhere`); die Zeile darueber zeigt dann ihre Regel.
     { icon: 'repeat', label: t('tasks.foreignSeries'), value: repeatsElsewhere(task) ? t('tasks.foreignSeriesDetail') : '' },
     // Rotation direkt unter der Wiederholung, an die sie gehoert: Modus und - 

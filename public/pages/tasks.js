@@ -476,7 +476,7 @@ async function wireSyncTarget(panel, task) {
  * Eine Serie, deren Regel eine andere App fuehrt (#2506, #2515): iOS
  * Erinnerungen oder Tasks.org. Abgehakt wird dort, sonst endete die Serie
  * (der Server sagt `task_foreign_series`). Dasselbe Zeichen wie eine Serie in
- * Yuvomi - es IST eine Serie -, das Label sagt, wo sie gefuehrt wird.
+ * Mochi - es IST eine Serie -, das Label sagt, wo sie gefuehrt wird.
  */
 function renderForeignSeriesBadge(task) {
   if (!repeatsElsewhere(task)) return '';

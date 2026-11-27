@@ -259,7 +259,7 @@ test('Fehlertext: jeder bekannte Grund hat einen eigenen Key, ein unbekannter de
     restore_busy: ['settings.backupRestoreErrorBusy'],
     // #1909: bisher nur als englischer Text des Servers.
     backup_file_empty: ['settings.backupRestoreErrorFileEmpty'],
-    backup_not_yuvomi: ['settings.backupRestoreErrorNotYuvomi'],
+    backup_not_yuvomi: ['settings.backupRestoreErrorNotMochi'],
     backup_newer_version: ['settings.backupRestoreErrorNewerVersion'],
     // #2564 (Codex): 413 trug keinen Grund, errorSentence kennt 413 nicht -
     // ohne ihn stuende der allgemeine Satz da, und die Grenze nirgends.
@@ -286,7 +286,7 @@ test('Fehlertext: jeder bekannte Grund hat einen eigenen Key, ein unbekannter de
   }
   // Ohne Grund nie der englische Text des Servers (#1909): jeder Fall, den die
   // Seite unterscheidet, hat einen Grund; der Rest steht im Server-Log.
-  assert.equal(restoreErrorText({ message: 'Update Yuvomi first, then restore.', data: { error: 'Update Yuvomi first, then restore.' } }),
+  assert.equal(restoreErrorText({ message: 'Update Mochi first, then restore.', data: { error: 'Update Mochi first, then restore.' } }),
     'settings.backupRestoreErrorGeneric');
   assert.equal(restoreErrorText(undefined), 'settings.backupRestoreErrorGeneric');
   // Und jeden Key gibt es in jeder Sprache.
@@ -314,25 +314,25 @@ test('Fehlertext: jeder bekannte Grund hat einen eigenen Key, ein unbekannter de
  * jede Sprache ihn mit Inhalt fuellt und der Haupttext den Schlusssatz nicht
  * doppelt traegt. Fuer de und en dazu der Wortlaut.
  */
-test('Fehlertext: own_key_missing und backup_key_wrong nennen auch „keine Yuvomi-Datenbank"', () => {
+test('Fehlertext: own_key_missing und backup_key_wrong nennen auch „keine Mochi-Datenbank"', () => {
   const locales = new URL('../public/locales/', import.meta.url);
   const files = readdirSync(locales).filter((name) => name.endsWith('.json'));
   assert.equal(files.length, getSupportedLocales().length, 'Vorbedingung: alle Sprachen gelesen');
   for (const file of files) {
     const s = JSON.parse(readFileSync(new URL(file, locales), 'utf8')).settings;
     for (const key of ['backupRestoreErrorNeverEncrypted', 'backupRestoreErrorKeyRightButNotDb', 'backupRestoreErrorNothingChanged']) {
-      assert.ok(typeof s[key] === 'string' && s[key].includes('Yuvomi') !== (key === 'backupRestoreErrorNothingChanged'), `${file}: ${key}`);
+      assert.ok(typeof s[key] === 'string' && s[key].includes('Mochi') !== (key === 'backupRestoreErrorNothingChanged'), `${file}: ${key}`);
     }
     for (const key of ['backupRestoreErrorOwnKeyMissing', 'backupRestoreErrorKeyWrong']) {
       assert.ok(!s[key].includes(s.backupRestoreErrorNothingChanged), `${file}: ${key} traegt den Schlusssatz selbst`);
     }
   }
   const de = JSON.parse(readFileSync(new URL('de.json', locales), 'utf8')).settings;
-  assert.match(de.backupRestoreErrorNeverEncrypted, /nie verschlüsselt.*keine gültige Yuvomi-Datenbank/);
-  assert.match(de.backupRestoreErrorKeyRightButNotDb, /Schlüssel richtig.*keine Yuvomi-Datenbank.*abgeschnitten/);
+  assert.match(de.backupRestoreErrorNeverEncrypted, /nie verschlüsselt.*keine gültige Mochi-Datenbank/);
+  assert.match(de.backupRestoreErrorKeyRightButNotDb, /Schlüssel richtig.*keine Mochi-Datenbank.*abgeschnitten/);
   const en = JSON.parse(readFileSync(new URL('en.json', locales), 'utf8')).settings;
-  assert.match(en.backupRestoreErrorNeverEncrypted, /never encrypted.*not a valid Yuvomi database/);
-  assert.match(en.backupRestoreErrorKeyRightButNotDb, /key is right.*not a Yuvomi database.*cut short/);
+  assert.match(en.backupRestoreErrorNeverEncrypted, /never encrypted.*not a valid Mochi database/);
+  assert.match(en.backupRestoreErrorKeyRightButNotDb, /key is right.*not a Mochi database.*cut short/);
 });
 
 test('describedby: die Fehlerbox kommt dazu, Hinweis und HTTP-Warnung bleiben, und sie geht wieder', async () => {
@@ -483,7 +483,7 @@ test('WebDAV test: own cases in errorCode get their sentence, the rest the frame
 // --------------------------------------------------------
 //
 // Der Wert steht nur nach dem Klick im DOM und nach "Ausblenden" nicht mehr;
-// einen Knopf gibt es nur fuer den Schluessel, den Yuvomi selbst erzeugt hat.
+// einen Knopf gibt es nur fuer den Schluessel, den Mochi selbst erzeugt hat.
 // Attrappen wie oben, dazu genug Element-API fuer den Ausgabeblock.
 
 class FakeNode extends FakeEl {

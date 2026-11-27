@@ -1,5 +1,5 @@
 /**
- * Fingerprint of a Yuvomi database file, shared by the restore drill
+ * Fingerprint of a Mochi database file, shared by the restore drill
  * (scripts/restore-drill.mjs) and the rollback probe (this folder).
  *
  * Opens the file directly with the production driver, never through

@@ -359,7 +359,7 @@ export function migrate(
 /**
  * Migrationsnummern, die diese Datenbank trägt und dieser Build nicht kennt.
  *
- * Das ist die Signatur einer NEUEREN Yuvomi-Version auf dieser Datei - nach
+ * Das ist die Signatur einer NEUEREN Mochi-Version auf dieser Datei - nach
  * einem Rollback des Images (Umbrel, Unraid) oder mit einem Backup aus einer
  * neueren Installation. `migrate()` sieht nur die Gegenrichtung: es führt
  * nach, was fehlt, und übergeht stumm, was es nicht kennt. Eine ältere App
@@ -452,7 +452,7 @@ const CRITICAL_COLUMNS: { table: string; column: string; type: string; backfill?
   // #1836: v252 traegt die Quelle einer Erledigung nach; ohne die Spalte
   // scheitert jeder Uebergang nach 'done' (der Eintrag schreibt sie, die
   // Aufgabenaenderung rollt mit zurueck) und jeder Verlauf (er liest sie). Kein
-  // Nachtrag: NULL heisst "in Yuvomi abgehakt".
+  // Nachtrag: NULL heisst "in Mochi abgehakt".
   { table: 'task_completions', column: 'source', type: 'TEXT' },
   // #2095: v254 traegt "Jahr unbekannt" an Geburtstag und Kontakt nach; ohne die
   // Spalten scheitern Kalender, Uebersicht und Geburtstagsliste (sie lesen sie,

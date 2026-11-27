@@ -1,5 +1,5 @@
 /**
- * API probe against a running Yuvomi server, shared by the restore drill
+ * API probe against a running Mochi server, shared by the restore drill
  * (scripts/restore-drill.mjs) and the rollback probe (this folder).
  *
  * Signs in as a demo user from scripts/seed-demo.js and reads one list or

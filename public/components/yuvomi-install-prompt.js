@@ -64,7 +64,7 @@ const SEEN_QUIET_MS = 24 * 60 * 60 * 1000; // 24 Stunden
 // iOS-Anleitung zu lesen; die 24h-Ruhe ist beim Anzeigen laengst geschrieben.
 const AUTO_HIDE_MS = 15000;
 
-class YuvomiInstallPrompt extends HTMLElement {
+class MochiInstallPrompt extends HTMLElement {
   constructor() {
     super();
     this._deferredPrompt = null;
@@ -373,7 +373,7 @@ class YuvomiInstallPrompt extends HTMLElement {
     const icon = document.createElement('img');
     icon.className = 'icon';
     icon.src = '/icons/icon-192.png';
-    icon.alt = 'Yuvomi';
+    icon.alt = 'Mochi';
     icon.width = 40;
     icon.height = 40;
     banner.appendChild(icon);
@@ -573,4 +573,4 @@ class YuvomiInstallPrompt extends HTMLElement {
   }
 }
 
-customElements.define('yuvomi-install-prompt', YuvomiInstallPrompt);
+customElements.define('yuvomi-install-prompt', MochiInstallPrompt);

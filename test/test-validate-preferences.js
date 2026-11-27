@@ -306,7 +306,7 @@ test('push: the requests of public/push.js and the notification settings pass', 
   // The body is optional (decision 15).
   const bare = await call('POST', `${PUSH_PREFIX}/test`);
   assert.equal(bare.status, 200, JSON.stringify(bare.body));
-  assert.equal(sentPushes.at(-1)?.payload.title, 'Yuvomi');
+  assert.equal(sentPushes.at(-1)?.payload.title, 'Mochi');
 
   const unsub = await call('POST', `${PUSH_PREFIX}/unsubscribe`, { json: { endpoint: ENDPOINT } });
   assert.equal(unsub.status, 204);

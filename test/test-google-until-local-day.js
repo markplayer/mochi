@@ -1,8 +1,8 @@
 /**
  * Test: eine getimte Serie mit reinem Datum als Ende endet bei Google an
- * demselben Vorkommen wie in Yuvomi (#1974).
+ * demselben Vorkommen wie in Mochi (#1974).
  *
- * Yuvomi liest `UNTIL=20351010` an einer getimten Serie als TAG: das letzte
+ * Mochi liest `UNTIL=20351010` an einer getimten Serie als TAG: das letzte
  * Vorkommen ist das am 10. Oktober, in der Zone, in der die Serie expandiert
  * wird (`services/calendar-events.js`, Tagesgatter in `nextOccurrence`). Google
  * verlangt bei `start.dateTime` ein UNTIL in UTC, und hinaus ging bisher
@@ -14,7 +14,7 @@
  * Gemessen wird nicht die Schreibweise, sondern die Folge: aus dem gebauten
  * Request wird Googles Vorkommensmenge nachgerechnet - Wanduhrzeit in der
  * mitgesendeten `timeZone`, jedes Vorkommen bis einschliesslich des UNTIL-
- * Zeitpunkts (RFC 5545) - und mit der Expansion von Yuvomi verglichen. Die
+ * Zeitpunkts (RFC 5545) - und mit der Expansion von Mochi verglichen. Die
  * Umrechnung Wanduhr -> Zeitpunkt hat der Test selbst (`Intl`, nicht
  * `utils/timezone.js`), damit Fix und Messung nicht durch denselben Leser gehen.
  *
@@ -99,7 +99,7 @@ function googleDays(body) {
   return days;
 }
 
-/** Yuvomis Vorkommen derselben Zeile, als lokale Tage. */
+/** Mochis Vorkommen derselben Zeile, als lokale Tage. */
 function yuvomiDays(event) {
   return expandRecurringEvents([{ id: 1, ...event }], '2020-01-01', '2036-12-31')
     .map((occ) => String(occ.start_datetime).slice(0, 10));
@@ -129,12 +129,12 @@ const TIMES = ['00:30', '12:00', '23:30'];
 
 for (const zone of ZONES) {
   for (const time of TIMES) {
-    test(`${zone}, taeglich ${time}, UNTIL=20351010: Google endet am selben Vorkommen wie Yuvomi`, () => {
+    test(`${zone}, taeglich ${time}, UNTIL=20351010: Google endet am selben Vorkommen wie Mochi`, () => {
       const event = timed(time, '20351010');
       const body = localEventToGoogle(event, {}, zone);
       assert.equal(body.start.timeZone, zone);
       const yuvomi = yuvomiDays(event);
-      assert.equal(yuvomi.at(-1), '2035-10-10', 'Vorbedingung: Yuvomi endet am UNTIL-Tag');
+      assert.equal(yuvomi.at(-1), '2035-10-10', 'Vorbedingung: Mochi endet am UNTIL-Tag');
       assert.deepEqual(googleDays(body), yuvomi);
     });
   }
@@ -202,7 +202,7 @@ test('UNTIL folgt der gesendeten Zone, nicht der Zone des Prozesses', () => {
   assert.equal(body.recurrence[0], 'RRULE:FREQ=DAILY;UNTIL=20351011T065959Z');
 });
 
-test('ganztaegig: UNTIL bleibt ein Datum und endet am selben Tag wie in Yuvomi', () => {
+test('ganztaegig: UNTIL bleibt ein Datum und endet am selben Tag wie in Mochi', () => {
   for (const zone of ZONES) {
     for (const until of ['20351010', '20351010T235959Z', '20351010T215959Z']) {
       const event = {

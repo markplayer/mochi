@@ -1,7 +1,7 @@
 # Run from the repository root; see README.md in this directory.
 services:
-  yuvomi:
-    image: ghcr.io/ulsklyc/yuvomi:latest
+  mochi:
+    image: ghcr.io/markplayer/mochi:latest
     restart: unless-stopped
     env_file:
       - .env

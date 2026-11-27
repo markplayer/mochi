@@ -157,7 +157,7 @@ test('getRecipe: kein Bild → hasImage=false, keine Notes → notes=null', asyn
   assert.equal(recipe.notes, null);
 });
 
-// #2363: Yuvomi-Rezepte haben kein Schrittfeld, nur `notes` (Klartext, im
+// #2363: Mochi-Rezepte haben kein Schrittfeld, nur `notes` (Klartext, im
 // Frontend per textContent + white-space: pre-wrap, kein Markdown). Mealies
 // recipeInstructions landen deshalb als nummerierte Liste unter der
 // Beschreibung; ein Schritttitel steht mit Doppelpunkt vor dem Text.
@@ -267,7 +267,7 @@ test('getRecipe: Klartext bleibt Klartext - "<" im Text, Escapes, Wort_mit_Unter
 });
 
 // #2558 / #2355: die Portionen des Quellrezepts sind die Basis des Portions-
-// Reglers; ohne sie zeigt Yuvomi "x 1" auf Mengen, die fuer 5 gedacht sind.
+// Reglers; ohne sie zeigt Mochi "x 1" auf Mengen, die fuer 5 gedacht sind.
 test('getRecipe: recipeServings wird servings, nur als ganze Zahl 1-99 (#2558)', async () => {
   const servingsOf = async (recipeServings) => {
     mockHandler((req, res) => sendJson(res, mealieDetail({ recipeServings })));

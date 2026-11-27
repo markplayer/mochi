@@ -1,6 +1,6 @@
 name: Umbrel Catalog Publish
 
-# Opens/updates a PR to getumbrel/umbrel-apps bumping Yuvomi to the released
+# Opens/updates a PR to getumbrel/umbrel-apps bumping Mochi to the released
 # version with a freshly resolved, digest-pinned image. Umbrel has NO auto-bump
 # bot (unlike TrueNAS), so this is what keeps the store entry current.
 #
@@ -11,7 +11,7 @@ name: Umbrel Catalog Publish
 #     write to a public repository its owner is not a member of.
 #     Only the job `publish` sees it, see "THREE JOBS" below.
 #   - The fork <owner>/umbrel-apps must exist (created during the initial submission).
-#   - Only acts once Yuvomi is already in upstream master (after the initial
+#   - Only acts once Mochi is already in upstream master (after the initial
 #     submission PR is merged); before that it skips to avoid re-submitting.
 #
 # It edits the maintainers' upstream files IN PLACE (version, releaseNotes,
@@ -303,10 +303,10 @@ jobs:
           BASE_SHA="$(git rev-parse HEAD)"
           echo "Katalog-Stand: $BASE_SHA"
 
-          # Guard: only update once Yuvomi is already in upstream master. Before the
+          # Guard: only update once Mochi is already in upstream master. Before the
           # initial submission is merged there is nothing to edit — skip.
           if [ ! -f yuvomi/umbrel-app.yml ]; then
-            echo "::notice::Yuvomi is not yet in upstream master (initial submission still pending). Skipping auto-update."
+            echo "::notice::Mochi is not yet in upstream master (initial submission still pending). Skipping auto-update."
             exit 0
           fi
 
@@ -610,7 +610,7 @@ jobs:
           # gebaut hat, ist schlimmer als einer, der schweigt.
           BODY_FILE="$RUNNER_TEMP/pr-body.md"
           {
-            printf 'Automated update of Yuvomi, prepared by the release workflow in `%s/yuvomi` and following this repo'"'"'s `AGENTS.md`.\n\n' "$OWNER"
+            printf 'Automated update of Mochi, prepared by the release workflow in `%s/yuvomi` and following this repo'"'"'s `AGENTS.md`.\n\n' "$OWNER"
             printf '| | |\n|---|---|\n'
             printf '| Old version | `%s` |\n' "${OLD_VERSION:-unknown}"
             printf '| New version | `%s` |\n' "$VERSION"

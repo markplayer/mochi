@@ -2,7 +2,7 @@
  * Modul: Markup -> Klartext fuer gespiegelte Rezepte
  * Zweck: Mealies Zubereitungsschritte sind Markdown mit eingebettetem HTML
  *        (der Editor legt ein eingefuegtes Bild als <img src="/api/media/...">
- *        ab). Yuvomis `notes` ist Klartext und wird per textContent mit
+ *        ab). Mochis `notes` ist Klartext und wird per textContent mit
  *        white-space: pre-wrap gezeigt; ein Tag stuende dort woertlich (#2558).
  *        Deshalb wird beim Spiegeln serverseitig in lesbaren Text ueberfuehrt,
  *        statt im Browser HTML zu rendern (kein innerHTML, keine Bibliothek).

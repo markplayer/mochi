@@ -85,7 +85,7 @@ export function buildRouter({ pushService = defaultPushService, database } = {})
   router.post('/test', validateRequest(), async (req, res) => {
     const userId = req.authUserId || req.session.userId;
     // Die drei Felder sind optional und, wenn da, Text (PushTestInput).
-    const title = req.body?.title ?? 'Yuvomi';
+    const title = req.body?.title ?? 'Mochi';
     const body  = req.body?.body ?? '';
     const testEndpoint = req.body?.endpoint ?? null;
     // Vor dem Senden zählen: Wird das Abo beim Senden als "gone" entfernt,

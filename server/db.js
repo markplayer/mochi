@@ -20,6 +20,7 @@
  */
 
 import Database from './utils/sqlite-driver.js';
+import { applyMochiMigrations } from './db/mochi-migrations.ts';
 import path from 'path';
 import { mkdirSync, existsSync, renameSync, linkSync, rmSync, copyFileSync, openSync, readSync, closeSync, statSync } from 'node:fs';
 import { createLogger } from './logger.js';
@@ -196,9 +197,9 @@ function undecryptableDatabaseError() {
     'If you replaced the database file and the key together, changing the key back will not help: '
     + 'the file you put in place does not open with the old key either. Then one of the two is not '
     + `what you think it is. Compare the size and sha256sum of ${DB_PATH} with the original file; `
-    + 'if they differ, copy the file again. If they match, the key Yuvomi was started with is not, '
+    + 'if they differ, copy the file again. If they match, the key Mochi was started with is not, '
     + 'byte for byte, the one the file was written with. Compare it character by character with the '
-    + 'source, and check how it reaches Yuvomi: an environment file is parsed, not copied - '
+    + 'source, and check how it reaches Mochi: an environment file is parsed, not copied - '
     + 'systemd\'s EnvironmentFile, for one, drops a backslash in an unquoted value, reads a quote '
     + 'right after "=" as quoting and trims spaces at both ends.',
   ];
@@ -210,7 +211,7 @@ function undecryptableDatabaseError() {
       + 'main file yet. Do not delete it in that case - it would throw those away and would not fix '
       + 'the key. It is only a cause of this error if you replaced the database file by hand, '
       + 'because then the log belongs to the database you replaced and is still read on open. If '
-      + `that is what happened, stop Yuvomi and move ${DB_PATH}-wal and ${DB_PATH}-shm aside `
+      + `that is what happened, stop Mochi and move ${DB_PATH}-wal and ${DB_PATH}-shm aside `
       + 'before starting again.'
     );
   }
@@ -252,16 +253,16 @@ function unreadableAtStartError(err) {
       + 'check, which a wrong key never does - so changing the key will not help. If the file was '
       + 'copied or downloaded from another machine, the copy most likely stopped short: copy it '
       + 'again from the original and compare its size and sha256sum with the original before '
-      + 'starting Yuvomi.';
+      + 'starting Mochi.';
   }
 
   const lines = [`[DB] ${DB_PATH} could not be read (${detail}).`];
   if (code.startsWith('SQLITE_READONLY') || code.startsWith('SQLITE_CANTOPEN')) {
     lines.push(
-      `Yuvomi needs read and write access to the database file, to ${DB_PATH}-wal and `
+      `Mochi needs read and write access to the database file, to ${DB_PATH}-wal and `
       + `${DB_PATH}-shm next to it and to the directory they are in - even just to read, because `
       + 'SQLite keeps its write-ahead log there. Check the owner and permissions of '
-      + `${path.dirname(DB_PATH)} and of the files in it for the user Yuvomi runs as.`
+      + `${path.dirname(DB_PATH)} and of the files in it for the user Mochi runs as.`
     );
   }
   return lines.join(' ');
@@ -293,7 +294,7 @@ function databaseFileAboutToOpen() {
  * Meldung für eine vorhandene, aber leere Datenbankdatei (#1282).
  *
  * SQLite nimmt eine Datei mit 0 Byte als neue Datenbank, die Migrationen
- * laufen von vorn, und Yuvomi steht als leere Instanz da - genau in dem
+ * laufen von vorn, und Mochi steht als leere Instanz da - genau in dem
  * Moment, in dem jemand gerade Daten bewegt. Gemessen mit diesem Treiber:
  * eine frische Installation hat gar keine Datei, und `journal_mode = WAL`
  * schreibt Seite 1 (4096 Byte) in die Hauptdatei, bevor es überhaupt ein
@@ -323,24 +324,24 @@ function databaseFileAboutToOpen() {
  */
 function emptyDatabaseFileError(filePath) {
   const lines = [
-    `[DB] ${filePath} exists but is empty (0 bytes). Yuvomi refuses to start on it: SQLite would `
-    + 'take an empty file for a new database, and Yuvomi would come up as a fresh, empty instance '
+    `[DB] ${filePath} exists but is empty (0 bytes). Mochi refuses to start on it: SQLite would `
+    + 'take an empty file for a new database, and Mochi would come up as a fresh, empty instance '
     + 'as if your data were gone. Nothing has been written to the file.',
-    'A new installation has no database file at all, and Yuvomi never empties its own. An empty '
+    'A new installation has no database file at all, and Mochi never empties its own. An empty '
     + 'file is left behind by a copy or restore that failed or stopped short - an interrupted '
     + 'transfer, cp onto a full disk, a wrong source path - or by a very first start that was '
     + 'stopped before it had written anything.',
     'If you copied or restored a database to this path, copy it again from the original and '
-    + `compare the size and sha256sum of ${filePath} with the original before starting Yuvomi.`,
+    + `compare the size and sha256sum of ${filePath} with the original before starting Mochi.`,
     'If you want a new, empty instance - you created the file on purpose, or the first start of a '
-    + `new installation was interrupted - delete ${filePath} and start again: Yuvomi then creates `
+    + `new installation was interrupted - delete ${filePath} and start again: Mochi then creates `
     + 'the database itself.',
   ];
   if (filePath === DB_PATH && LEGACY_DB_PATH && regularFileSize(LEGACY_DB_PATH) > 0) {
     lines.push(
       `An older database file from before the rename lies next to it (${LEGACY_DB_PATH}). `
       + `Deleting the empty ${path.basename(DB_PATH)} does not give you a new instance then: on the `
-      + `next start Yuvomi moves ${path.basename(LEGACY_DB_PATH)} to ${path.basename(DB_PATH)} and `
+      + `next start Mochi moves ${path.basename(LEGACY_DB_PATH)} to ${path.basename(DB_PATH)} and `
       + 'starts with the data in it. Move it aside first if that is not what you want.'
     );
   }
@@ -494,14 +495,14 @@ function init({ plaintextBackup = true } = {}) {
   const unknown = unknownMigrationVersions(db);
   if (unknown.length > 0) {
     const detail =
-      `This database was written by a newer Yuvomi: it carries migration ${unknown.join(', ')} ` +
+      `This database was written by a newer Mochi: it carries migration ${unknown.join(', ')} ` +
       `and this build knows up to v${latestKnownVersion()}.`;
     if (!allowNewerSchema()) {
       db.close();
       db = null;
       throw new Error(
         `[DB] ${detail} Running an older version on a newer database is not supported: what it ` +
-        'writes in the meantime can be lost on the next update. Update Yuvomi to the version ' +
+        'writes in the meantime can be lost on the next update. Update Mochi to the version ' +
         'that wrote this database, or restore the backup taken before that update. To start ' +
         'anyway, at your own risk, set DB_ALLOW_NEWER_SCHEMA=1.'
       );
@@ -516,7 +517,10 @@ function init({ plaintextBackup = true } = {}) {
   // Only when this build knows every applied migration: as the OLDER version
   // on a newer database (DB_ALLOW_NEWER_SCHEMA) its grouping rules may be
   // outdated, and the newer version adopts on its own next start.
-  if (unknown.length === 0) adoptOrphanPantryBatches(db);
+  if (unknown.length === 0) {
+    adoptOrphanPantryBatches(db);
+    applyMochiMigrations(db);
+  }
 
   // Erst hier steht garantiert eine beschriebene Datei auf der Platte. Der
   // Header ist der einzige Beleg, der nicht auf einer API-Zusage beruht.
@@ -658,11 +662,11 @@ function assertKeyForEncryptedDatabase() {
   const stored = path.join(secretsDirFor(filePath), 'DB_ENCRYPTION_KEY');
   throw new Error(
     `[DB] ${filePath} is encrypted, but no DB_ENCRYPTION_KEY is set - not in the environment, not ` +
-    `through DB_ENCRYPTION_KEY_FILE and not in ${stored}, where Yuvomi keeps a key it generated ` +
-    'itself. The database opens only with the key it was created with, so Yuvomi refuses to start ' +
+    `through DB_ENCRYPTION_KEY_FILE and not in ${stored}, where Mochi keeps a key it generated ` +
+    'itself. The database opens only with the key it was created with, so Mochi refuses to start ' +
     'instead of creating a new one. Put that key back, either as DB_ENCRYPTION_KEY, through ' +
     `DB_ENCRYPTION_KEY_FILE or as the file ${stored} (mode 600), and start again. If ${filePath} ` +
-    'is not a Yuvomi database at all - it has no plain SQLite header, so it may also be something ' +
+    'is not a Mochi database at all - it has no plain SQLite header, so it may also be something ' +
     'else - replace it with the right file.'
   );
 }
@@ -813,7 +817,7 @@ function removeCreatingFiles(workingPath) {
  *
  * Der Wert 0 ist der, den eine neue Datenbank ohnehin hat - die Datei bekommt
  * also nur ihre Seite 1, keinen Inhalt. Auf einer bereits beschriebenen
- * Arbeitsdatei bleibt sie dadurch, wie sie ist. `user_version` gehört Yuvomi
+ * Arbeitsdatei bleibt sie dadurch, wie sie ist. `user_version` gehört Mochi
  * nicht anderweitig: die Schema-Version steht in `schema_migrations`.
  */
 function writeFirstDatabasePage(workingPath) {

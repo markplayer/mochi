@@ -739,7 +739,7 @@ test('#1698 Wand: der Kalendername ersetzt „Termin", und die Zeit nennt Beginn
 
 test('#1698 Wand: ohne Kalendernamen bleibt das Wort, und der Name laeuft durch esc()', inBrowser(THU_10_BERLIN, 'Europe/Berlin', () => {
   const rows = wallRows([
-    ev(1, 'Nur in Yuvomi', '2026-09-24T14:00', '2026-09-24T15:00'),
+    ev(1, 'Nur in Mochi', '2026-09-24T14:00', '2026-09-24T15:00'),
     ev(2, 'Leer', '2026-09-24T15:00', '2026-09-24T16:00', { cal_name: '   ' }),
     ev(3, 'Boese', '2026-09-24T16:00', '2026-09-24T17:00', { cal_name: '<img src=x>' }),
   ]);
@@ -784,13 +784,13 @@ test('#1698 Wand: das Ende steht in einem eigenen Element - die schmale Flaeche 
 test('#1698: das Heute-Blatt nennt den Kalender - die Spanne bleibt der Wand', inBrowser(THU_10_BERLIN, 'Europe/Berlin', () => {
   const events = [
     ev(1, 'Frueh', '2026-09-24T14:00', '2026-09-24T22:00', { cal_name: 'Niklas Arbeitskalender' }),
-    ev(2, 'Nur in Yuvomi', '2026-09-24T15:00', '2026-09-24T16:00'),
+    ev(2, 'Nur in Mochi', '2026-09-24T15:00', '2026-09-24T16:00'),
     ev(3, 'Boese', '2026-09-24T16:00', '2026-09-24T17:00', { cal_name: '<img src=x>' }),
   ];
   const rows = dash.buildTodayProgram({ upcomingEvents: events }, { includeTasks: false, includeMeals: false, now: new Date() }).rows;
   assert.deepEqual(rows.map((row) => [row.title, row.sub, row.timeLabel]), [
     ['Frueh', 'Niklas Arbeitskalender', '2026-09-24T14:00'],
-    ['Nur in Yuvomi', 'dashboard.todayEvent', '2026-09-24T15:00'],
+    ['Nur in Mochi', 'dashboard.todayEvent', '2026-09-24T15:00'],
     ['Boese', '<img src=x>', '2026-09-24T16:00'],
   ]);
   const sheet = dash.renderTodayCockpit({ upcomingEvents: events, urgentTasks: [], users: [] }, []);

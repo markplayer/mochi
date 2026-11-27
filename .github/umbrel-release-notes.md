@@ -9,4 +9,4 @@ Under the hood, the database code was reorganised: every migration is now its ow
 
 This update changes the database once on start and rebuilds the search index. No action is needed from you.
 
-Full release notes are available at https://github.com/ulsklyc/yuvomi/releases/tag/v2.96.0
+Full release notes are available at https://github.com/markplayer/mochi/releases/tag/v2.96.0

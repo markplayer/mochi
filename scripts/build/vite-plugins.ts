@@ -1,5 +1,5 @@
 /**
- * Module: Vite plugins of the Yuvomi build (Phase 1a, section D)
+ * Module: Vite plugins of the Mochi build (Phase 1a, section D)
  * Purpose: The four things Vite does not do on its own for this tree:
  *   - facades: /api.js, /i18n.js and /utils/html.js stay at their path,
  *     ungehashed and with every export (third-party module contract);

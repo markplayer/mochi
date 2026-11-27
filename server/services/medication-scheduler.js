@@ -25,7 +25,7 @@ import { resolveHouseholdLocale, translate } from '../utils/i18n.js';
 import { householdTimeZone, utcToWall } from '../utils/timezone.js';
 
 const log = createLogger('MedicationScheduler');
-const APP_NAME = 'Yuvomi';
+const APP_NAME = 'Mochi';
 // Fallback body when the medication has no name: never repeat the app name (#581).
 const FALLBACK_BODY = 'Medication reminder';
 
@@ -179,7 +179,7 @@ async function processDueMedicationsUntracked({
   }
 
   // The origin in the title instead of the app name - reasoning at
-  // REMINDER_TITLE_KEYS in notifications.js. "Yuvomi / Ibuprofen" did not say
+  // REMINDER_TITLE_KEYS in notifications.js. "Mochi / Ibuprofen" did not say
   // what it is about; "Medications / Ibuprofen" does, on every platform.
   const originTitle = translate(resolveHouseholdLocale(activeDb), 'health.tabs.meds');
 

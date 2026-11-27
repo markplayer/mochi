@@ -222,7 +222,7 @@ test('wuerfelt die Schluessel neu, wenn die Trigger fehlten', () => {
 // Codex-Review zu #1836: steht Migration 252 als angewendet da, fehlt aber
 // task_completions.source, scheitert jeder Uebergang nach 'done' am INSERT und
 // reisst die Aufgabenaenderung mit, und der Verlauf scheitert am SELECT. Kein
-// Nachtrag: NULL heisst "in Yuvomi abgehakt", das stimmte fuer jede Zeile, die
+// Nachtrag: NULL heisst "in Mochi abgehakt", das stimmte fuer jede Zeile, die
 // vor der Spalte geschrieben wurde.
 test('traegt task_completions.source nach und laesst Bestandszeilen bei NULL', () => {
   const db = new DatabaseSync(':memory:');

@@ -1,6 +1,6 @@
-# Yuvomi Web Installer
+# Mochi Web Installer
 
-A browser-based setup wizard for Yuvomi. Run it once to configure your `.env`,
+A browser-based setup wizard for Mochi. Run it once to configure your `.env`,
 start your container engine, and create your admin account - no hand-editing of
 config files. Works with both Docker and Podman (auto-detected).
 
@@ -32,7 +32,7 @@ dedicated `podman-compose.yml` (SELinux `:Z` labels).
 ## What it does
 
 1. Detects the container engine (Docker or Podman), checks its prerequisites, and
-   reports an existing `.env` file **and a running `yuvomi` container** before you
+   reports an existing `.env` file **and a running `mochi` container** before you
    start - a running container matters because saving restarts it, so the household
    is briefly cut off. When it finds an existing `.env`, the **simple
    path is disabled** and you continue with the advanced setup: the simple path writes
@@ -57,7 +57,7 @@ dedicated `podman-compose.yml` (SELinux `:Z` labels).
      still pre-generated (regenerate any time), and each screen is optional:
      - **Basics** - domain/IP, HTTP host port (`OIKOS_HTTP_PORT`), timezone (`TZ`,
        which also pre-sets the household zone - changeable later in the app),
-       how Yuvomi is exposed (`SESSION_SECURE`, `TRUST_PROXY`) and the public
+       how Mochi is exposed (`SESSION_SECURE`, `TRUST_PROXY`) and the public
        address (`BASE_URL`). The exposure choice follows the host you enter, and the
        combination of an `http://` address with enforced secure cookies is rejected -
        nobody could sign in to that. A timezone the browser does not recognise
@@ -86,7 +86,7 @@ dedicated `podman-compose.yml` (SELinux `:Z` labels).
        (calendar subscriptions, recipe mirrors, waste collection feeds, WebDAV
        target - they lift the SSRF protection and are asked as one group), the calendar sync interval, live
        currency rates (`FIXER_API_KEY`) and the Web-Push contact (`VAPID_SUBJECT`).
-       Everything that decides *what Yuvomi connects to*
+       Everything that decides *what Mochi connects to*
    - The advanced path asks for `BASE_URL` (pre-filled from host, port and the
      exposure choice); the simple path derives it. A typed value only wins over
      the pre-fill when it names a full `http://` or `https://` origin.

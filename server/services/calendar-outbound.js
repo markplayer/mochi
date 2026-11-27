@@ -48,7 +48,7 @@ export const MAX_OUTBOUND_ATTEMPTS = 5;
 export const OUTBOUND_SOURCES = ['google', 'caldav', 'apple'];
 
 // Felder, die zum Provider gespiegelt werden. Alles andere (Zuweisung, Sichtbarkeit,
-// Icon, Anhang) ist Yuvomi-intern und löst keinen Push aus.
+// Icon, Anhang) ist Mochi-intern und löst keinen Push aus.
 // local_calendar_id is intentionally absent: moving local calendars never pushes outward.
 // A sync target and a local calendar are mutually exclusive.
 export const MIRRORED_FIELDS = [
@@ -281,7 +281,7 @@ function accountCountFilter(source, accountId) {
  * `etag` (#1883) macht den Auftrag BEDINGT: er gilt dem Objekt an `objectUrl`
  * in genau diesem Stand und fällt, sobald dort etwas anderes liegt. Ohne ETag
  * gilt er dem Termin, gleich in welchem Stand - so merkt die Löschroute vor,
- * denn wer in Yuvomi löscht, will den Termin fort haben. Ein ETag ohne Adresse
+ * denn wer in Mochi löscht, will den Termin fort haben. Ein ETag ohne Adresse
  * bedingt nichts und wird nicht gespeichert.
  *
  * Trifft ein Auftrag ohne ETag auf einen bedingten, gilt danach der
@@ -913,7 +913,7 @@ function calendarExternalId(event, database = null) {
     ).get(event.calendar_ref_id, event.external_source);
     if (row?.external_id) return row.external_id;
   }
-  // Termine, die Yuvomi selbst hochgeladen hat, tragen kein calendar_ref_id -
+  // Termine, die Mochi selbst hochgeladen hat, tragen kein calendar_ref_id -
   // dort steht das ursprünglich gewählte Ziel noch in den target_*-Feldern.
   if (event.external_source === 'google') return event.target_google_calendar_id || null;
   if (event.external_source === 'caldav') return event.target_caldav_calendar_url || null;
